@@ -3,14 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MEPLE — The Maine Platform for Legislative Engagement</title>
-<meta name="description" content="Search the bills, votes, lobbying reports and written public testimony of the Maine Legislature. Free and nonpartisan.">
+<title>Platform for Legislative Engagement</title>
+<!-- Names, descriptions and URLs below are filled in from data/meta.json by setChrome(). -->
+<meta name="description" content="">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="MEPLE">
-<meta property="og:title" content="MEPLE — The Maine Platform for Legislative Engagement">
-<meta property="og:description" content="Search the bills, votes, lobbying reports and written public testimony of the Maine Legislature. Free and nonpartisan.">
-<meta property="og:url" content="https://me-ple.netlify.app/">
-<meta property="og:image" content="https://me-ple.netlify.app/og.png">
+<meta property="og:site_name" content="">
+<meta property="og:title" content="">
+<meta property="og:description" content="">
+<meta property="og:url" content="">
+<meta property="og:image" content="og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -179,8 +180,12 @@
   .t-foot button{cursor:pointer}
   .t-foot .copy-url{font-size:12.5px;padding:3px 6px;width:min(100%,380px);border:1px solid var(--hairline-2);border-radius:6px;color:var(--ink)}
   .t-item.flash{animation:letterflash 3s ease-out}
+  .w-role{font-size:14px;color:var(--ink-2);margin-bottom:4px}
+  .w-doc{border-top:1px solid var(--hairline);margin-top:10px;padding-top:10px;scroll-margin-top:76px}
+  .w-doc-h{font-size:14px;margin-bottom:4px} .w-doc-h .where{color:var(--ink-3)}
+  .w-doc.flash{animation:letterflash 3s ease-out}
   @keyframes letterflash{0%,55%{box-shadow:0 0 0 3px var(--maple);background:var(--pine-soft)}100%{box-shadow:0 0 0 0 transparent}}
-  @media (prefers-reduced-motion: reduce){ .t-item.flash{animation:none;box-shadow:0 0 0 3px var(--maple)} }
+  @media (prefers-reduced-motion: reduce){ .t-item.flash,.w-doc.flash{animation:none;box-shadow:0 0 0 3px var(--maple)} }
   .stance-pill{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;border-radius:999px;padding:3px 11px}
   .stance-pill.support{background:var(--support-soft);color:var(--support-ink)}
   .stance-pill.oppose{background:var(--oppose-soft);color:var(--oppose-ink)}
@@ -560,28 +565,28 @@
 
 <header class="site">
   <div class="wrap site-inner">
-    <a class="brand" href="#/" aria-label="MEPLE home">
+    <a class="brand" id="brand" href="#/" aria-label="Home">
       <svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true">
         <circle cx="17" cy="17" r="16" fill="#14503C"/>
         <path d="M17 6l1.8 4.2 4.4-1-2.4 3.8 3.7 2.4-4.3 1 .5 4.4-3.7-2.5-3.7 2.5.5-4.4-4.3-1 3.7-2.4-2.4-3.8 4.4 1L17 6z" fill="#F3C98B"/>
         <rect x="16.2" y="20" width="1.6" height="7" rx="0.8" fill="#F3C98B"/>
       </svg>
       <span>
-        <span class="word">ME<em>PLE</em></span>
-        <span class="tag">Maine Platform for Legislative Engagement</span>
+        <span class="word" id="brand-word"></span>
+        <span class="tag" id="brand-tag"></span>
       </span>
     </a>
     <nav class="main" id="nav">
       <a href="#/bills" data-nav="bills">Bills</a>
-      <a href="#/testimony" data-nav="testimony">Testimony</a>
+      <a href="#/testimony" data-nav="testimony" data-str="nav_testimony">Testimony</a>
       <a href="#/legislators" data-nav="legislators">Legislators</a>
       <a href="#/committees" data-nav="committees">Committees</a>
-      <a href="#/profiles" data-nav="profiles">Who testified</a>
-      <a href="#/lobbying" data-nav="lobbying">Lobbying</a>
+      <a href="#/profiles" data-nav="profiles" data-feature="profiles">Who testified</a>
+      <a href="#/lobbying" data-nav="lobbying" data-feature="lobbying">Lobbying</a>
       <a href="#/about" data-nav="about">About</a>
     </nav>
     <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav" onclick="toggleMenu()"><span aria-hidden="true">☰</span> Menu</button>
-    <a class="hdr-cta" id="hdr-cta" href="https://legislature.maine.gov/testimony" target="_blank" rel="noopener" title="Submit testimony on the Maine Legislature's own site">Testify <span aria-hidden="true">↗</span></a>
+    <a class="hdr-cta" id="hdr-cta" href="#" target="_blank" rel="noopener" data-feature="testify">Testify <span aria-hidden="true">↗</span></a>
   </div>
 </header>
 
@@ -591,29 +596,27 @@
   <div class="wrap">
     <div class="cols">
       <div>
-        <div class="f-brand">ME<em>PLE</em></div>
-        <p style="margin-top:10px;max-width:380px">An open civic platform to read and search the public testimony on the bills before the Maine State Legislature — free and nonpartisan. Adapted from MAPLE, which is open source; MEPLE's code will be published.</p>
+        <div class="f-brand" id="f-brand"></div>
+        <p style="margin-top:10px;max-width:380px" id="f-blurb"></p>
       </div>
       <div>
         <h4>Explore</h4>
         <a href="#/bills">Browse bills</a>
-        <a href="#/testimony">Testimony archive</a>
-        <a href="#/legislators">Find your legislators</a>
+        <a href="#/testimony" data-str="footer_archive">Testimony archive</a>
+        <a href="#/legislators" data-str="footer_legislators">Find your legislators</a>
         <a href="#/committees">Committees</a>
-        <a href="#/profiles">Organizations &amp; officials</a>
-        <a href="#/lobbying">Lobbying</a>
+        <a href="#/profiles" data-feature="profiles">Organizations &amp; officials</a>
+        <a href="#/lobbying" data-feature="lobbying">Lobbying</a>
       </div>
       <div>
         <h4>Project</h4>
-        <a href="#/about">About MEPLE</a>
-        <a href="#/glossary">Glossary</a>
-        <a href="#/about">Stewardship &amp; governance</a>
+        <a href="#/about" id="f-about">About</a>
+        <a href="#/glossary" data-feature="glossary">Glossary</a>
+        <a href="#/about" data-feature="steward">Stewardship &amp; governance</a>
         <a href="https://github.com/codeforboston/maple" target="_blank" rel="noopener">MAPLE's open-source code ↗</a>
       </div>
     </div>
-    <div class="fine" id="footfine">
-      Stewarded by the <b style="color:#D5E4DC">Center for Engaged Citizenship, University of Southern Maine</b> · Adapted from MAPLE, the open-source Massachusetts Platform for Legislative Engagement (Code for Boston · NuLawLab, Northeastern University · Harvard Berkman Klein).
-    </div>
+    <div class="fine" id="footfine"></div>
   </div>
 </footer>
 
@@ -621,17 +624,61 @@
 
 <script>
 /* =========================================================
-   MEPLE — data-driven static site.
+   Platform for Legislative Engagement — data-driven static site.
    All content is read from ./data/*.json, which the pipeline
-   (../pipeline) generates from the Maine Legislature's public
-   record. Nothing legislative is hard-coded here.
+   (../pipeline) generates from the state legislature's public
+   record. Nothing legislative or state-specific is hard-coded
+   here: names, URLs, vocabulary, the glossary and feature flags
+   all come from data/meta.json.
    ========================================================= */
 
 const DATA_ROOT = "data";
-// The Legislature's online testimony submission form (linked from legislature.maine.gov's "Testimony Submission" menu; checked 2026-11-07).
-const LEG_TESTIFY = "https://legislature.maine.gov/testimony";
 const D = { meta:null, committees:[], legislators:[], index:[], bills:{}, texts:{}, tindex:null };
 const PAGE = 50;
+
+/* ---------- state configuration (data/meta.json) ----------
+   M: the whole meta file. FEAT: feature flags; a feature with no data for this state is switched off, not deleted,
+   so the state shells stay one codebase. S(key, vars): a display string from meta.strings, with {placeholders}
+   filled (values are escaped; the strings themselves are trusted HTML from our own data file). */
+let M = {}, FEAT = {}, STR = {}, BASE = {};
+function initMeta(meta){
+  M = meta; STR = meta.strings||{};
+  FEAT = {...(meta.features||{})};
+  FEAT.steward = !!meta.STEWARD_LINE;
+  FEAT.testify = !!(meta.urls||{}).testify;
+  FEAT.glossary = ((meta.glossary||{}).terms||[]).length > 0;
+  BASE = {site:meta.site.name, state:meta.state.name, legislature:meta.legislature, years:meta.years, session:meta.session, updated:meta.generated_at?`, last updated ${meta.generated_at}`:""};
+  STATUS_LABELS = meta.status_labels||{};
+  GSRC = (meta.glossary||{}).sources||{};
+  GLOSS = (meta.glossary||{}).terms||[];
+  GLOSS_BY = Object.fromEntries(GLOSS.map(g=>[g[0], {id:g[0], group:g[1], term:g[2], def:g[3], src:g[4], wording:g[5]}]));
+  const zip = meta.state.zip_re ? `|\\b${meta.state.zip_re}\\b` : "";
+  LETTERHEAD = new RegExp(`(\\b\\d{3}[-.)\\s]\\s?\\d{3}[-.\\s]\\d{4}\\b|@|www\\.|\\.(org|com|gov|net)\\b|state house station|\\bP\\.?\\s?O\\.?\\s+box\\b|\\bsuite\\b${zip}|^\\s*(to|from|re|date|subject|cc|memo(randum)?)\\s*:|\\btty\\b|\\bfax\\b|\\bfounded\\b \\d{4})`, "i");
+  T_HEADING = new RegExp(`^(${meta.bill.heading_re ? meta.bill.heading_re + "|" : ""}before the\\b|in (support|opposition)\\b|neither for nor against\\b|joint standing committee\\b|committee on\\b|re\\b|subject\\b|the honorable\\b|hon\\.)`, "i");
+}
+const S = (k, vars={}) => {
+  const t = STR[k];
+  if(t==null){ console.warn("meta.strings is missing", k); return ""; }
+  return String(t).replace(/\{(\w+)\}/g, (m, x) => x in vars ? esc(vars[x]) : x in BASE ? esc(BASE[x]) : m);
+};
+// URL templates from meta.urls: {bill}, {id}, {code}, {session}.
+const U = (k, vars={}) => { const t = (M.urls||{})[k]; return t ? t.replace(/\{(\w+)\}/g, (m, x) => encodeURIComponent(x in vars ? vars[x] : x==="session" ? M.session : m)) : ""; };
+// Bills are keyed by the Legislature's own identifier: "H.955", "J.R.S.55" (Vermont) or an LD number (Maine, field "ld").
+const bk = o => String(o.bill ?? o.ld);
+const billLabel = k => (M.bill.label||"{bill}").replace("{bill}", k);
+const billFile = k => (M.bill.file||"{bill}").replace("{bill}", k);
+const billSortKey = k => { const m = /^(.*?)(\d+)$/.exec(String(k)); return m ? [m[1], Number(m[2])] : [String(k), 0]; };
+const cmpBill = (a, b) => { const x = billSortKey(bk(a)), y = billSortKey(bk(b)); return x[0].localeCompare(y[0]) || x[1]-y[1]; };
+// Search: "H 955", "h.955", "H0955" and "H.955" all find H.955; meta.bill.search_strip drops a prefix such as Maine's "LD".
+const billQ = s => { s = String(s||"").toLowerCase().trim(); if(M.bill.search_strip) s = s.replace(new RegExp(M.bill.search_strip, "i"), ""); return s.replace(/[\s.]/g,"").replace(/^([a-z]+)0+(?=\d)/,"$1"); };
+const billFromQuery = q => D.byQ[billQ(q)];
+// Witness count (Vermont) or testimony count (Maine) for a bill row, and the noun that goes with it.
+const tc = row => (FEAT.witnesses ? row.witness_count : row.testimony_count) || 0;
+const tNoun = n => pl(n, S("count_one"), S("count_many"));
+// A bill is heard in one committee (Maine) or several (Vermont: committees_heard_in on the index row).
+const billComs = b => b.committees || b.committees_heard_in || (b.committee_code ? [b.committee_code] : []);
+const inCom = (b, code) => billComs(b).includes(code);
+const seats = ch => ((D.meta||{}).counts||{})[ch] ?? (M.chambers||{})[ch];
 
 /* ---------- loading ---------- */
 async function getJSON(path){
@@ -643,21 +690,26 @@ async function loadCore(){
   const [meta, committees, legislators, index] = await Promise.all([
     getJSON("meta.json"), getJSON("committees.json"), getJSON("legislators.json"), getJSON("bills/index.json")
   ]);
+  initMeta(meta);
   Object.assign(D, {meta, committees, legislators, index});
   D.legById = Object.fromEntries(legislators.map(l=>[l.id,l]));
   D.comByCode = Object.fromEntries(committees.map(c=>[c.code,c]));
-  D.idxByLd = Object.fromEntries(index.map(b=>[b.ld,b]));
+  D.idxByBill = Object.fromEntries(index.map(b=>[bk(b),b]));
+  D.byQ = Object.fromEntries(index.map(b=>[billQ(bk(b)), bk(b)]));
 }
-async function loadBill(ld){
-  if(!D.bills[ld]) D.bills[ld] = await getJSON(`bills/LD${ld}.json`);
-  return D.bills[ld];
+async function loadBill(k){
+  k = String(k);
+  if(!D.bills[k]) D.bills[k] = await getJSON(`bills/${billFile(k)}.json`);
+  return D.bills[k];
 }
-async function loadTexts(ld){
-  if(!D.texts[ld]){
-    if(D.idxByLd[ld] && !D.idxByLd[ld].testimony_count) return (D.texts[ld] = {});   // no file is written for bills without testimony
-    try { D.texts[ld] = await getJSON(`testimony/LD${ld}.json`); } catch(e){ D.texts[ld] = {}; }
+async function loadTexts(k){
+  k = String(k);
+  if(!D.texts[k]){
+    const row = D.idxByBill[k];
+    if(row && !row.testimony_count && !row.document_count) return (D.texts[k] = {});   // no file is written for bills without testimony
+    try { D.texts[k] = await getJSON(`testimony/${billFile(k)}.json`); } catch(e){ D.texts[k] = {}; }
   }
-  return D.texts[ld];
+  return D.texts[k];
 }
 const optCache = {};
 async function loadOptional(path){
@@ -673,8 +725,8 @@ async function loadTestimonyIndex(){
   if(!D.tindex){
     const POS = {s:"support", n:"neutral", o:"oppose", u:"unclear"};
     try { D.tindex = (await getJSON("testimony/index.json")).map(r=>({id:r.i, name:r.n??null, organization:r.o??null, town:r.t??null,
-      position:POS[r.p]||null, position_source:r.ps||(r.p?"inferred":null), keyword_label:POS[r.kl]||null, date:r.d??null, ld:r.l, committee_code:r.c??null,
-      url:`https://legislature.maine.gov/legis/bills/getTestimonyDoc.asp?id=${r.i}`, has_text:r.x!==0,
+      position:POS[r.p]||null, position_source:r.ps||(r.p?"inferred":null), keyword_label:POS[r.kl]||null, date:r.d??null, bill:String(r.b ?? r.l), committee_code:r.c??null,
+      label:r.lb??null, url:r.u ?? (U("testimony_doc", {id:r.i}) || null), has_text:r.x!==0,
       person_profile_id:r.pp??null, org_profile_id:r.op??null})); }
     catch(e){ D.tindex = []; }
   }
@@ -682,7 +734,7 @@ async function loadTestimonyIndex(){
 }
 
 /* ---------- state ---------- */
-let userTestimony = []; // testimony submitted through MEPLE in this session (demo)
+let userTestimony = []; // testimony submitted through this site in this session (demo)
 let submitState = null;
 
 /* ---------- helpers ---------- */
@@ -702,9 +754,10 @@ const STANCE_META = { support:{label:"Support", icon:"✓"}, oppose:{label:"Oppo
 // whole letter, a person, or nothing (no readable text). Unclear is its own position, shown in grey with neutral.
 const SRC_LABEL = {inferred:"keyword", keyword:"keyword", model:"read by a model", person:"set by a person", none:"no readable text"};
 const isInferredSrc = s => s==="inferred" || s==="keyword" || s==="model";
-const STATUS_LABELS = {enacted:"Enacted / signed", vetoed:"Vetoed", died:"Died", held:"Held by Governor", pending:"Pending / carried over", withdrawn:"Withdrawn"};
+let STATUS_LABELS = {};   // from meta.status_labels
 
 // Plain-language final status. The raw label from the Legislature stays available as a tooltip.
+// Maine's labels and abbreviations (features.maine_action_vocabulary); other states' labels arrive in plain words from normalize.py.
 const STATUS_PLAIN = [
   [/^enacted$/i, "Enacted"],
   [/^emergency enacted$/i, "Enacted (emergency)"],
@@ -724,11 +777,13 @@ const STATUS_PLAIN = [
 ];
 function plainStatus(label){
   const raw = String(label||"").trim();
+  if(!FEAT.maine_action_vocabulary) return raw;
   for(const [re, out] of STATUS_PLAIN){ if(re.test(raw)) return raw.replace(re, out); }
   return raw ? raw[0].toUpperCase() + raw.slice(1).toLowerCase() : raw;
 }
 // Roll-call motions as the Legislature abbreviates them -> words.
 function plainMotion(m){
+  if(!FEAT.maine_action_vocabulary) return String(m||"").trim();
   let s = " " + String(m||"").trim() + " ";
   const amend = (ch, letter, num) => `${ch.toLowerCase()==="h"?"House":"Senate"} Amendment ${letter.toUpperCase()} (${ch.toUpperCase()}-${num})`;
   const R = [
@@ -769,8 +824,8 @@ function plainMotion(m){
    Built in the browser from data the page already loaded. UTF-8 with a byte-order mark so Excel reads accents correctly.
    Inferred positions go in their own position_inferred column, never in a column that could read as a recorded position. */
 const CSV = {};
-const SITE_URL = "https://me-ple.netlify.app/";
-const billStatusUrl = ld => `https://legislature.maine.gov/legis/bills/display_ps.asp?LD=${ld}&snum=${(D.meta&&D.meta.session)||132}`;
+const siteUrl = () => M.site.url;
+const billStatusUrl = k => U("bill_status", {bill:k});
 const fileSlug = s => String(s||"").replace(/[^A-Za-z0-9]+/g,"-").replace(/^-|-$/g,"").slice(0,40);
 const posCols = [["position_stated", t=>t.position && !isInferredSrc(t.position_source) && t.position_source!=="person" ? t.position : ""],
                  ["position_inferred", t=>t.position && isInferredSrc(t.position_source) ? t.position : ""],
@@ -788,7 +843,7 @@ function csvCell(v){
 }
 function downloadCSV(key){
   const g = CSV[key] && CSV[key](); if(!g) return;
-  const parts = ["meple", ...g.name.map(fileSlug).filter(Boolean), new Date().toLocaleDateString("en-CA")];
+  const parts = [M.site.file_prefix, ...g.name.map(fileSlug).filter(Boolean), new Date().toLocaleDateString("en-CA")];
   const lines = [g.cols.map(c=>csvCell(c[0])).join(","), ...g.rows.map(r=>g.cols.map(c=>csvCell(c[1](r))).join(","))];
   const blob = new Blob(["﻿" + lines.join("\r\n") + "\r\n"], {type:"text/csv;charset=utf-8"});
   const a = document.createElement("a");
@@ -796,63 +851,28 @@ function downloadCSV(key){
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
 }
-const billCols = [
-  ["ld", b=>b.ld], ["paper", b=>b.paper], ["title", b=>b.title], ["sponsor", b=>D.legById[b.sponsor_id]?legName(b.sponsor_id,false):""], ["committee", b=>comName(b.committee_code)],
-  ["status", b=>plainStatus(b.status_label||STATUS_LABELS[b.status]||b.status)], ["status_as_recorded", b=>b.status_label], ["final_date", b=>b.final_date], ["hearing_date", b=>b.hearing_date],
-  ["testimony_letters", b=>b.testimony_count||0], ["support_inferred", b=>(b.positions||{}).support||0], ["neither_inferred", b=>(b.positions||{}).neutral||0], ["oppose_inferred", b=>(b.positions||{}).oppose||0],
-  ["lobbying_clients", b=>b.lobbying_clients||0], ["lobbying_monthly_reports", b=>b.lobbying_reports||0],
-  ["meple_url", b=>`${SITE_URL}#/bill/${b.ld}`], ["bill_status_url", b=>billStatusUrl(b.ld)],
+// Built when a download is asked for, since the column names depend on meta.json.
+const billCols = () => [
+  [M.bill.csv_column, b=>bk(b)], ...(FEAT.paper_numbers?[["paper", b=>b.paper]]:[]), ["title", b=>b.title], ["sponsor", b=>D.legById[b.sponsor_id]?legName(b.sponsor_id,false):""], ["committee", b=>billComs(b).map(comName).join("; ")],
+  ["status", b=>plainStatus(b.status_label||STATUS_LABELS[b.status]||b.status)], ["status_as_recorded", b=>b.status_label], ["final_date", b=>b.final_date], ...(FEAT.public_hearings?[["hearing_date", b=>b.hearing_date]]:[]),
+  ...(FEAT.witnesses ? [["witnesses", b=>b.witness_count||0], ["documents", b=>b.document_count||0]] : [["testimony_letters", b=>b.testimony_count||0]]),
+  ["support_inferred", b=>(b.positions||{}).support||0], ["neither_inferred", b=>(b.positions||{}).neutral||0], ["oppose_inferred", b=>(b.positions||{}).oppose||0],
+  ...(FEAT.lobbying?[["lobbying_clients", b=>b.lobbying_clients||0], ["lobbying_monthly_reports", b=>b.lobbying_reports||0]]:[]),
+  [`${M.site.file_prefix}_url`, b=>`${siteUrl()}#/bill/${bk(b)}`], ["bill_status_url", b=>billStatusUrl(bk(b))],
 ];
-const letterCols = [
-  ["testimony_id", t=>t.id], ["ld", t=>t.ld], ["bill_title", t=>(D.idxByLd[t.ld]||{}).title||""],
+const letterCols = () => [
+  [FEAT.witnesses?"document_id":"testimony_id", t=>t.id], [M.bill.csv_column, t=>bk(t)], ["bill_title", t=>(D.idxByBill[bk(t)]||{}).title||""],
   ["name", t=>t.name], ["organization", t=>t.organization], ["town", t=>t.town], ["date", t=>t.date],
+  ...(FEAT.witnesses?[["document_label", t=>t.label]]:[]),
   ...posCols,
-  ["meple_url", t=>`${SITE_URL}#/bill/${t.ld}?letter=${encodeURIComponent(t.id)}`], ["testimony_pdf_url", t=>t.url], ["bill_status_url", t=>billStatusUrl(t.ld)],
+  [`${M.site.file_prefix}_url`, t=>`${siteUrl()}#/bill/${bk(t)}?letter=${encodeURIComponent(t.id)}`], [FEAT.witnesses?"document_pdf_url":"testimony_pdf_url", t=>t.url], ["bill_status_url", t=>billStatusUrl(bk(t))],
 ];
 
 /* ---------- glossary ----------
-   Every definition is based on the Legislature's own published glossary, the Joint Rules of the 132nd Legislature,
-   the Legislature's digest and staff guidance, or the Maine statutes as published by the Legislature. */
-const GSRC = {
-  glossary: ["Maine Legislature, Glossary of legislative terms", "https://legislature.maine.gov/LawMakerVWeb/glossary"],
-  jr: ["Joint Rules of the 132nd Legislature", "https://legislature.maine.gov/uploads/visual_edit/132nd-joint-rules-2.pdf"],
-  digest: ["Legislative Digest, key to final actions (129th Legislature)", "https://legislature.maine.gov/doc/4675"],
-  carry: ["Carry Over Bills, nonpartisan committee staff (2020)", "https://legislature.maine.gov/doc/4880"],
-  s312a: ["3 MRSA §312-A, Lobbyist Disclosure definitions", "https://legislature.maine.gov/statutes/3/title3sec312-A.html"],
-  s317: ["3 MRSA §317, Lobbyist reports", "https://legislature.maine.gov/statutes/3/title3sec317.html"],
-  s1122: ["21-A MRSA §1122, Maine Clean Election Act definitions", "https://legislature.maine.gov/statutes/21-A/title21-Asec1122.html"],
-};
-// [id, group, term, definition, sources (key or [key, "pinpoint"]), Legislature's wording]
-const GLOSS = [
-  ["ld","Bills and papers","LD (Legislative Document)","A bill or resolve in its official printed form, numbered by the Clerk of the House or the Secretary of the Senate. MEPLE uses the LD number to name each bill.",[["glossary","L.D. (Legislative Document)"]],["LD 1822", "L.D. 1822"]],
-  ["paper","Bills and papers","HP / SP (House Paper / Senate Paper)","A document before the Legislature, numbered by the chamber where it was filed: HP for a House Paper, SP for a Senate Paper. Each bill has both a paper number and an LD number.",[["glossary","Paper"]],["HP 1220","SP 262"]],
-  ["publaw","Bills and papers","Public law / resolve","A public law is a law of general application, added to the Maine Revised Statutes. A resolve is a law with a temporary or limited purpose that doesn't amend the general laws; a private and special law covers particular people or institutions.",[["glossary","Laws, public; Laws, resolve; Laws, private and special"]],["PUBLIC XXX","RESOLVE XXX","P&S XXX"]],
-  ["hearing","In committee","Public hearing","A committee meeting where members of the public are invited to testify on a bill. The written testimony on MEPLE was filed for these hearings.",[["glossary","Hearing, public"]],["Public Hearing"]],
-  ["worksession","In committee","Work session","A committee meeting to discuss and work on bills; the committee's reports are developed here. The public may attend, but testimony generally isn't taken.",[["glossary","Work session"]],["Work Session Held"]],
-  ["otp","In committee","Ought to Pass","A committee report recommending that the bill pass as printed.",[["jr","Rule 310.2"],["glossary","Report, committee"]],["OTP"]],
-  ["otpa","In committee","Ought to Pass as Amended","A committee report recommending that the bill pass with a committee amendment.",[["jr","Rule 310.2"],["glossary","Report, committee"]],["OTP-AM","Ought To Pass As Amended"]],
-  ["ontp","In committee","Ought Not to Pass","A committee report recommending that the bill not pass. When the Legislature accepts an Ought Not to Pass report, the bill dies.",[["jr","Rule 310.2"],["digest","ONTP, accepted"]],["ONTP","Ought Not To Pass","Accepted Majority (ONTP) Report","Accepted Minority (ONTP) Report","Accepted Report A (ONTP)","Accepted Report B (ONTP)"]],
-  ["divided","In committee","Divided report (majority / minority, Report A, B, C)","When a committee's recommendation isn't unanimous, a minority report or reports are required, and members sign the report they support: a majority and a minority report, or Reports A, B and C. The House and Senate then vote on which report to accept.",[["jr","Rule 310.2"],["digest","ONTP, accepted, majority, minority or Report X"]],["Divided Report","OTP-AM/ONTP","Majority report","Minority report","Report A"]],
-  ["comamend","In committee","Committee amendment","An amendment proposed by all or part of the committee the bill was referred to. Committee amendments are lettered C-A, C-B and so on.",[["glossary","Amendment, committee"]],["C-A (H-716)","Committee Amendment A"]],
-  ["jr310","In committee","Joint Rule 310","The rule for committee reports. When a committee votes unanimously Ought Not to Pass, the bill goes to the legislative files without a floor vote; a member absent from the vote may register a vote with the clerk until noon on the second business day after, so a unanimous report doesn't mean every member voted.",[["jr","Rule 310.3 and 310.4"]],["Ought Not to Pass Pursuant To Joint Rule 310"]],
-  ["ltw","In committee","Leave to withdraw","A sponsor's request, granted by both committee chairs before the hearing is advertised, to withdraw a bill. The bill is reported out as Leave to Withdraw and placed in the legislative files. A concept draft is withdrawn automatically when its sponsor doesn't file the required amendment (Joint Rule 305.6).",[["jr","Rules 310.5 and 305.6"]],["Leave to Withdraw","LTW","Automatic Withdrawal Pursuant to Joint Rule 305.6"]],
-  ["carried","In committee","Carried over","A bill the presiding officers let a committee hold past the end of a session, to finish in the next session of the same Legislature, for example from the First to the Second Regular Session.",[["carry"],["digest","Carried over"]],["Carry Over Requested","Carry Over Approved","CARRIED OVER"]],
-  ["engrossed","On the floor","Engrossed","The bill printed with all adopted amendments. The engrossed bill is what goes on to be passed to be enacted.",[["glossary","Engrossed"]],["Passed to be Engrossed","PTBE"]],
-  ["enacted","On the floor","Enacted / finally passed","Enactment is the last vote in each chamber before the President and Speaker sign a bill and send it to the Governor. Resolves that reach this stage are said to be finally passed.",[["glossary","Enactment"]],["Enacted","Finally Passed","Passed to be Enacted","PTE","Enactment Failed"]],
-  ["emergency","On the floor","Emergency measure (two-thirds)","A bill that takes effect when the Governor signs it, or on a date earlier than 90 days after adjournment. It needs the votes of two-thirds of the elected members of each chamber.",[["glossary","Emergency bill"]],["Emergency Enacted","Emergency Finally Passed","Emergency Enactment Failed"]],
-  ["dbh","On the floor","Died between houses / nonconcurrence","Nonconcurrence is when one chamber has voted differently from the other on a bill. When the House and Senate can't agree on the same action, the bill dies between houses.",[["glossary","Nonconcurrence"],["digest","Died between houses"]],["Died Between Houses","Non-concurrent matter"]],
-  ["recede","On the floor","Recede and concur","A chamber takes back its earlier vote on a bill (recedes) and agrees with the other chamber's action (concurs).",[["glossary","Concur; Recede"]],["Recede and Concur"]],
-  ["ipp","On the floor","Indefinitely postpone","A floor motion to defeat a bill: “I move that the bill and all its accompanying papers be indefinitely postponed.”",[["glossary","Indefinite postponement"],["digest","Indef PP"]],["Indefinitely Postponed","Indef Pp"]],
-  ["tabled","On the floor","Tabled","Action put off until later in the day, until a set date, or with no date (unassigned). Committees also table bills at work sessions.",[["glossary","Table"]],["TABLED","Tabled Unassigned"]],
-  ["rollcall","On the floor","Roll call","A vote that records how each member voted, also called the yeas and nays. Any legislator may ask for one; one-fifth of the members must agree.",[["glossary","Roll call vote"]],["RC #571"]],
-  ["veto","On the floor","Veto and override","The Governor's rejection of a bill the Legislature passed. Overriding a veto takes a two-thirds vote of each chamber; if the override fails, the veto is sustained and the bill dies.",[["glossary","Veto; Override"],["digest","Veto sustained"]],["Veto Sustained"]],
-  ["dadj","On the floor","Died on adjournment","Action on the bill wasn't finished when the session ended, so the bill died.",[["digest","Died on adjournment"]],["Died On Adjournment"]],
-  ["mcea","Money and lobbying","Clean Elections (MCEA)","Under the Maine Clean Election Act, a candidate for Governor, State Senator or State Representative may choose to take part and, once certified, receives money from the Maine Clean Election Fund.",[["s1122","subsections 1 and 4"]],["Maine Clean Election Act candidate"]],
-  ["lobbyist","Money and lobbying","Registered lobbyist","Someone paid by another person to lobby for more than 8 hours in a calendar month, or a regular employee who spends more than 8 hours in a month lobbying. Lobbying means communicating directly with officials to influence legislative action; representing a group at a public hearing isn't lobbying in itself.",[["s312a","subsections 9 and 10"],["glossary","Lobbyist"]],[]],
-  ["client","Money and lobbying","Lobbying client","The person or organization that pays a lobbyist. The law calls it the lobbyist's employer; MEPLE calls it the client.",[["s312a","subsection 5, “Employer”"]],["Employer"]],
-  ["monthly","Money and lobbying","Monthly lobbying report","While the Legislature is in session, each registered lobbyist reports to the Ethics Commission by the 15th of each month on the previous month, for each client, listing every legislative action lobbied on by LD number. The reports don't record whether the client supported or opposed a bill.",[["s317","subsection 1, paragraph H"]],[]],
-];
-const GLOSS_BY = Object.fromEntries(GLOSS.map(g=>[g[0], {id:g[0], group:g[1], term:g[2], def:g[3], src:g[4], wording:g[5]}]));
+   Terms and their sources live in meta.glossary: {sources: {key: [label, url]}, terms: [[id, group, term, definition,
+   sources (key or [key, "pinpoint"]), Legislature's wording]], note}. Every definition is written from the state
+   legislature's own published sources. A state with no terms yet ships an empty glossary; the page and links are hidden. */
+let GSRC = {}, GLOSS = [], GLOSS_BY = {};
 const glossDef = id => (GLOSS_BY[id]||{}).def || "";
 function glossLink(id, text, extraTitle=""){
   const g = GLOSS_BY[id];
@@ -904,7 +924,7 @@ function stancePill(st, source){
 function tIcon(){
   return `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`;
 }
-function billTestimonyCount(row){ return (row.testimony_count||0) + userTestimony.filter(t=>t.ld===row.ld).length; }
+function billTestimonyCount(row){ return tc(row) + userTestimony.filter(t=>bk(t)===bk(row)).length; }
 
 function positionCounts(items){
   const c = {support:0, neutral:0, oppose:0, unclear:0, unknown:0};
@@ -917,7 +937,7 @@ function stanceBar(items){
   const tot = c.support + grey + c.oppose;
   if(!tot) return `<p class="src">No positions recorded for the testimony on this bill.</p>`;
   const pct = k => c[k] ? Math.max(2,(c[k]/tot*100)) : 0;
-  // The Maine Legislature's submission system doesn't record a position, so most positions are inferred from the text. Say so next to the bar.
+  // The Legislature doesn't record a position, so most positions are inferred from the text. Say so next to the bar.
   const inferred = items.filter(t=>t.position && isInferredSrc(t.position_source)).length;
   const byPerson = items.filter(t=>t.position && t.position_source==="person").length;
   const filed = items.filter(t=>t.position && !isInferredSrc(t.position_source) && t.position_source!=="person").length;
@@ -938,27 +958,33 @@ function stanceBar(items){
 }
 
 /* ---------- shared pieces ---------- */
+// "Rep. Jane Doe (D-Town)", or the sponsoring committee when a committee introduced the bill.
+function sponsorText(b){
+  if(D.legById[b.sponsor_id]) return legName(b.sponsor_id,false);
+  return b.sponsor_committee ? comName(b.sponsor_committee) : "—";
+}
+const comsText = b => billComs(b).map(comName).join(", ") || "—";
 function billCard(b){
   return `
-  <a class="bill-card" href="#/bill/${b.ld}">
-    <div class="ld">LD ${b.ld} · ${esc(D.meta.legislature.toUpperCase())}</div>
+  <a class="bill-card" href="#/bill/${bk(b)}">
+    <div class="ld">${esc(billLabel(bk(b)))} · ${esc(D.meta.legislature.toUpperCase())}</div>
     <h3 class="clamp2" title="${esc(b.title)}">${esc(b.title)}</h3>
-    <div class="meta">Sponsored by ${esc(legName(b.sponsor_id,false))} · ${esc(comName(b.committee_code))}</div>
-    ${b.positions&&b.testimony_count?countsBar(b.positions, {total:b.testimony_count}):""}
+    <div class="meta">Sponsored by ${esc(sponsorText(b))} · ${esc(comsText(b))}</div>
+    ${FEAT.position_bars&&b.positions&&tc(b)?countsBar(b.positions, {total:tc(b)}):""}
     <div class="foot">
       ${statusChip(b)}
-      <span class="tcount">${tIcon()} ${pl(billTestimonyCount(b), "testimony", "testimonies")}</span>
+      <span class="tcount">${tIcon()} ${tNoun(billTestimonyCount(b))}</span>
     </div>
   </a>`;
 }
 function billRow(b){
-  return `<a class="bill-row" href="#/bill/${b.ld}">
+  return `<a class="bill-row" href="#/bill/${bk(b)}">
     <div>
-      <div class="ld">LD ${b.ld}${b.paper?` · ${esc(b.paper)}`:""}</div>
+      <div class="ld">${esc(billLabel(bk(b)))}${b.paper?` · ${esc(b.paper)}`:""}</div>
       <h3 class="clamp2" title="${esc(b.title)}">${esc(b.title)}</h3>
-      <div class="meta">${esc(legName(b.sponsor_id,false))} · ${esc(comName(b.committee_code))}${b.hearing_date?` · Hearing ${esc(b.hearing_date)}`:""}</div>
+      <div class="meta">${esc(sponsorText(b))} · ${esc(comsText(b))}${b.hearing_date?` · Hearing ${esc(b.hearing_date)}`:""}</div>
     </div>
-    <div class="right">${statusChip(b)}<span class="tcount">${tIcon()} ${pl(billTestimonyCount(b), "testimony", "testimonies")}</span>${lobbyCount(b)}</div>
+    <div class="right">${statusChip(b)}<span class="tcount">${tIcon()} ${tNoun(billTestimonyCount(b))}</span>${lobbyCount(b)}</div>
   </a>`;
 }
 
@@ -976,15 +1002,15 @@ function countsBar(c, opts={}){
 }
 const LOBBY_NOTE = "Organizations whose registered lobbyists listed this bill in their monthly reports to the Maine Ethics Commission during the 132nd Legislature. The reports don't say whether they supported or opposed it.";
 function lobbyCount(b){
-  const n = b.lobbying_clients||0;
+  const n = FEAT.lobbying ? b.lobbying_clients||0 : 0;
   return n ? `<span class="tcount" title="${esc(LOBBY_NOTE)}">${fmtN(n)} organization${n===1?"":"s"} lobbied</span>` : "";
 }
-const byLobbied = (a,b) => (b.lobbying_clients||0)-(a.lobbying_clients||0) || (b.lobbying_reports||0)-(a.lobbying_reports||0) || a.ld-b.ld;
+const byLobbied = (a,b) => (b.lobbying_clients||0)-(a.lobbying_clients||0) || (b.lobbying_reports||0)-(a.lobbying_reports||0) || cmpBill(a,b);
 function billMini(b, extra=""){
-  return `<a class="bill-mini" href="#/bill/${b.ld}">
-    <span class="ld">LD ${b.ld}</span>
+  return `<a class="bill-mini" href="#/bill/${bk(b)}">
+    <span class="ld">${esc(billLabel(bk(b)))}</span>
     <span class="t clamp2" title="${esc(b.title)}">${esc(b.title)}</span>
-    <span class="r">${statusChip(b)}<span class="tcount">${fmtN(b.testimony_count||0)} testimon${(b.testimony_count||0)===1?"y":"ies"}</span>${lobbyCount(b)}${extra}</span>
+    <span class="r">${statusChip(b)}<span class="tcount">${tNoun(tc(b))}</span>${lobbyCount(b)}${extra}</span>
   </a>`;
 }
 function moreBtn(param, shown, total, step=25){
@@ -1002,11 +1028,12 @@ function hbars(rows, total){   // [[label html, n]] -> simple horizontal bars
   return `<div class="hbars">${rows.map(([lab,n])=>`<div class="hb"><div class="hl">${lab}</div><div class="hv"><span style="width:${Math.max(2,n/max*100)}%"></span></div><div class="hn">${fmtN(n)}</div></div>`).join("")}</div>`;
 }
 // Skip letterhead (addresses, phone numbers, "STATE HOUSE STATION", memo headers, salutations) and start at the first real sentence.
-const LETTERHEAD = /(\b\d{3}[-.)\s]\s?\d{3}[-.\s]\d{4}\b|@|www\.|\.(org|com|gov|net)\b|state house station|\bP\.?\s?O\.?\s+box\b|\bsuite\b|\b(ME|Maine)\s+0\d{4}\b|^\s*(to|from|re|date|subject|cc|memo(randum)?)\s*:|\btty\b|\bfax\b|\bfounded\b \d{4})/i;
+// LETTERHEAD and T_HEADING are built in initMeta(): they include the state's ZIP pattern and bill-number pattern from meta.json.
+let LETTERHEAD = null;
 const SALUTATION = /^(senator|representative|sen\.|rep\.|dear|chair|chairs|good (morning|afternoon|evening)|honorable|members of|the honorable)\b.*[,:;]\s*$/i;
-// Excerpts start at the first substantive sentence: no letterhead, addresses, dates, "Testimony of … in support of LD …"
-// or "LD 1822 -- Ought to Pass" headings, no salutation, and no footnote markers ("Reports1").
-const T_HEADING = /^(LDs?\b|L\.\s?D\.|before the\b|in (support|opposition)\b|neither for nor against\b|joint standing committee\b|committee on\b|re\b|subject\b|the honorable\b|hon\.)/i;
+// Excerpts start at the first substantive sentence: no letterhead, addresses, dates, "Testimony of … in support of <bill> …"
+// or "<bill> -- Ought to Pass" headings, no salutation, and no footnote markers ("Reports1").
+let T_HEADING = null;
 const T_DATE_START = /^((mon|tues|wednes|thurs|fri|satur|sun)day,?\s+)?(jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+\d{1,2},?\s+\d{4}/i;
 const T_SALUTE_PREFIX = /^(greetings[,.!]?\s+)?(dear\s+)?((the\s+)?honorable\s+)?(of\s+the|senators?|representatives?|sen\.|rep\.|madam(e)?\s+chair|chairs?|chairman|co-?chairs?|good (morning|afternoon|afiernoon|evening)|members|distinguished)(?![a-z])[\s\S]{0,260}?(committees?(\s+on(\s+the)?(\s+[a-z]+,?){1,6})?|judiciary|taxation|members|colleagues)(\s*[.,:;!—-]+\s*|[ \t]*\n\s*)/i;
 function leadText(text, title){
@@ -1070,7 +1097,7 @@ function districtOptions(sel){
 function townDatalist(towns, id="towns-dl"){ return `<datalist id="${id}">${towns.map(t=>`<option value="${esc(t.town)}">`).join("")}</datalist>`; }
 function townLegislators(name, towns){
   const t = towns.find(x=>x.town.toLowerCase()===String(name||"").trim().toLowerCase());
-  if(!t) return `<div class="panel"><p style="font-size:14.5px">No Maine town or township named “${esc(name)}”. Try the full name, for example “Cape Elizabeth” or “Kittery”.</p></div>`;
+  if(!t) return `<div class="panel"><p style="font-size:14.5px">No ${esc(M.state.name)} town or township named “${esc(name)}”. ${S("town_not_found_hint")}</p></div>`;
   const house = t.house.map(n=>({n, people: currentMembers("House", n)}));
   const senate = t.senate.map(n=>({n, people: currentMembers("Senate", n)}));
   const card = (ch, d) => d.people.length ? d.people.map(legCard).join("")
@@ -1087,26 +1114,25 @@ function townLegislators(name, towns){
 /* ---------- views ---------- */
 function houseLine(c){
   // "150 members, 1 vacancy, 2 tribal representatives": voting seats, empty seats, non-voting tribal seats
-  const tribal = c.house_tribal||0, voting = (c.house||151) - tribal, vac = c.house_vacancies||0;
+  const tribal = c.house_tribal||0, voting = seats("house") - tribal, vac = c.house_vacancies||0;
   return [`${fmtN(voting)} members`, vac?`${fmtN(vac)} vacanc${vac===1?"y":"ies"}`:"", tribal?`${fmtN(tribal)} tribal representative${tribal===1?"":"s"}`:""].filter(Boolean).join(", ");
 }
 function viewHome(){
-  const featured = (D.meta.featured||[]).map(ld=>D.idxByLd[ld]).filter(Boolean);
-  const top = featured.length ? featured : [...D.index].sort((a,b)=>(b.testimony_count||0)-(a.testimony_count||0)).slice(0,3);
+  const featured = (D.meta.featured||[]).map(k=>D.idxByBill[String(k)]).filter(Boolean);
+  const top = featured.length ? featured : [...D.index].sort((a,b)=>tc(b)-tc(a)).slice(0,3);
   const c = D.meta.counts||{};
   const loaded = c.bills_loaded ?? D.index.length;
-  const firstLd = top[0] ? top[0].ld : null;
   // Cards for the bills that have a testimony synthesis (loaded after render)
-  setTimeout(async()=>{
+  if(FEAT.synthesis) setTimeout(async()=>{
     const slot = document.getElementById("home-syn"); if(!slot) return;
     const idx = await loadOptional("synthesis/index.json");
-    const lds = ((idx&&idx.lds)||[]).filter(ld=>D.idxByLd[ld]);
-    const syns = await Promise.all(lds.map(ld=>loadOptional(`synthesis/LD${ld}.json`)));
-    const cards = lds.map((ld,i)=>{ const b = D.idxByLd[ld], sy = syns[i]||{};
-      return `<a class="bill-card" href="#/bill/${ld}">
-        <div class="ld">LD ${ld} · ${pl(b.testimony_count||0, "testimony", "testimonies")}</div>
+    const keys = ((idx&&idx.lds)||[]).map(String).filter(k=>D.idxByBill[k]);
+    const syns = await Promise.all(keys.map(k=>loadOptional(`synthesis/${billFile(k)}.json`)));
+    const cards = keys.map((k,i)=>{ const b = D.idxByBill[k], sy = syns[i]||{};
+      return `<a class="bill-card" href="#/bill/${k}">
+        <div class="ld">${esc(billLabel(k))} · ${tNoun(tc(b))}</div>
         <h3 class="clamp2" title="${esc(b.title)}">${esc(b.title)}</h3>
-        ${countsBar(b.positions, {total:b.testimony_count})}
+        ${countsBar(b.positions, {total:tc(b)})}
         <p style="font-size:14px;color:var(--ink-2)">${esc(firstSentence(sy.summary))}</p>
         <div class="foot">${statusChip(b)}<span class="tcount">AI-written summary →</span></div>
       </a>`; });
@@ -1114,38 +1140,39 @@ function viewHome(){
     if(!cards.length){ if(sec) sec.remove(); return; }
     slot.innerHTML = cards.join("");
   },0);
+  const testify = FEAT.testify ? S("hero_testify", {testify_url:M.urls.testify}) : "";
   return `
   <div class="hero">
     <svg class="leafbg" width="420" height="420" viewBox="0 0 34 34" fill="none" aria-hidden="true">
       <path d="M17 6l1.8 4.2 4.4-1-2.4 3.8 3.7 2.4-4.3 1 .5 4.4-3.7-2.5-3.7 2.5.5-4.4-4.3-1 3.7-2.4-2.4-3.8 4.4 1L17 6z" fill="#fff"/>
     </svg>
     <div class="wrap">
-      <h1>The people's voice, <em>on the record</em> in Augusta.</h1>
-      <p class="lede">Read and search what Mainers have already told the Legislature: every written testimony on the public record for the ${esc(D.meta.legislature)}, bill by bill, in one place, free.</p>
-      <p class="lede" style="font-size:15px;margin-top:10px">Submitting testimony through MEPLE is planned for the 133rd Legislature. Until then, <a href="${LEG_TESTIFY}" target="_blank" rel="noopener" style="color:#F3C98B;text-decoration:underline">testify on the Legislature's own site ↗</a>.</p>
+      <h1>${S("hero_h1")}</h1>
+      <p class="lede">${S("hero_lede")}</p>
+      ${testify?`<p class="lede" style="font-size:15px;margin-top:10px">${testify}</p>`:""}
       <form class="searchbar" onsubmit="event.preventDefault(); location.hash='#/bills?q='+encodeURIComponent(this.q.value)">
-        <input name="q" type="search" placeholder="${matchMedia('(max-width:600px)').matches?"Search bills or an LD number":"Search bills — try &quot;data center&quot;, &quot;privacy&quot;, or an LD number…"}" aria-label="Search bills">
+        <input name="q" type="search" placeholder="${matchMedia('(max-width:600px)').matches?S("search_short"):S("search_long")}" aria-label="Search bills">
         <button type="submit">Search</button>
       </form>
-      <div class="hint">${top.length?`Most testimony: ${top.map(b=>`<a href="#/bill/${b.ld}">LD ${b.ld}</a>`).join(" · ")}`:""}</div>
+      <div class="hint">${top.length?`${S("hint_most")}: ${top.map(b=>`<a href="#/bill/${bk(b)}">${esc(billLabel(bk(b)))}</a>`).join(" · ")}`:""}</div>
     </div>
   </div>
   <div class="wrap">
     <div class="stats">
-      <div class="stat"><div class="n">${fmtN(loaded)}</div><div class="l">Bills on MEPLE${c.bills_introduced && c.bills_introduced!==loaded?` of ${fmtN(c.bills_introduced)} introduced`:""}, ${esc(D.meta.legislature)}</div></div>
-      <div class="stat"><div class="n">${fmtN((c.testimony||0)+userTestimony.length)}</div><div class="l">Testimonies on record</div></div>
-      <div class="stat"><div class="n">${fmtN(c.legislators||D.legislators.length)}</div><div class="l" title="House: ${esc(houseLine(c))} · Senate: ${fmtN(c.senate||35)} members">Legislators · ${fmtN((c.house||151)-(c.house_tribal||0))} House, ${fmtN(c.senate||35)} Senate</div></div>
-      <div class="stat"><div class="n">${fmtN(c.committees||D.committees.length)}</div><div class="l">Joint standing committees</div></div>
+      <div class="stat"><div class="n">${fmtN(loaded)}</div><div class="l">Bills on ${esc(M.site.name)}${c.bills_introduced && c.bills_introduced!==loaded?` of ${fmtN(c.bills_introduced)} introduced`:""}, ${esc(D.meta.legislature)}</div></div>
+      <div class="stat"><div class="n">${fmtN(((FEAT.witnesses ? c.witnesses : c.testimony)||0) + userTestimony.length)}</div><div class="l">${S("stat_testimony")}</div></div>
+      <div class="stat"><div class="n">${fmtN(c.legislators||D.legislators.length)}</div><div class="l" title="House: ${esc(houseLine(c))} · Senate: ${fmtN(seats("senate"))} members">Legislators · ${fmtN(seats("house")-(c.house_tribal||0))} House, ${fmtN(seats("senate"))} Senate</div></div>
+      <div class="stat"><div class="n">${fmtN(c.committees||D.committees.length)}</div><div class="l">${S("committees_label")}</div></div>
     </div>
 
     <section class="block">
       <div class="sec-head">
-        <h2>Bills Mainers are talking about</h2>
+        <h2>${S("home_top_h2")}</h2>
         <a class="more" href="#/bills">Browse all bills →</a>
       </div>
       <div class="grid-3">${top.map(billCard).join("")}</div>
     </section>
-
+${FEAT.synthesis?`
     <section class="block" id="home-syn-sec">
       <div class="sec-head">
         <h2>What the testimony says</h2>
@@ -1153,25 +1180,24 @@ function viewHome(){
       </div>
       <div class="grid-3" id="home-syn"><div class="loading">Loading…</div></div>
     </section>
-
+`:""}
     <div class="how">
       <h2>How it works</h2>
       <div class="grid-3">
-        <div class="step"><div class="num">1</div><h3>Find your bill</h3><p>Search by keyword, LD number, committee, or sponsor. Every bill carries the official summary alongside the bill text and its history.</p></div>
-        <div class="step"><div class="num">2</div><h3>Read what people said</h3><p>Every written testimony the Legislature has posted for the bill, searchable by name, organization, or town, with the official PDF one click away.</p></div>
-        <div class="step"><div class="num">3</div><h3>Testify with the Legislature</h3><p>MEPLE doesn't submit testimony yet; that's planned for the 133rd Legislature. Today, submit written testimony through the <a href="${LEG_TESTIFY}" target="_blank" rel="noopener">Legislature's online form ↗</a>, which sends it to the committee.</p></div>
+        ${[1,2,3].map(i=>`<div class="step"><div class="num">${i}</div><h3>${S(`how_${i}_h`)}</h3><p>${S(`how_${i}`, {testify_url:(M.urls||{}).testify||""})}</p></div>`).join("")}
       </div>
     </div>
-
+${FEAT.steward?`
     <div class="steward">
       <div class="seal">
         <svg width="40" height="40" viewBox="0 0 34 34" fill="none" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#14503C"/><path d="M17 6l1.8 4.2 4.4-1-2.4 3.8 3.7 2.4-4.3 1 .5 4.4-3.7-2.5-3.7 2.5.5-4.4-4.3-1 3.7-2.4-2.4-3.8 4.4 1L17 6z" fill="#F3C98B"/></svg>
       </div>
       <div>
-        <h3>Stewarded by the Center for Engaged Citizenship at the University of Southern Maine</h3>
-        <p>MEPLE adapts MAPLE — the open-source civic platform proven in Massachusetts and built by Code for Boston, NuLawLab at Northeastern, and collaborators — for Maine's Legislature. Nonpartisan, independent, and free to every Mainer. <a href="#/about">Read the full story →</a></p>
+        <h3>${esc(M.STEWARD_LINE)}</h3>
+        <p>${S("steward_text")}</p>
       </div>
     </div>
+`:""}
   </div>`;
 }
 
@@ -1182,29 +1208,29 @@ function viewBills(params){
   const st = params.get("status")||"";
   const sort = params.get("sort")||"testimony";
   const page = Math.max(1, Number(params.get("page")||1));
-  const ldq = q.replace(/^ld\s*/,"");
+  const kq = billFromQuery(q);
   let list = D.index.filter(b=>{
     const s = D.legById[b.sponsor_id];
-    const hay = `ld ${b.ld} ${b.paper||""} ${b.title} ${(b.tags||[]).join(" ")} ${s?s.name:""} ${comName(b.committee_code)}`.toLowerCase();
-    const qok = !q || hay.includes(q) || (/^\d+$/.test(ldq) && String(b.ld)===ldq);
-    return qok && (!com || b.committee_code===com) && (!st || b.status===st);
+    const hay = `${billLabel(bk(b))} ${bk(b)} ${b.paper||""} ${b.title} ${(b.tags||[]).join(" ")} ${s?s.name:""} ${comsText(b)}`.toLowerCase();
+    const qok = !q || hay.includes(q) || bk(b)===kq;
+    return qok && (!com || inCom(b, com)) && (!st || b.status===st);
   });
-  // Newest = most recently printed (highest LD number); Most lobbied = distinct lobbying clients, then monthly reports (never pay)
-  if(sort==="testimony") list.sort((a,b)=>(b.testimony_count||0)-(a.testimony_count||0) || a.ld-b.ld);
-  else if(sort==="newest") list.sort((a,b)=>b.ld-a.ld);
-  else if(sort==="lobbied") list.sort(byLobbied);
-  else if(sort==="ld") list.sort((a,b)=>a.ld-b.ld);
+  // Newest = latest introduced (or, without dates, the highest number); Most lobbied = distinct lobbying clients, then monthly reports (never pay)
+  if(sort==="testimony") list.sort((a,b)=>tc(b)-tc(a) || cmpBill(a,b));
+  else if(sort==="newest") list.sort((a,b)=>String(b.introduced||"").localeCompare(String(a.introduced||"")) || cmpBill(b,a));
+  else if(sort==="lobbied" && FEAT.lobbying) list.sort(byLobbied);
+  else if(sort==="ld") list.sort(cmpBill);
   const pages = Math.max(1, Math.ceil(list.length/PAGE));
   const slice = list.slice((page-1)*PAGE, page*PAGE);
   const sample = D.meta.sample;
   return `
   <div class="page-head"><div class="wrap">
     <h1>Bills</h1>
-    <p>Every bill before the ${esc(D.meta.legislature)} (${esc(D.meta.years)}), with the official summary, committee history, and public testimony.${sample?" This demonstration shows a featured selection.":""}</p>
+    <p>${S("bills_lede")}${sample?" This demonstration shows a featured selection.":""}</p>
   </div></div>
   <div class="wrap">
     <div class="toolbar">
-      <input type="search" placeholder="Search by keyword, LD number, sponsor…" value="${esc(params.get("q")||"")}"
+      <input type="search" placeholder="Search by keyword, ${S("bill_number")}, sponsor…" value="${esc(params.get("q")||"")}"
         oninput="updateParam('q', this.value, true)" aria-label="Search bills">
       <select onchange="updateParam('committee', this.value, true)" aria-label="Filter by committee">
         <option value="">All committees</option>
@@ -1214,15 +1240,15 @@ function viewBills(params){
         <option value="">Any outcome</option>
         ${Object.entries(STATUS_LABELS).map(([k,v])=>`<option value="${k}" ${st===k?"selected":""}>${v}</option>`).join("")}
       </select>
-      <select class="half" onchange="updateParam('sort', this.value, true)" aria-label="Sort" title="${esc(LOBBY_NOTE)}">
+      <select class="half" onchange="updateParam('sort', this.value, true)" aria-label="Sort"${FEAT.lobbying?` title="${esc(LOBBY_NOTE)}"`:""}>
         <option value="newest" ${sort==="newest"?"selected":""}>Newest</option>
-        <option value="testimony" ${sort==="testimony"?"selected":""}>Most testimony</option>
-        <option value="lobbied" ${sort==="lobbied"?"selected":""}>Most lobbied</option>
-        <option value="ld" ${sort==="ld"?"selected":""}>LD number</option>
+        <option value="testimony" ${sort==="testimony"?"selected":""}>${S("sort_most")}</option>
+        ${FEAT.lobbying?`<option value="lobbied" ${sort==="lobbied"?"selected":""}>Most lobbied</option>`:""}
+        <option value="ld" ${sort==="ld"?"selected":""}>${S("sort_number")}</option>
       </select>
     </div>
-    ${sort==="lobbied"?`<div class="src" style="margin:-8px 0 14px;color:var(--ink-2)"><b>Most lobbied:</b> ${esc(LOBBY_NOTE)} Sorted by the number of organizations, then by the number of monthly reports. Lobbying pay is reported per client per month across all bills, so there's no per-bill dollar figure.</div>`:""}
-    ${filterBanner([quoted((params.get("q")||"").trim()), com?comName(com):"", st?STATUS_LABELS[st]:"", sort!=="testimony"?`sorted by ${({newest:"Newest", lobbied:"Most lobbied", ld:"LD number"})[sort]||sort}`:""],
+    ${sort==="lobbied"&&FEAT.lobbying?`<div class="src" style="margin:-8px 0 14px;color:var(--ink-2)"><b>Most lobbied:</b> ${esc(LOBBY_NOTE)} Sorted by the number of organizations, then by the number of monthly reports. Lobbying pay is reported per client per month across all bills, so there's no per-bill dollar figure.</div>`:""}
+    ${filterBanner([quoted((params.get("q")||"").trim()), com?comName(com):"", st?STATUS_LABELS[st]:"", sort!=="testimony"?`sorted by ${({newest:"Newest", lobbied:"Most lobbied", ld:STR.sort_number})[sort]||sort}`:""],
       list.length, ["q","committee","status","sort"], list.length===1?"bill":"bills")}
     <div class="result-note"><span>${fmtN(list.length)} bill${list.length===1?"":"s"}${sample?" · demonstration data set":""}</span>${pages>1?`<span>Page ${page} of ${pages}</span>`:""}</div>
     <div class="list">
@@ -1235,7 +1261,7 @@ function viewBills(params){
 const STANCE_HEAD = {support:"Arguments for the bill", oppose:"Arguments against the bill", amend:"Changes requested", neutral:"Other points raised"};
 let tfOpen = false;   // testimony archive filter panel (mobile), kept open across re-renders while filtering
 let pendingScroll = null, pendingLetter = null, pageTitle = null, pendingFlash = null;
-const DEFAULT_TITLE = document.title;
+let DEFAULT_TITLE = document.title;
 function copyLetterLink(btn, ld, id){
   const url = location.href.split("#")[0] + `#/bill/${ld}?letter=${encodeURIComponent(id)}`;
   const showUrl = () => {
@@ -1293,7 +1319,7 @@ function lobbyTestimony(letters){
 }
 function lobbyingPanel(lob, opts={}){
   if(!lob || !(lob.reports||[]).length) return "";
-  const ld = lob.ld, sortBy = opts.sort==="position" ? "position" : "months";
+  const ld = bk(lob), sortBy = opts.sort==="position" ? "position" : "months";
   const byClient = {};
   for(const r of lob.reports){ (byClient[r.client||"—"] ||= []).push(r); }
   const rows = Object.entries(byClient).map(([c, rs])=>{
@@ -1315,12 +1341,12 @@ function lobbyingPanel(lob, opts={}){
   };
   const row = (x, i) => `<tr class="${i>=SHOW?"lob-more":""}"><td style="white-space:normal"><b>${esc(x.c)}</b><div class="lob-who">${esc(x.who)}<br>${esc(monthsLabel(x.months))}</div></td><td class="lob-who-col">${esc(x.who)}</td><td class="lob-who-col" title="${esc(x.months.map(fmtMonth).join(", "))}" style="white-space:nowrap">${esc(monthsLabel(x.months))}</td><td style="white-space:normal">${posCell(x)}</td></tr>`;
   const sortLink = (k, label) => k===sortBy ? `<b>${label}</b>` : `<a href="#" onclick="event.preventDefault();updateParam('lsort','${k==="months"?"":k}')">${label}</a>`;
-  if(opts.csv) opts = {...opts, csv: csvButton("bill-lobbying", ()=>({name:[`LD${ld}`, "lobbying"], rows, cols:[
-    ["ld", ()=>ld], ["client", x=>x.c], ["lobbyists", x=>x.who], ["months_reported", x=>x.months.length], ["first_month", x=>x.months[0]], ["last_month", x=>x.months[x.months.length-1]],
+  if(opts.csv) opts = {...opts, csv: csvButton("bill-lobbying", ()=>({name:[billFile(ld), "lobbying"], rows, cols:[
+    [M.bill.csv_column, ()=>ld], ["client", x=>x.c], ["lobbyists", x=>x.who], ["months_reported", x=>x.months.length], ["first_month", x=>x.months[0]], ["last_month", x=>x.months[x.months.length-1]],
     ["months", x=>x.months.join(" ")], ["monthly_reports", x=>x.n], ["testimony_letters", x=>x.t.letters.length],
     ["position_inferred", x=>x.t.letters.length && x.t.label!=="Letter, no position" ? x.t.label.toLowerCase() : ""],
-    ["testimony_ids", x=>x.t.letters.map(l=>l.id).join(" ")], ["testimony_pdf_urls", x=>x.t.letters.map(l=>`https://legislature.maine.gov/legis/bills/getTestimonyDoc.asp?id=${l.id}`).join(" ")],
-    ["meple_url", ()=>`${SITE_URL}#/bill/${ld}?tab=lobbying`], ["bill_status_url", ()=>billStatusUrl(ld)], ["source", ()=>lob.source]]}))};
+    ["testimony_ids", x=>x.t.letters.map(l=>l.id).join(" ")], ["testimony_pdf_urls", x=>x.t.letters.map(l=>U("testimony_doc", {id:l.id})).join(" ")],
+    [`${M.site.file_prefix}_url`, ()=>`${siteUrl()}#/bill/${ld}?tab=lobbying`], ["bill_status_url", ()=>billStatusUrl(ld)], ["source", ()=>lob.source]]}))};
   return `<div class="panel lob-panel" id="lobbying">
     <h2>Lobbying on this bill · ${fmtN(rows.length)} organization${rows.length===1?"":"s"}</h2>
     <p style="font-size:14.5px;margin:0 0 8px"><b>${fmtN(nT)} of ${fmtN(rows.length)}</b> organizations also filed written testimony on this bill. Maine's lobbying reports don't record a position; positions here come from their testimony and are inferred from its text.</p>
@@ -1329,7 +1355,7 @@ function lobbyingPanel(lob, opts={}){
     ${rows.map(row).join("")}
     </table>
     ${rows.length>SHOW?`<div style="margin-top:10px"><button class="btn ghost sm" onclick="this.closest('.lob-panel').classList.add('all');this.remove()">Show all ${fmtN(rows.length)}</button></div>`:""}
-    <div class="src">${esc(LOBBY_NOTE)} Letters are matched to clients by organization name, using the same rules and aliases as the testimony profiles, and counted only when filed under LD ${ld}. * inferred from the text of the letter. ${esc(lob.note||"")} <a href="${esc(lob.source||"#")}" target="_blank" rel="noopener">Source: Maine Ethics Commission lobbyist disclosures ↗</a></div>
+    <div class="src">${esc(LOBBY_NOTE)} Letters are matched to clients by organization name, using the same rules and aliases as the testimony profiles, and counted only when filed under ${esc(billLabel(ld))}. * inferred from the text of the letter. ${esc(lob.note||"")} <a href="${esc(lob.source||"#")}" target="_blank" rel="noopener">Source: Maine Ethics Commission lobbyist disclosures ↗</a></div>
   </div>`;
 }
 // Roll calls, each expandable to Yea / Nay / Absent grouped by party, every name linked. ?rc=<id> opens one.
@@ -1337,7 +1363,7 @@ function openRollCall(id){ updateParam("rc", String(id)); }
 function rollCallList(b, openId){
   const rolls = b.roll_calls||[];
   if(!rolls.length) return "";
-  const PARTY = {D:"Democrats", R:"Republicans", I:"Independents", U:"Unenrolled", G:"Green", L:"Libertarian"};
+  const PARTY = Object.fromEntries((M.parties||[]).map(p=>[p[0], p[2]||p[1]+"s"]));
   const group = votes => {
     const by = {};
     for(const v of votes){ const l = D.legById[v.id]; (by[l?l.party||"?":"?"] ||= []).push(v.id); }
@@ -1355,7 +1381,7 @@ function rollCallList(b, openId){
         <div class="rc-body">
           ${vs.length?`<div class="rc-g"><h4>Yea (${g.yea.length})</h4>${group(g.yea)}</div><div class="rc-g"><h4>Nay (${g.nay.length})</h4>${group(g.nay)}</div>${g.absent.length?`<div class="rc-g"><h4>Absent, excused or not voting (${g.absent.length})</h4>${group(g.absent)}</div>`:""}`
             :`<p class="src">Individual votes aren't recorded for this roll call.</p>`}
-          <div class="src">Glossary: ${glossLink(motionGlossId(r.motion), GLOSS_BY[motionGlossId(r.motion)].term)} · <a href="#/bill/${b.ld}?rc=${encodeURIComponent(r.id)}" onclick="event.preventDefault();copyText(this, location.href.split('#')[0]+this.getAttribute('href'))">Copy link to this vote</a>${r.url?` · <a href="${esc(r.url)}" target="_blank" rel="noopener">Official record ↗</a>`:""}</div>
+          <div class="src">${FEAT.glossary && GLOSS_BY[motionGlossId(r.motion)] ? `Glossary: ${glossLink(motionGlossId(r.motion), GLOSS_BY[motionGlossId(r.motion)].term)} · ` : ""}<a href="#/bill/${bk(b)}?rc=${encodeURIComponent(r.id)}" onclick="event.preventDefault();copyText(this, location.href.split('#')[0]+this.getAttribute('href'))">Copy link to this vote</a>${r.url?` · <a href="${esc(r.url)}" target="_blank" rel="noopener">Official record ↗</a>`:""}</div>
         </div>
       </details>`; }).join("")}</div>`;
 }
@@ -1375,11 +1401,12 @@ function mediaPanel(b){
   return `<div class="panel"><h2>Watch and read</h2>${items.map(i=>`<div style="font-size:14px;margin-bottom:6px">${i}</div>`).join("")}</div>`;
 }
 // "What didn't happen": sentences for bills with no roll calls or no testimony, built from the bill's own record.
-// A bill that died under Joint Rule 310 was reported out unanimously Ought Not to Pass: the journal lists these bills under
-// "has voted unanimously to report the following bills out Ought Not to Pass". Unanimous reports name no members, and
-// absent members may record their votes later, so "unanimous" never means every member voted. No other bill is called unanimous.
-const isJR310 = b => /joint rule 310\b/i.test(((b||{}).final_disposition||{}).label || (b||{}).status_label || "");
+// Maine only (features.committee_reports, features.maine_action_vocabulary): a bill that died under the joint rule on
+// unanimous reports was reported out unanimously Ought Not to Pass. Unanimous reports name no members, and absent members
+// may record their votes later, so "unanimous" never means every member voted. No other bill is called unanimous.
+const isJR310 = b => FEAT.maine_action_vocabulary && /joint rule 310\b/i.test(((b||{}).final_disposition||{}).label || (b||{}).status_label || "");
 function committeeVoteSentence(b){
+  if(!FEAT.committee_reports) return "";
   const v = [...(b.committee_actions||[])].reverse().find(a=>/^voted$/i.test(a.action||"") && a.result);
   if(!v) return "";
   const r = String(v.result).trim();
@@ -1393,7 +1420,7 @@ function committeeVoteSentence(b){
 function dispositionSentence(fd){
   if(!fd || !fd.label) return "";
   const raw = String(fd.label).trim(), on = fd.date ? ` on ${fmtDate(fd.date)}` : "";
-  const R = [
+  const R = !FEAT.maine_action_vocabulary ? [] : [
     [/joint rule (\d+)/i, m=>`The bill died under Joint Rule ${m[1]}${on}.`],
     [/^(emergency )?enacted$/i, m=>`The bill was enacted${m[1]?" as an emergency measure":""}${on}.`],
     [/^(emergency )?finally passed$/i, m=>`The resolve was finally passed${m[1]?" as an emergency measure":""}${on}.`],
@@ -1413,6 +1440,7 @@ function noVotesSentence(b){
   return ["No roll-call votes were taken.", committeeVoteSentence(b), dispositionSentence(b.final_disposition)].filter(Boolean).join(" ");
 }
 function noTestimonySentence(hearingDate){
+  if(FEAT.witnesses) return S("no_witnesses");
   return hearingDate
     ? `A public hearing was held on ${fmtDate(hearingDate)}. No written testimony is on the Legislature's record for it.`
     : "No public hearing was held, so there is no written testimony.";
@@ -1420,6 +1448,7 @@ function noTestimonySentence(hearingDate){
 const fmtShort = (iso, withYear) => { const d = new Date(iso+"T12:00:00"); return isNaN(d) ? String(iso||"") : d.toLocaleDateString("en-US", withYear ? {month:"short", day:"numeric", year:"numeric"} : {month:"short", day:"numeric"}); };
 function committeeResultPlain(r, b){
   r = String(r||"").trim();
+  if(!FEAT.maine_action_vocabulary) return r;
   if(/divided/i.test(r)) return "divided report";
   const out = r.split("/").map(x=> /^ontp$/i.test(x) ? "Ought Not to Pass" : /^otp-?am$/i.test(x) ? "Ought to Pass as Amended" : /^otp$/i.test(x) ? "Ought to Pass" : /^ltw$/i.test(x) ? "Leave to Withdraw" : x).join(" / ");
   return b && isJR310(b) && /^ontp$/i.test(r) ? `${out} (unanimous)` : out;
@@ -1478,12 +1507,13 @@ function historyList(b, hearingDate){
 
 
 function testimonyItem(t, text, opts={}){
-  const b = D.idxByLd[t.ld];
-  const nameHtml = t.person_profile_id ? `<a href="#/profile/${esc(t.person_profile_id)}">${esc(t.name)}</a>` : esc(t.name);
-  const orgHtml = t.organization ? (t.org_profile_id ? `<a href="#/profile/${esc(t.org_profile_id)}">${esc(t.organization)}</a>` : esc(t.organization)) : "";
+  const b = D.idxByBill[bk(t)];
+  const prof = FEAT.profiles;
+  const nameHtml = prof && t.person_profile_id ? `<a href="#/profile/${esc(t.person_profile_id)}">${esc(t.name)}</a>` : esc(t.name);
+  const orgHtml = t.organization ? (prof && t.org_profile_id ? `<a href="#/profile/${esc(t.org_profile_id)}">${esc(t.organization)}</a>` : esc(t.organization)) : "";
   const whoHtml = [t.name?nameHtml:"", orgHtml].filter(Boolean).join(", ");
   const whoText = t.name || t.organization || "this writer";
-  const where = [t.town, t.date].filter(Boolean).join(" · ");
+  const where = [t.label, t.town, t.date].filter(Boolean).join(" · ");
   const id = `t-${esc(t.id)}`;
   // Clamped cards start at the first real sentence (no letterhead); "Read more" shows the whole letter as extracted.
   const lead = text!=null && opts.clamp ? leadText(text, b && b.title) : text;
@@ -1492,16 +1522,16 @@ function testimonyItem(t, text, opts={}){
     : `<div class="t-body" style="color:var(--ink-3)">Text not yet extracted (likely a scanned PDF).${t.url?` <a href="${esc(t.url)}" target="_blank" rel="noopener">Open the official PDF →</a>`:""}</div>`;
   const toggle = `(function(btn){var a=document.getElementById('${id}'),f=document.getElementById('${id}-full');var open=btn.textContent==='Read more';if(f){a.hidden=open;f.hidden=!open;}else{a.classList.toggle('clamp',!open);}btn.textContent=open?'Show less':'Read more';btn.setAttribute('aria-label',(open?'Show less of the testimony from ':'Read more of the testimony from ')+btn.dataset.who);btn.setAttribute('aria-expanded',open);})(this)`;
   return `<article class="t-item${opts.compact?" compact":""}" id="${opts.compact?"top":"letter"}-${esc(t.id)}">
-    <div class="t-head">${opts.syn ? v2Pill(t) : stancePill(t.position, t.position_source)}<span class="who">${whoHtml}</span><span class="where">${esc(where)}</span></div>
+    <div class="t-head">${opts.syn ? v2Pill(t) : FEAT.witnesses && !t.position ? "" : stancePill(t.position, t.position_source)}<span class="who">${whoHtml}</span><span class="where">${esc(where)}</span></div>
     ${where?`<div class="t-where-m">${esc(where)}</div>`:""}
     ${opts.syn ? `<div class="v2-tags">${v2SrcTag(t, opts.syn.computed.letters[t.id]||{})}</div>` : ""}
     ${body}
     <div class="t-foot">
-      ${opts.showBill && b ? `<a class="t-bill" href="#/bill/${b.ld}?letter=${encodeURIComponent(t.id)}" style="font-weight:400;color:var(--ink-2)">LD ${b.ld} — ${esc(b.title.length>76?b.title.slice(0,74)+"…":b.title)}</a>` : ""}
+      ${opts.showBill && b ? `<a class="t-bill" href="#/bill/${bk(b)}?letter=${encodeURIComponent(t.id)}" style="font-weight:400;color:var(--ink-2)">${esc(billLabel(bk(b)))} — ${esc(b.title.length>76?b.title.slice(0,74)+"…":b.title)}</a>` : ""}
       ${text!=null && opts.clamp && text.length>200 ? `<button type="button" data-who="${esc(whoText)}" aria-label="Read more of the testimony from ${esc(whoText)}" aria-expanded="false" onclick="${toggle}">Read more</button>` : ""}
-      ${!t.mine && t.ld ? `<button type="button" onclick="copyLetterLink(this, ${Number(t.ld)}, '${esc(String(t.id))}')">Copy link</button>` : ""}
+      ${!t.mine && (t.bill ?? t.ld) != null ? `<button type="button" onclick="copyLetterLink(this, '${esc(bk(t))}', '${esc(String(t.id))}')">Copy link</button>` : ""}
       ${t.url ? `<a href="${esc(t.url)}" target="_blank" rel="noopener">PDF ↗</a>` : ""}
-      ${(t.shared_with||[]).length && !opts.showBill && !opts.compact ? `<span>Also filed under ${t.shared_with.map(n=>`<a href="#/bill/${n}">LD ${n}</a>`).join(", ")}</span>` : ""}
+      ${(t.shared_with||[]).length && !opts.showBill && !opts.compact ? `<span>Also filed under ${t.shared_with.map(n=>`<a href="#/bill/${n}">${esc(billLabel(n))}</a>`).join(", ")}</span>` : ""}
     </div>
   </article>`;
 }
@@ -1564,8 +1594,8 @@ function testimonyList(all, texts, params, syn){
   if(focus) pendingLetter = String(focus.id);
   const left = list.length - visible.length;
   const c = positionCounts(all);
-  const ldNum = all[0] && all[0].ld;
-  const csv = csvButton("bill-testimony", ()=>({name:[`LD${ldNum}`, "testimony", tpos, tq?"search-"+tq:"", th?"theme-"+params.get("theme"):""], cols:letterCols, rows:list}),
+  const key = all[0] ? bk(all[0]) : "";
+  const csv = csvButton("bill-testimony", ()=>({name:[billFile(key), "testimony", tpos, tq?"search-"+tq:"", th?"theme-"+params.get("theme"):""], cols:letterCols(), rows:list}),
     list.length!==all.length ? `Download CSV (${fmtN(list.length)})` : "Download CSV");
   const banner = filterBanner([tpos ? ({support:"Support", neutral:"Neither for nor against", oppose:"Oppose", unknown:"Position not recorded"})[tpos] : "",
       quoted(tqRaw.trim()), th ? `letters making the point “${th.label}”` : "", tsort!=="rel" ? `sorted by ${T_SORTS[tsort]}` : ""],
@@ -1609,11 +1639,11 @@ function billStatusStrip(b, hearingDate){
   const vote = [...(b.committee_actions||[])].reverse().find(a=>/^voted$/i.test(a.action||"") && a.result);
   const rolls = (b.roll_calls||[]).filter(r=>r.date).sort((x,y)=>x.date.localeCompare(y.date));
   const fd = b.final_disposition||{};
-  const diedInCommittee = /joint rule|leave to withdraw|withdraw/i.test(fd.label||"") && !rolls.length;
+  const diedInCommittee = /joint rule|leave to withdraw|withdraw|died in committee/i.test(fd.label||"") && !rolls.length;
   const steps = [
     {k:"Referred", on:!!ref, note: ref ? fmtDate(ref.date) : "No referral recorded"},
-    {k:"Public hearing", on:!!hearingDate, note: hearingDate ? fmtDate(hearingDate) : "No public hearing"},
-    {k:"Committee vote", on:!!vote, note: vote ? `${(r=>r.charAt(0).toUpperCase()+r.slice(1))(committeeResultPlain(vote.result, b))}, ${fmtDate(vote.date)}` : "No committee vote"},
+    ...(FEAT.public_hearings ? [{k:"Public hearing", on:!!hearingDate, note: hearingDate ? fmtDate(hearingDate) : "No public hearing"}] : []),
+    ...(FEAT.committee_reports ? [{k:"Committee vote", on:!!vote, note: vote ? `${(r=>r.charAt(0).toUpperCase()+r.slice(1))(committeeResultPlain(vote.result, b))}, ${fmtDate(vote.date)}` : "No committee vote"}] : []),
     {k:"Floor votes", on:rolls.length>0, note: rolls.length ? `${fmtN(rolls.length)} roll call${rolls.length===1?"":"s"}, ${fmtShort(rolls[0].date, rolls.length===1 || rolls[0].date.slice(0,4)!==rolls[rolls.length-1].date.slice(0,4))}${rolls.length>1&&rolls[0].date!==rolls[rolls.length-1].date?`–${fmtShort(rolls[rolls.length-1].date, true)}`:""}` : diedInCommittee ? "No floor vote" : "No roll-call vote"},
     {k:"Final", on:!!fd.label, note: fd.label ? `${plainStatus(fd.label)}${fd.date?`, ${fmtDate(fd.date)}`:""}` : "Pending"},
   ];
@@ -1631,7 +1661,7 @@ function billTile(href, n, label, extra=""){
 const V2_LINK_KEYS = ["place","town","campaign","argument","crux","common","side","also"];   // set by synthesis links
 const V2_LIST_KEYS = ["tpos","place","src","tq"];                                           // the letter list's own filters
 const V2_SRC = {keyword:"keyword", model:"read by a model", corrected:"corrected", person:"set by a person", none:"no readable text"};
-const v2PlaceLabel = (syn, g) => ({affected: syn.affected_places.label, maine:"Elsewhere in Maine", out:"Out of state", unknown:"No location given"})[g] || g;
+const v2PlaceLabel = (syn, g) => ({affected: syn.affected_places.label, maine:`Elsewhere in ${M.state.name}`, out:"Out of state", unknown:"No location given"})[g] || g;
 const v2SideWord = {support:"for", oppose:"against", amend:"against", neutral:"neither"};
 function v2Href(ld, q){ const p = new URLSearchParams({tab:"testimony", ...q}); return `#/bill/${ld}?${p.toString()}`; }
 // Synthesis links filter the letter list and scroll to it.
@@ -1701,7 +1731,7 @@ function v2LetterItem(t, text, syn, ld, title){
                  : `<div class="t-body" style="color:var(--ink-3)">No readable text was extracted from this letter.</div>`}
     <div class="t-foot">
       ${text!=null?`<button type="button" aria-expanded="false" aria-label="Read the letter from ${esc(t.name||"this writer")}" onclick="${toggle}">Read letter</button>`:""}
-      <button type="button" onclick="copyLetterLink(this, ${Number(ld)}, '${esc(String(t.id))}')">Copy link</button>
+      <button type="button" onclick="copyLetterLink(this, '${esc(String(ld))}', '${esc(String(t.id))}')">Copy link</button>
       ${t.url?`<a href="${esc(t.url)}" target="_blank" rel="noopener">Original PDF ↗</a>`:""}
     </div>
   </article>`;
@@ -1734,7 +1764,7 @@ function v2LetterList(all, texts, syn, params, ld, title){
       ${sel("place", "Place", ["affected","maine","out","unknown"].map(g=>[g, v2PlaceLabel(syn, g)]))}
       ${sel("src", "How the side was set", Object.entries(V2_SRC).filter(([k])=>n(k)).map(([k,l])=>[k, l.charAt(0).toUpperCase()+l.slice(1)]))}
     </div>
-    <div class="result-note" style="margin-bottom:10px"><span>Showing ${fmtN(visible.length)} of ${fmtN(list.length)}${list.length!==all.length?` matching (${fmtN(all.length)} in all)`:""} · for, then against</span>${csvButton("bill-testimony", ()=>({name:[`LD${ld}`, "testimony", ...f.parts], cols:[...letterCols.slice(0,7), ["side", t=>t.position||""], ["side_set_by", t=>V2_SRC[(syn.computed.letters[t.id]||{}).source]||""], ["keyword_label", t=>t.keyword_label||""], ["place_group", t=>v2PlaceLabel(syn, (syn.computed.letters[t.id]||{}).place)], ["campaign_text", t=>(syn.computed.letters[t.id]||{}).campaign?"yes":""], ...letterCols.slice(-3)], rows:list}), `Download CSV (${fmtN(list.length)})`)}</div>
+    <div class="result-note" style="margin-bottom:10px"><span>Showing ${fmtN(visible.length)} of ${fmtN(list.length)}${list.length!==all.length?` matching (${fmtN(all.length)} in all)`:""} · for, then against</span>${csvButton("bill-testimony", ()=>({name:[billFile(ld), "testimony", ...f.parts], cols:[...letterCols().slice(0,7), ["side", t=>t.position||""], ["side_set_by", t=>V2_SRC[(syn.computed.letters[t.id]||{}).source]||""], ["keyword_label", t=>t.keyword_label||""], ["place_group", t=>v2PlaceLabel(syn, (syn.computed.letters[t.id]||{}).place)], ["campaign_text", t=>(syn.computed.letters[t.id]||{}).campaign?"yes":""], ...letterCols().slice(-3)], rows:list}), `Download CSV (${fmtN(list.length)})`)}</div>
     <div style="display:flex;flex-direction:column;gap:12px">
       ${visible.length ? visible.map(t=>v2LetterItem(t, texts[t.id] ?? null, syn, ld, title)).join("") : `<div class="empty">No letters match those filters.</div>`}
     </div>
@@ -1900,62 +1930,151 @@ function v2Sections(b, all, syn, hearingDate, ld){
   const next = `<div class="panel">
     <h2>What happened next</h2>
     <ul class="timeline">${ev.map(e=>`<li class="${e.final?"final":""}"><b>${esc(e.label)}</b>${esc(e.date?fmtDate(e.date):"")}</li>`).join("")}</ul>
-    <p class="src">MEPLE has the committee's recommendation but not who signed it. This timeline makes no claim that testimony caused the result.</p>
+    <p class="src">${esc(M.site.name)} has the committee's recommendation but not who signed it. This timeline makes no claim that testimony caused the result.</p>
   </div>`;
   return brief + sides + places + camps + args + agree + claims + next;
 }
 
-async function viewBill(ld, params=new URLSearchParams()){
-  const row = D.idxByLd[Number(ld)];
+/* ---------- witnesses (features.witnesses) ----------
+   States whose committees publish who testified rather than a position (Vermont) lead the bill page with the witness
+   list: grouped by committee, each witness with the documents they submitted (official PDF, and the extracted text
+   inline). Documents no witness entry claims follow their committee's witnesses. A position, if one appears at all, is
+   inferred from the document's text, marked with *, and summarized only below the list. */
+function witnessDocItem(d, text, k, title){
+  const id = `t-${esc(d.id)}`;
+  const lead = text!=null ? leadText(text, title) : null;
+  const toggle = `(function(btn){var a=document.getElementById('${id}'),f=document.getElementById('${id}-full');var open=btn.textContent==='Read more';if(f){a.hidden=open;f.hidden=!open;}else{a.classList.toggle('clamp',!open);}btn.textContent=open?'Show less':'Read more';btn.setAttribute('aria-expanded',open);})(this)`;
+  const meta = [d.folder_label||"", d.date?fmtDate(d.date):""].filter(Boolean).join(" · ");
+  return `<div class="w-doc" id="letter-${esc(d.id)}">
+    <div class="w-doc-h"><b>${esc(d.label||"Document")}</b>${meta?` <span class="where">· ${esc(meta)}</span>`:""}${d.position?` ${stancePill(d.position, d.position_source)}`:""}</div>
+    ${text!=null ? `<div class="t-body clamp" id="${id}">${esc(lead)}</div>${lead!==text?`<div class="t-body" id="${id}-full" hidden>${esc(text)}</div>`:""}`
+      : d.url && /\.pdf(\?|$)/i.test(d.url) && d.text_available===false ? `<div class="t-body" style="color:var(--ink-3)">No text extracted (likely a scanned PDF).</div>` : ""}
+    <div class="t-foot">
+      ${text!=null && text.length>200 ? `<button type="button" aria-expanded="false" aria-label="Read more of ${esc(d.label||"this document")}" onclick="${toggle}">Read more</button>` : ""}
+      <button type="button" onclick="copyLetterLink(this, '${esc(k)}', '${esc(String(d.id))}')">Copy link</button>
+      ${d.url ? `<a href="${esc(d.url)}" target="_blank" rel="noopener">PDF ↗</a>` : ""}
+    </div>
+  </div>`;
+}
+function witnessGroups(b){
+  const W = b.witnesses||[], docs = b.documents||[];
+  const byId = Object.fromEntries(docs.map(d=>[String(d.id), d]));
+  const claimed = new Set();
+  const order = [...new Set([...(b.committees_heard_in||[]), ...W.map(w=>w.committee), ...docs.map(d=>d.committee)].map(c=>c??""))];
+  return order.map(code=>{
+    const ws = W.filter(w=>(w.committee??"")===code).map(w=>{
+      const ds = (w.document_ids||[]).map(id=>byId[String(id)]).filter(Boolean);
+      ds.forEach(d=>claimed.add(String(d.id)));
+      return {...w, docs: ds};
+    });
+    const other = docs.filter(d=>(d.committee??"")===code && !claimed.has(String(d.id)));
+    return {code, ws, other};
+  }).filter(g=>g.ws.length || g.other.length);
+}
+function witnessPanel(b, texts, k){
+  const W = b.witnesses||[], docs = b.documents||[];
+  if(!W.length && !docs.length) return `<div class="panel" id="witnesses"><h2>${S("witnesses_h2")}</h2><p style="font-size:14.5px;color:var(--ink-2);margin:0">${S("no_witnesses")}</p></div>`;
+  const groups = witnessGroups(b);
+  const csv = csvButton("bill-witnesses", ()=>({name:[billFile(k), "witnesses"], rows:W, cols:[
+    [M.bill.csv_column, ()=>k], ["committee", w=>comName(w.committee)], ["name", w=>w.name], ["title", w=>w.title], ["organization", w=>w.organization],
+    ["date", w=>w.date], ["documents", w=>(w.document_ids||[]).length],
+    ["document_urls", w=>(w.document_ids||[]).map(id=>(docs.find(d=>String(d.id)===String(id))||{}).url).filter(Boolean).join(" ")],
+    [`${M.site.file_prefix}_url`, ()=>`${siteUrl()}#/bill/${k}`], ["bill_status_url", ()=>billStatusUrl(k)]]}), `Download CSV (${fmtN(W.length)})`);
+  const witness = w => `<article class="t-item">
+      <div class="t-head"><span class="who">${esc(w.name||"Name not listed")}</span>${w.date?`<span class="where">${esc(fmtDate(w.date))}</span>`:""}</div>
+      ${w.date?`<div class="t-where-m">${esc(fmtDate(w.date))}</div>`:""}
+      ${w.title||w.organization?`<div class="w-role">${esc([w.title, w.organization].filter(Boolean).join(", "))}</div>`:""}
+      ${w.docs.map(d=>witnessDocItem(d, texts[d.id] ?? null, k, b.title)).join("")}
+    </article>`;
+  return `<div class="panel" id="witnesses">
+    <h2>${S("witnesses_h2")} · ${fmtN(W.length)}</h2>
+    <div class="src" style="margin:0 0 6px"><span class="record-tag">Legislature's record</span> ${S("witnesses_source")}</div>
+    <div class="csv-row">${csv}</div>
+    ${groups.map(g=>`<h3 class="subh">${g.code?`<a href="#/committee/${esc(g.code)}">${esc(comName(g.code))}</a>`:"Committee not listed"} · ${tNoun(g.ws.length)}</h3>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        ${g.ws.map(witness).join("")}
+        ${g.other.length?`<article class="t-item"><div class="t-head"><span class="who">${S("other_documents")}</span></div>${g.other.map(d=>witnessDocItem(d, texts[d.id] ?? null, k, b.title)).join("")}</article>`:""}
+      </div>`).join("")}
+  </div>`;
+}
+// Inferred positions, after the witness list and never above it. Shown only when some document has one.
+function inferredSummaryPanel(b){
+  const docs = b.documents||[];
+  if(!docs.some(d=>d.position)) return "";
+  return `<div class="panel" style="padding:16px 20px">
+    <h2 style="margin-bottom:4px">${S("inferred_h2")}</h2>
+    ${stanceBar(docs)}
+    <div class="src">* ${S("inferred_note")}</div>
+  </div>`;
+}
+function conferencePanel(b){
+  const c = b.conference; if(!c) return "";
+  const who = x => typeof x==="object" && x ? (D.legById[x.id] ? legLink(x.id) : esc(x.name||"")) : (D.legById[x] ? legLink(x) : esc(x));
+  const side = (label, list) => (list||[]).length ? `<div style="font-size:14px;margin-bottom:6px"><b>${label}:</b> ${list.map(who).join(", ")}</div>` : "";
+  const body = side("House", c.house) + side("Senate", c.senate);
+  if(!body) return "";
+  return `<h3 class="subh">${S("conference_h")}</h3>${body}${c.url?`<div class="src"><a href="${esc(c.url)}" target="_blank" rel="noopener">Official record ↗</a></div>`:""}`;
+}
+
+async function viewBill(key, params=new URLSearchParams()){
+  const row = D.idxByBill[String(key)];
   if(!row) return `<div class="wrap"><div class="empty">Bill not found. <a href="#/bills">Back to bills</a></div></div>`;
-  let b; try { b = await loadBill(row.ld); } catch(e){ return `<div class="wrap"><div class="empty">Couldn't load LD ${esc(ld)}. <a href="#/bills">Back to bills</a></div></div>`; }
-  const texts = await loadTexts(row.ld);
-  const lobIdx = await loadOptional("lobbying/index.json");
-  const lob = lobIdx && (lobIdx.lds||[]).includes(row.ld) ? await loadOptional(`lobbying/LD${row.ld}.json`) : null;
-  const synIdx = await loadOptional("synthesis/index.json");
-  const syn = synIdx && (synIdx.lds||[]).includes(row.ld) ? await loadOptional(`synthesis/LD${row.ld}.json`) : null;
-  const all = (b.testimony||[]).map(t=>({...t, ld:row.ld}));
+  const k = bk(row);
+  let b; try { b = await loadBill(k); } catch(e){ return `<div class="wrap"><div class="empty">Couldn't load ${esc(billLabel(k))}. <a href="#/bills">Back to bills</a></div></div>`; }
+  const W = FEAT.witnesses;
+  const texts = await loadTexts(k);
+  const lobIdx = FEAT.lobbying ? await loadOptional("lobbying/index.json") : null;
+  const lob = lobIdx && (lobIdx.lds||[]).map(String).includes(k) ? await loadOptional(`lobbying/${billFile(k)}.json`) : null;
+  const synIdx = FEAT.synthesis ? await loadOptional("synthesis/index.json") : null;
+  const syn = synIdx && (synIdx.lds||[]).map(String).includes(k) ? await loadOptional(`synthesis/${billFile(k)}.json`) : null;
+  const all = W ? [] : (b.testimony||[]).map(t=>({...t, bill:k}));
   const sum = b.summary||{};
   const paras = String(sum.text||"").split(/\n\s*\n/).map(s=>s.trim()).filter(Boolean);
-  const docs = b.documents||[];
-  const reports = b.committee_reports||[];
+  const docs = W ? (b.versions||[]) : (b.documents||[]);   // bill text versions; in witness mode b.documents are committee documents
+  const cdocs = W ? (b.documents||[]) : [];
+  const reports = FEAT.committee_reports ? b.committee_reports||[] : [];
   const amendments = b.amendments||[];
   const rolls = b.roll_calls||[];
   const cos = b.cosponsor_ids||[];
   const sp = D.legById[b.sponsor_id];
-  const hearingDate = (b.hearing&&b.hearing.date) || row.hearing_date;
-  const cname = b.committee_name||comName(b.committee_code);
+  const hearingDate = FEAT.public_hearings ? (b.hearing&&b.hearing.date) || row.hearing_date : null;
+  const coms = billComs(b).length ? billComs(b) : billComs(row);
+  const cname = b.committee_name||comName(coms[0]);
   const nOrgs = lob ? new Set((lob.reports||[]).map(r=>r.client||"—")).size : 0;
   const c = positionCounts(all);
   // Fiscal status in the header only when it shows a fiscal impact; the note on the printed bill, else the latest adopted amendment's.
   const fnAmd = [...amendments].reverse().find(a=>a.fiscal_note_url && /adopted/i.test(a.status||""));
   const fiscalNote = b.fiscal_note_url ? {url:b.fiscal_note_url, label:"fiscal note"} : fnAmd ? {url:fnAmd.fiscal_note_url, label:`fiscal note (${fnAmd.id.split(" ")[0]})`} : null;
-  const fiscalHead = /^fiscal impact$/i.test(b.fiscal_status||"") ? `<span>Fiscal impact${fiscalNote?` · <a href="${esc(fiscalNote.url)}" target="_blank" rel="noopener">${esc(fiscalNote.label)} ↗</a>`:""}</span>` : "";
+  const fiscalHead = FEAT.fiscal_status && /^fiscal impact$/i.test(b.fiscal_status||"") ? `<span>Fiscal impact${fiscalNote?` · <a href="${esc(fiscalNote.url)}" target="_blank" rel="noopener">${esc(fiscalNote.label)} ↗</a>`:""}</span>` : "";
 
   // Which tab: ?tab= wins; otherwise a deep link picks it (letter/filters -> Testimony, rc -> History & votes, theme -> Overview).
-  const TABS = ["overview","testimony","votes","lobbying","text"];
+  // In witness mode the first tab ("overview" in the URL) is the witness list, and old testimony links land there.
+  const TABS = W ? ["overview","votes","lobbying","text"] : ["overview","testimony","votes","lobbying","text"];
   const v2 = !!(syn && syn.version===2 && syn.computed);
   if(v2 && params.get("theme")!=null){   // old theme links: the v2 arguments are in the same order as the v1 themes
     const a = (syn.arguments||[])[Number(params.get("theme"))];
     params = new URLSearchParams(params); params.delete("theme"); if(a) params.set("argument", a.id); params.set("tab", "testimony");
-    history.replaceState(history.state, "", `#/bill/${row.ld}?${params.toString()}`);
+    history.replaceState(history.state, "", `#/bill/${k}?${params.toString()}`);
   }
   let tab = params.get("tab");
+  if(W && tab==="testimony") tab = "overview";
   if(!TABS.includes(tab)){
-    tab = ["letter","tpos","tq","tsort","tn", ...(v2?[...V2_LINK_KEYS,"src"]:[])].some(k=>params.get(k)) ? "testimony" : params.get("rc") ? "votes" : "overview";
+    tab = !W && ["letter","tpos","tq","tsort","tn", ...(v2?[...V2_LINK_KEYS,"src"]:[])].some(k=>params.get(k)) ? "testimony" : params.get("rc") ? "votes" : "overview";
     if(tab!=="overview"){   // write the tab into the URL so later filter changes stay on it
       params = new URLSearchParams(params); params.set("tab", tab);
-      history.replaceState(history.state, "", `#/bill/${b.ld}?${params.toString()}`);
+      history.replaceState(history.state, "", `#/bill/${k}?${params.toString()}`);
     }
   }
   if(tab==="lobbying" && !nOrgs) tab = "overview";
-  const base = `/bill/${b.ld}`;
-  const tabs = [["overview","Overview"],["testimony","Testimony",all.length],["votes","History & votes",rolls.length],
-                ...(nOrgs?[["lobbying","Lobbying",nOrgs]]:[]),["text","Text & summary"]];
+  const base = `/bill/${k}`;
+  const tabs = W
+    ? [["overview",S("witnesses_tab"),(b.witnesses||[]).length],["votes","History & votes",rolls.length],...(nOrgs?[["lobbying","Lobbying",nOrgs]]:[]),["text","Text & summary"]]
+    : [["overview","Overview"],["testimony","Testimony",all.length],["votes","History & votes",rolls.length],...(nOrgs?[["lobbying","Lobbying",nOrgs]]:[]),["text","Text & summary"]];
 
-  const linked = params.get("letter") ? all.find(t=>String(t.id)===params.get("letter")) : null;
-  setTitle(`LD ${b.ld} · ${clampTitle(b.title, 80 - `LD ${b.ld} · `.length - " — MEPLE".length)}`);
-  if(linked) pageTitle = `Testimony of ${linked.name||linked.organization||"a member of the public"} on LD ${b.ld} — MEPLE`;
+  const linked = params.get("letter") ? (W ? cdocs.find(d=>String(d.id)===params.get("letter")) : all.find(t=>String(t.id)===params.get("letter"))) : null;
+  setTitle(`${billLabel(k)} · ${clampTitle(b.title, 80 - `${billLabel(k)} · `.length - ` — ${M.site.name}`.length)}`);
+  if(linked) pageTitle = `Testimony of ${linked.name||linked.witness||linked.organization||"a member of the public"} on ${billLabel(k)} — ${M.site.name}`;
+  if(linked && W) pendingLetter = String(linked.id);
   if(tab==="votes" && params.get("rc") && rolls.some(r=>String(r.id)===params.get("rc"))) pendingScroll = "rc-" + params.get("rc");
   if(tab==="overview" && params.get("theme")!=null && syn && !v2) pendingScroll = "syn";
   if(v2 && tab==="testimony" && navFresh && V2_LINK_KEYS.some(k=>params.get(k)!=null) && !params.get("letter")) pendingScroll = "v2-letters";
@@ -1963,40 +2082,52 @@ async function viewBill(ld, params=new URLSearchParams()){
   // ---- always visible
   const unknown = c.unknown||0;
   const tot = c.support + c.neutral + c.unclear + c.oppose;
-  const miniBar = tot ? `<div class="tile-bar" role="img" aria-label="${c.support} support, ${c.neutral} neither,${c.unclear?` ${c.unclear} unclear,`:""} ${c.oppose} oppose">${[["support","var(--support)",c.support],["neutral","var(--neutral)",c.neutral+c.unclear],["oppose","var(--oppose)",c.oppose]].filter(([,,n])=>n).map(([k,col,n])=>`<span style="width:${Math.max(2,n/tot*100)}%;background:${col}"></span>`).join("")}</div>` : `<div class="tile-bar empty"></div>`;
+  const miniBar = !FEAT.position_bars ? "" : tot ? `<div class="tile-bar" role="img" aria-label="${c.support} support, ${c.neutral} neither,${c.unclear?` ${c.unclear} unclear,`:""} ${c.oppose} oppose">${[["support","var(--support)",c.support],["neutral","var(--neutral)",c.neutral+c.unclear],["oppose","var(--oppose)",c.oppose]].filter(([,,n])=>n).map(([k,col,n])=>`<span style="width:${Math.max(2,n/tot*100)}%;background:${col}"></span>`).join("")}</div>` : `<div class="tile-bar empty"></div>`;
+  const label = b.status_label || STATUS_LABELS[b.status] || "";
+  const act = b.act_number && !/\bact\s*(no\.?\s*)?\d/i.test(label) ? `<span>Act <b>${esc(String(b.act_number).replace(/^act\s*/i,""))}</b></span>` : "";
+  const sponsorHtml = sp ? `<b>${legLink(b.sponsor_id)}</b> (${esc(sp.party||"")}-${esc(sp.town||"")})`
+                    : b.sponsor_committee ? `<b><a href="#/committee/${esc(b.sponsor_committee)}">${esc(comName(b.sponsor_committee))}</a></b>` : `<b>—</b>`;
+  const comHtml = coms.map(x=>`<a href="#/committee/${esc(x)}">${esc(comName(x))}</a>`).join(", ");
   const head = `
-    <div class="crumb"><a href="#/bills">Bills</a> / LD ${b.ld}</div>
-    <div class="ld">LD ${b.ld}${b.paper?` · ${esc(b.paper)}`:""} · ${esc(D.meta.legislature.toUpperCase())}</div>
+    <div class="crumb"><a href="#/bills">Bills</a> / ${esc(billLabel(k))}</div>
+    <div class="ld">${esc(billLabel(k))}${b.paper?` · ${esc(b.paper)}`:""} · ${esc(D.meta.legislature.toUpperCase())}</div>
     <h1 class="bill-h1">${esc(b.title)}</h1>
+    ${W && paras.length ? `<p class="summary clamp2" style="margin:-4px 0 12px">${esc(paras[0])}</p>${paras.length>1||paras[0].length>220?`<div class="src" style="margin:-8px 0 12px"><a href="#${base}?tab=text">Full summary →</a></div>`:""}` : ""}
     <div class="bd-meta">
       <span>${statusChip(b, true)}</span>
-      <span>Sponsor: <b>${legLink(b.sponsor_id)}</b>${sp?` (${esc(sp.party||"")}-${esc(sp.town||"")})`:""}</span>
-      <span>Committee: <b><a href="#/committee/${esc(b.committee_code)}">${esc(cname)}</a></b></span>
-      <span>${hearingDate?`Public hearing: <b>${esc(fmtDate(hearingDate))}</b>`:"No public hearing"}</span>
+      ${act}
+      <span>Sponsor: ${sponsorHtml}</span>
+      ${coms.length?`<span>${W?S("heard_in"):"Committee"}: <b>${W?comHtml:`<a href="#/committee/${esc(coms[0])}">${esc(cname)}</a>`}</b></span>`:""}
+      ${FEAT.public_hearings?`<span>${hearingDate?`Public hearing: <b>${esc(fmtDate(hearingDate))}</b>`:"No public hearing"}</span>`:""}
       ${fiscalHead}
       ${cos.length?`<details class="cos"><summary>${fmtN(cos.length)} cosponsor${cos.length===1?"":"s"}</summary><div style="margin-top:6px">${cos.map(legLink).join(", ")}</div></details>`:""}
     </div>
-    ${(b.heard_with||[]).length?`<div class="src" style="margin:-10px 0 12px">Heard with ${b.heard_with.map(n=>`<a href="#/bill/${n}">LD ${n}</a>`).join(", ")}</div>`:""}
+    ${(b.heard_with||[]).length?`<div class="src" style="margin:-10px 0 12px">Heard with ${b.heard_with.map(n=>`<a href="#/bill/${n}">${esc(billLabel(n))}</a>`).join(", ")}</div>`:""}
     <div class="tiles btiles">
-      ${billTile(`#${base}?tab=testimony`, fmtN(all.length), `letter${all.length===1?"":"s"}${v2
+      ${W ? billTile(`#${base}`, fmtN((b.witnesses||[]).length), S((b.witnesses||[]).length===1?"count_one":"count_many"))
+          + billTile(`#${base}`, fmtN(cdocs.length), `document${cdocs.length===1?"":"s"}`)
+        : billTile(`#${base}?tab=testimony`, fmtN(all.length), `letter${all.length===1?"":"s"}${v2
         ? (k=>[k.unclear?` · ${fmtN(k.unclear)} unclear`:"", k.no_text?` · ${fmtN(k.no_text)} no readable text`:"", (k.neutral||0)+(k.no_side||0)?` · ${fmtN((k.neutral||0)+(k.no_side||0))} neither or no side`:""].join(""))(syn.computed.counts)
         : unknown?` · ${fmtN(unknown)} no position`:""}`, miniBar)}
       ${billTile(`#${base}?tab=votes`, fmtN(rolls.length), `roll-call vote${rolls.length===1?"":"s"}`)}
-      ${billTile(nOrgs?`#${base}?tab=lobbying`:null, fmtN(nOrgs), `organization${nOrgs===1?"":"s"} lobbied`)}
+      ${FEAT.lobbying?billTile(nOrgs?`#${base}?tab=lobbying`:null, fmtN(nOrgs), `organization${nOrgs===1?"":"s"} lobbied`):""}
       ${billTile(`#${base}?tab=votes`, fmtN(amendments.length), `amendment${amendments.length===1?"":"s"}`)}
     </div>
     ${tabsNav(base, tabs, tab)}`;
 
   // ---- tab bodies
   let body = "", aside = "";
-  if(tab==="testimony" && v2){
-    body = v2Sections(b, all, syn, hearingDate, b.ld) + v2LetterList(all, texts, syn, params, b.ld, b.title);
+  if(tab==="overview" && W){
+    body = witnessPanel(b, texts, k) + inferredSummaryPanel(b);
+  }
+  else if(tab==="testimony" && v2){
+    body = v2Sections(b, all, syn, hearingDate, k) + v2LetterList(all, texts, syn, params, k, b.title);
   }
   else if(tab==="testimony"){
     body = `<div class="panel" id="testimony">
       <h2>Public testimony · ${fmtN(all.length)} on record</h2>
       ${all.length?`<div class="src" style="margin:0 0 6px"><span class="record-tag">Legislature's record</span> Written testimony filed with the ${esc(cname)} Committee${hearingDate?` for the ${esc(fmtDate(hearingDate))} public hearing`:""}.</div>`:""}
-      ${(b.heard_with||[]).length?`<div class="src" style="margin-bottom:6px">Heard with ${b.heard_with.map(n=>`<a href="#/bill/${n}">LD ${n}</a>`).join(", ")}: ${(n=>`${fmtN(n)} of these documents ${n===1?"was":"were"} also filed under ${b.heard_with.length===1?"that bill":"those bills"}`)(all.filter(t=>(t.shared_with||[]).length).length)}. Positions marked * are inferred for LD ${b.ld} only, and left blank when a document states no position on this bill.</div>`:""}
+      ${(b.heard_with||[]).length?`<div class="src" style="margin-bottom:6px">Heard with ${b.heard_with.map(n=>`<a href="#/bill/${n}">${esc(billLabel(n))}</a>`).join(", ")}: ${(n=>`${fmtN(n)} of these documents ${n===1?"was":"were"} also filed under ${b.heard_with.length===1?"that bill":"those bills"}`)(all.filter(t=>(t.shared_with||[]).length).length)}. Positions marked * are inferred for ${esc(billLabel(k))} only, and left blank when a document states no position on this bill.</div>`:""}
       ${all.length?testimonyList(all, texts, params, syn):`<p style="font-size:14.5px;color:var(--ink-2)">${esc(noTestimonySentence(hearingDate))}</p>`}
     </div>`;
   }
@@ -2007,6 +2138,7 @@ async function viewBill(ld, params=new URLSearchParams()){
       ${reports.length?`<h3 class="subh">Committee report${reports.length>1?"s":""}</h3>
         ${reports.map(r=>`<div style="font-size:14px;margin-bottom:10px"><b>${esc(r.label||"Report")}${r.recommendation?` — ${esc(r.recommendation)}`:""}</b>${r.signer_ids&&r.signer_ids.length?`<div style="color:var(--ink-2);margin-top:3px">${r.signer_ids.map(legLink).join(", ")}</div>`:(r.signers&&r.signers.length?`<div style="color:var(--ink-2);margin-top:3px">${r.signers.map(esc).join(", ")}</div>`:"")}</div>`).join("")}`:""}
       ${rolls.length?rollCallList(b, params.get("rc")):`<h3 class="subh">Votes</h3><p style="font-size:14.5px;margin:0">${esc(noVotesSentence(b))}</p>`}
+      ${conferencePanel(b)}
       ${amendments.length?`<h3 class="subh">Amendments · ${fmtN(amendments.length)}</h3><table class="plain"><tr><th>Amendment</th><th>Status</th></tr>
         ${amendments.map(a=>`<tr><td>${a.url?`<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.id)}</a>`:esc(a.id)}</td><td style="white-space:normal">${esc(a.status||"")}${a.sponsor?` · ${esc(a.sponsor)}`:""}${a.fiscal_note_url?` · <a href="${esc(a.fiscal_note_url)}" target="_blank" rel="noopener">fiscal note</a>`:""}</td></tr>`).join("")}
       </table>`:""}
@@ -2017,27 +2149,29 @@ async function viewBill(ld, params=new URLSearchParams()){
   }
   else if(tab==="text"){
     const textLinks = [...docs.map(d=>({label:d.label, url:d.url})), ...amendments.filter(a=>a.url).map(a=>({label:`Amendment ${a.id}${a.status?` (${a.status})`:""}`, url:a.url}))];
+    const fnotes = b.fiscal_notes||[];
     body = `<div class="panel">
         <h2>${sum.official?"Summary from the bill text":"Summary"}</h2>
         ${paras.length?paras.map((p,i)=>`<p class="summary"${i?' style="margin-top:10px"':""}>${esc(p)}</p>`).join(""):`<p class="summary">No summary available.</p>`}
-        ${sum.source?`<div class="src">Source: ${esc(sum.source)}${sum.official?" (Office of the Revisor of Statutes)":""}</div>`:""}
+        ${sum.source?`<div class="src">Source: ${sum.url?`<a href="${esc(sum.url)}" target="_blank" rel="noopener">${esc(sum.source)}</a>`:esc(sum.source)}${sum.official&&STR.summary_official_note?` (${S("summary_official_note")})`:""}</div>`:""}
       </div>
       <div class="panel"><h2>Bill text and amendments</h2>
         ${textLinks.length?textLinks.map(d=>`<div style="font-size:14px;margin-bottom:6px"><a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.label)} ↗</a></div>`).join(""):`<p style="font-size:14px;color:var(--ink-2)">No documents linked.</p>`}
       </div>
-      <div class="panel"><h2>Fiscal status</h2><p style="font-size:14.5px">${esc(b.fiscal_status||"Not recorded")}</p>
+      ${fnotes.length?`<div class="panel"><h2>Fiscal notes</h2>${fnotes.map(f=>`<div style="font-size:14px;margin-bottom:6px"><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.label||"Fiscal note")} ↗</a>${f.date?` <span style="color:var(--ink-3)">· ${esc(fmtDate(f.date))}</span>`:""}</div>`).join("")}${STR.fiscal_note_source?`<div class="src">${S("fiscal_note_source")}</div>`:""}</div>`:""}
+      ${FEAT.fiscal_status?`<div class="panel"><h2>Fiscal status</h2><p style="font-size:14.5px">${esc(b.fiscal_status||"Not recorded")}</p>
         ${b.fiscal_note_url||amendments.some(a=>a.fiscal_note_url)?`<div style="font-size:14px;margin-top:8px">${b.fiscal_note_url?`<div><a href="${esc(b.fiscal_note_url)}" target="_blank" rel="noopener">Fiscal note on the printed bill ↗</a></div>`:""}${amendments.filter(a=>a.fiscal_note_url).map(a=>`<div><a href="${esc(a.fiscal_note_url)}" target="_blank" rel="noopener">Fiscal note on amendment ${esc(a.id)}${a.status?` (${esc(a.status)})`:""} ↗</a></div>`).join("")}</div>`:""}
-        <div class="src"><a href="${esc(GSRC.glossary[1])}" target="_blank" rel="noopener">The Legislature's glossary</a>: a fiscal note describes a measure's fiscal impact; Joint Rule 312 requires one on favorable reports for bills affecting state revenue, appropriations or local spending.</div></div>
+        <div class="src">${S("fiscal_status_note", {glossary_url:(GSRC.glossary||[])[1]||""})}</div></div>`:""}
       ${(b.sources||[]).length?`<div class="panel"><h2>Sources</h2>${b.sources.map(s=>`<div style="font-size:13px;margin-bottom:6px;word-break:break-all"><a href="${esc(s)}" target="_blank" rel="noopener">${esc(s.replace(/^https?:\/\//,""))}</a></div>`).join("")}</div>`:""}`;
   }
   else {
     const top = [...all].sort(relevantSort(texts)).slice(0,5);
-    body = (v2 ? v2OverviewCard(syn, b.ld) + v2BeforeYouTestify(syn, b, hearingDate, params, b.ld) : `
+    body = (v2 ? v2OverviewCard(syn, k) + v2BeforeYouTestify(syn, b, hearingDate, params, k) : `
       <div class="panel" style="padding:16px 20px">
         <h2 style="margin-bottom:4px">Testimony at a glance${all.length?` · ${fmtN(all.length)} letter${all.length===1?"":"s"}`:""}</h2>
         ${all.length?stanceBar(all):`<p style="font-size:14.5px;color:var(--ink-2);margin:0">${esc(noTestimonySentence(hearingDate))}</p>`}
       </div>
-      ${all.length?(syn&&(syn.themes||[]).length?synthesisPanel(syn, params):`<div class="panel" style="padding:16px 20px"><h2 style="margin-bottom:4px">What the testimony says</h2><p style="font-size:14.5px;color:var(--ink-2);margin:0">No written summary of the testimony yet.</p></div>`):""}
+      ${all.length && FEAT.synthesis?(syn&&(syn.themes||[]).length?synthesisPanel(syn, params):`<div class="panel" style="padding:16px 20px"><h2 style="margin-bottom:4px">What the testimony says</h2><p style="font-size:14.5px;color:var(--ink-2);margin:0">No written summary of the testimony yet.</p></div>`):""}
       `) + `
       <div class="panel"><h2>Where it stands</h2>${billStatusStrip(b, hearingDate)}
         <div class="src"><a href="#${base}?tab=votes">Full history and votes →</a></div></div>
@@ -2045,11 +2179,11 @@ async function viewBill(ld, params=new URLSearchParams()){
         <div style="display:flex;flex-direction:column;gap:10px">${top.map(t=>testimonyItem(t, texts[t.id] ?? null, {clamp:true, compact:true, syn: v2 ? syn : null})).join("")}</div>
         <div class="src" style="font-size:14px;margin-top:12px"><a href="#${base}?tab=testimony">See all ${fmtN(all.length)} letter${all.length===1?"":"s"} →</a></div></div>`:""}`;
     aside = `<aside>
-        <div class="panel">
+        ${FEAT.testify?`<div class="panel">
           <h2>Add your voice</h2>
-          <a class="btn primary block" href="${LEG_TESTIFY}" target="_blank" rel="noopener">Testify on the Legislature's site ↗</a>
-          <div class="side-note">The Legislature's online form sends written testimony to the ${esc(cname)} Committee. Submitting through MEPLE is planned for the 133rd Legislature.</div>
-        </div>
+          <a class="btn primary block" href="${esc(M.urls.testify)}" target="_blank" rel="noopener">Testify on the Legislature's site ↗</a>
+          <div class="side-note">${S("aside_testify_note", {committee:cname})}</div>
+        </div>`:""}
         ${mediaPanel(b)}
         ${docs.length?`<div class="panel"><h2>Documents</h2>${docs.map((d,i)=>`<div class="${i?"doc-more":""}" style="font-size:14px;margin-bottom:6px"><a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.label)} ↗</a></div>`).join("")}${docs.length>1?`<div class="doc-all" style="font-size:14px"><a href="#${base}?tab=text">All ${pl(docs.length, "document")} →</a></div>`:""}</div>`:""}
         ${(b.tags||[]).length?`<div class="panel"><h2>Topics</h2><div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -2067,44 +2201,44 @@ async function viewBill(ld, params=new URLSearchParams()){
 }
 
 async function viewTestimony(params){
-  setTitle("Testimony archive");
+  setTitle(STR.archive_h1);
   const rows = await loadTestimonyIndex();
-  const towns = await loadTowns();
+  const towns = FEAT.town_finder ? await loadTowns() : [];
   const st = params.get("position")||params.get("tpos")||"";
   const com = params.get("committee")||"";
   const q = (params.get("q")||"").trim().toLowerCase();
   const page = Math.max(1, Number(params.get("page")||1));
   // Town filter: the town people wrote on their testimony, matched exactly (case-insensitive); several allowed.
   const townList = (params.get("towns")||"").split(",").map(s=>s.trim()).filter(Boolean);
-  const dk = districtKey(params.get("district"));
+  const dk = FEAT.districts ? districtKey(params.get("district")) : null;
   let townSet = null, dTowns = [];
   if(dk){ dTowns = await districtTowns(dk); townSet = new Set(dTowns.map(s=>s.toLowerCase())); }
   if(townList.length){ const s2 = new Set(townList.map(s=>s.toLowerCase())); townSet = townSet ? new Set([...townSet].filter(x=>s2.has(x))) : s2; }
   const all = rows.filter(t=>
     (!st || t.position===st) && (!com || t.committee_code===com) &&
     (!townSet || townSet.has((t.town||"").toLowerCase())) &&
-    (!q || `${t.name||""} ${t.organization||""} ${t.town||""} ld ${t.ld} ${(D.idxByLd[t.ld]||{}).title||""}`.toLowerCase().includes(q))
+    (!q || `${t.name||""} ${t.organization||""} ${t.town||""} ${t.label||""} ${billLabel(bk(t))} ${(D.idxByBill[bk(t)]||{}).title||""}`.toLowerCase().includes(q) || bk(t)===billFromQuery(q))
   );
   const pages = Math.max(1, Math.ceil(all.length/PAGE));
   const slice = all.slice((page-1)*PAGE, page*PAGE);
-  const lds = [...new Set(slice.map(t=>t.ld))];
-  await Promise.all(lds.map(loadTexts));
+  const keys = [...new Set(slice.map(bk))];
+  await Promise.all(keys.map(loadTexts));
   const removeTown = t => townList.filter(x=>x!==t).join(",");
   const CAP = 10000;
   const csv = csvButton("archive", ()=>({name:["testimony", st, com, dk?dk.key:"", townList.join("-"), q?"search-"+q:""],
-      cols:[...letterCols.slice(0,7), ["committee", t=>comName(t.committee_code)], ...letterCols.slice(7)], rows:all.slice(0,CAP)}),
+      cols:[...letterCols().slice(0,7), ["committee", t=>comName(t.committee_code)], ...letterCols().slice(7)], rows:all.slice(0,CAP)}),
     all.length>CAP ? `Download CSV (first ${fmtN(CAP)})` : `Download CSV (${fmtN(all.length)})`);
   const nActive = (com?1:0) + (st?1:0) + (dk?1:0) + townList.length;
   return `
   <div class="page-head"><div class="wrap">
-    <h1>Testimony archive</h1>
-    <p>Every piece of written testimony on the Legislature's public record for the ${esc(D.meta.legislature)}. What Mainers tell their Legislature shouldn't disappear into a filing cabinet.</p>
+    <h1>${S("archive_h1")}</h1>
+    <p>${S("archive_lede")}</p>
   </div></div>
   <div class="wrap">
     ${filterBanner([({support:"Support", neutral:"Neither for nor against", oppose:"Oppose"})[st]||"", com?comName(com):"", dk?districtLabel(dk):"", ...townList, quoted((params.get("q")||"").trim())],
-      all.length, ["position","tpos","committee","district","towns","q"], all.length===1?"testimony":"testimonies")}
+      all.length, ["position","tpos","committee","district","towns","q"], all.length===1?STR.archive_one:STR.archive_many)}
     <div class="toolbar">
-      <input type="search" placeholder="Search by name, organization, town, or LD number…" value="${esc(params.get("q")||"")}" oninput="updateParam('q', this.value, true)" aria-label="Search testimony">
+      <input type="search" placeholder="${S("archive_search")}" value="${esc(params.get("q")||"")}" oninput="updateParam('q', this.value, true)" aria-label="${S("archive_h1")}: search">
       <button type="button" class="btn ghost sm filters-btn" aria-expanded="${tfOpen?"true":"false"}" aria-controls="t-filters" onclick="tfOpen=document.getElementById('t-filters').classList.toggle('open');this.setAttribute('aria-expanded',tfOpen)">Filters${nActive?` (${nActive})`:""}</button>
     </div>
     <div class="t-filters${tfOpen?" open":""}" id="t-filters">
@@ -2119,34 +2253,36 @@ async function viewTestimony(params){
         <option value="neutral" ${st==="neutral"?"selected":""}>– Neither for nor against</option>
         <option value="oppose" ${st==="oppose"?"selected":""}>✗ Oppose</option>
       </select>
-      <select class="half" onchange="updateParam('district', this.value, true)" aria-label="Filter by legislative district">${districtOptions(dk?dk.key:"")}</select>
+      ${FEAT.districts?`<select class="half" onchange="updateParam('district', this.value, true)" aria-label="Filter by legislative district">${districtOptions(dk?dk.key:"")}</select>`:""}
     </div>
-    <div class="filters">
+    ${FEAT.town_finder?`<div class="filters">
       <form onsubmit="event.preventDefault();var v=this.town.value.trim();if(v){updateParam('towns', ${esc(JSON.stringify(townList))}.concat([v]).join(','), true);}" style="display:flex;gap:6px">
         <input name="town" list="towns-dl" placeholder="Add a town…" aria-label="Filter by town" style="width:170px">
         <button class="btn ghost sm" type="submit">Add</button>
       </form>
       ${townDatalist(towns)}
       ${townList.map(t=>`<span class="tchip">${esc(t)}<a href="#" aria-label="Remove ${esc(t)}" onclick="event.preventDefault();updateParam('towns', ${esc(JSON.stringify(removeTown(t)))}, true)">×</a></span>`).join("")}
-    </div>
+    </div>`:""}
     </div>
     ${townSet?`<div class="src" style="margin:-4px 0 12px;color:var(--ink-2)">Filtered by the town people wrote on their testimony. Districts that split a town include the whole town.${dk?` ${esc(districtLabel(dk))}: ${dTowns.map(esc).join(", ")} · <a href="#/district/${dk.key}">District page →</a>`:""}</div>`:""}
-    <div class="result-note"><span>${pl(all.length, "testimony", "testimonies")}${all.some(t=>isInferredSrc(t.position_source))?" · positions marked * are inferred from the text of the testimony":""}</span>${pages>1?`<span>Page ${page} of ${pages}</span>`:""}</div>
+    <div class="result-note"><span>${pl(all.length, STR.archive_one, STR.archive_many)}${all.some(t=>isInferredSrc(t.position_source))?" · positions marked * are inferred from the text of the testimony":""}</span>${pages>1?`<span>Page ${page} of ${pages}</span>`:""}</div>
     <div class="csv-row">${csv}${all.length>CAP?`<span class="src" style="margin:0">The download is capped at ${fmtN(CAP)} rows, in the order shown. Narrow the filters to get the rest.</span>`:""}</div>
     <div class="list">
-      ${slice.length ? slice.map(t=>testimonyItem(t, (D.texts[t.ld]||{})[t.id] ?? null, {showBill:true, clamp:true})).join("") : `<div class="empty">No testimony matches those filters.</div>`}
+      ${slice.length ? slice.map(t=>testimonyItem(t, (D.texts[bk(t)]||{})[t.id] ?? null, {showBill:true, clamp:true})).join("") : `<div class="empty">No ${esc(STR.archive_many)} match those filters.</div>`}
     </div>
     ${pages>1?`<div class="pager"><button ${page<=1?"disabled":""} onclick="updateParam('page',${page-1})">← Previous</button><button ${page>=pages?"disabled":""} onclick="updateParam('page',${page+1})">Next →</button></div>`:""}
   </div>`;
 }
 
 function initials(name){ return name.split(" ").filter(w=>/^[A-Za-z]/.test(w)).map(w=>w[0]).slice(0,2).join(""); }
-function partyName(p){ return {D:"Democrat", R:"Republican", I:"Independent", U:"Unenrolled", N:"", T:""}[p] ?? p ?? ""; }
+// Parties from meta.parties: [code, "Democrat", "Democrats"]. Avatar colors exist for d, r, i and u; others use u.
+function partyName(p){ const x = (M.parties||[]).find(y=>y[0]===p); return x ? x[1] : ({N:"", T:""})[p] ?? p ?? ""; }
+const partyCls = p => { const c = String(p||"u").charAt(0).toLowerCase(); return ["d","r","i","u"].includes(c) ? c : "u"; };
 function fmtDate(iso){
   const d = new Date(iso + "T12:00:00");
   return isNaN(d) ? iso : d.toLocaleDateString("en-US", {month:"short", day:"numeric", year:"numeric"});
 }
-function seatLabel(l){ return l.district==="TRIBE" ? "Tribal Representative" : (l.district?`${l.chamber} District ${l.district}`:""); }
+function seatLabel(l){ return l.district==="TRIBE" ? "Tribal Representative" : (l.district?(M.seat_label||"{chamber} District {district}").replace("{chamber}", l.chamber).replace("{district}", l.district):""); }
 function leftLabel(l){
   if(l.current!==false) return "";
   const how = l.left_reason==="died" ? "Died" : l.left_reason==="resigned" ? "Resigned" : "Left office";
@@ -2154,7 +2290,7 @@ function leftLabel(l){
 }
 function legCard(l){
   return `<a class="leg-card" href="#/legislator/${esc(l.id)}">
-    <div class="avatar ${(l.party||"u").toLowerCase()}" ${l.current===false?'style="opacity:.55"':""}>${esc(initials(l.name))}</div>
+    <div class="avatar ${partyCls(l.party)}" ${l.current===false?'style="opacity:.55"':""}>${esc(initials(l.name))}</div>
     <div>
       ${l.current===false?`<div class="role">Former member · ${esc(leftLabel(l))}</div>`:l.role?`<div class="role">${esc(l.role)}</div>`:""}
       <h3>${l.chamber==="Senate"?"Sen.":"Rep."} ${esc(l.name)}</h3>
@@ -2168,17 +2304,17 @@ function viewCommittees(){
   setTitle("Committees");
   return `
   <div class="page-head"><div class="wrap">
-    <h1>Joint standing committees</h1>
-    <p>Where the real work happens. Every Maine bill gets a public hearing before one of these committees — and every hearing is an opportunity to testify, in person, by Zoom, or in writing.</p>
+    <h1>${S("committees_label")}</h1>
+    <p>${S("committees_lede")}</p>
   </div></div>
   <div class="wrap">
     <div class="grid-3" style="padding:28px 0 64px">
       ${D.committees.map(c=>{
-        const n = D.index.filter(b=>b.committee_code===c.code).length;
-        const t = D.index.filter(b=>b.committee_code===c.code).reduce((s,b)=>s+(b.testimony_count||0),0);
+        const bs = D.index.filter(b=>inCom(b, c.code));
+        const n = bs.length, t = bs.reduce((s,b)=>s+tc(b),0);
         return `<a class="com-card" href="#/committee/${esc(c.code)}">
           <h3>${esc(c.name)}</h3>
-          <div class="meta">${fmtN(n)} bill${n===1?"":"s"}${t?` · ${pl(t, "testimony", "testimonies")}`:""}${(c.members||[]).length?` · ${c.members.length} members`:""}</div>
+          <div class="meta">${fmtN(n)} bill${n===1?"":"s"}${t?` · ${tNoun(t)}`:""}${(c.members||[]).length?` · ${c.members.length} members`:""}</div>
         </a>`;
       }).join("")}
     </div>
@@ -2193,7 +2329,7 @@ async function viewLegislators(params){
   const pt = params.get("party")||"";
   const ms = params.get("members")||"current";
   const town = (params.get("town")||"").trim();
-  const towns = await loadTowns();
+  const towns = FEAT.town_finder ? await loadTowns() : [];
   const anyFormer = D.legislators.some(l=>l.current===false);
   const list = D.legislators.filter(l => (!q || `${l.name} ${(l.towns||[]).join(" ")} ${l.district||""}`.toLowerCase().includes(q)) && (!ch || l.chamber===ch) && (!pt || l.party===pt)
       && (ms==="all" || (ms==="former" ? l.current===false : l.current!==false)))
@@ -2202,23 +2338,23 @@ async function viewLegislators(params){
   return `
   <div class="page-head"><div class="wrap">
     <h1>Legislators</h1>
-    <p>Maine's citizen Legislature: 151 Representatives, 35 Senators and non-voting tribal representatives.${D.meta.counts&&D.meta.counts.house_vacancies?` ${D.meta.counts.house_vacancies} House seat${D.meta.counts.house_vacancies>1?"s are":" is"} vacant.`:""}</p>
+    <p>${S("legislators_lede")}${D.meta.counts&&D.meta.counts.house_vacancies?` ${D.meta.counts.house_vacancies} House seat${D.meta.counts.house_vacancies>1?"s are":" is"} vacant.`:""}</p>
   </div></div>
   <div class="wrap">
-    <div class="panel" id="find" style="margin-top:24px">
+    ${FEAT.town_finder?`<div class="panel" id="find" style="margin-top:24px">
       <h2>Find your legislators</h2>
       <form class="filters" style="margin:0" onsubmit="event.preventDefault();updateParam('town', this.town.value.trim(), true)">
-        <input name="town" list="towns-dl" type="search" placeholder="Your town, e.g. Wells" value="${esc(town)}" aria-label="Your town" style="flex:1;min-width:200px" onchange="if(this.value.trim())updateParam('town', this.value.trim(), true)">
+        <input name="town" list="towns-dl" type="search" placeholder="${S("town_placeholder")}" value="${esc(town)}" aria-label="Your town" style="flex:1;min-width:200px" onchange="if(this.value.trim())updateParam('town', this.value.trim(), true)">
         <button class="btn primary" type="submit">Show my legislators</button>
       </form>
       ${townDatalist(towns)}
       <div class="src">Pick your town or township. Towns split between districts list every member who represents part of the town.</div>
     </div>
-    ${town?townLegislators(town, towns):""}
+    ${town?townLegislators(town, towns):""}`:`<div style="height:24px"></div>`}
     <div class="toolbar">
       <input type="search" placeholder="Search by name, town, or district…" value="${esc(params.get("q")||"")}" oninput="updateParam('q', this.value, true)" aria-label="Search legislators">
       <select class="half" onchange="updateParam('chamber', this.value, true)" aria-label="Chamber"><option value="">Both chambers</option><option value="House" ${ch==="House"?"selected":""}>House</option><option value="Senate" ${ch==="Senate"?"selected":""}>Senate</option></select>
-      <select class="half" onchange="updateParam('party', this.value, true)" aria-label="Party"><option value="">All parties</option><option value="D" ${pt==="D"?"selected":""}>Democrat</option><option value="R" ${pt==="R"?"selected":""}>Republican</option><option value="I" ${pt==="I"?"selected":""}>Independent</option><option value="U" ${pt==="U"?"selected":""}>Unenrolled</option></select>
+      <select class="half" onchange="updateParam('party', this.value, true)" aria-label="Party"><option value="">All parties</option>${(M.parties||[]).filter(p=>D.legislators.some(l=>l.party===p[0])).map(p=>`<option value="${esc(p[0])}" ${pt===p[0]?"selected":""}>${esc(p[1])}</option>`).join("")}</select>
       ${anyFormer?`<select onchange="updateParam('members', this.value, true)" aria-label="Current or former members"><option value="current" ${ms==="current"?"selected":""}>Current members</option><option value="former" ${ms==="former"?"selected":""}>Former members this session</option><option value="all" ${ms==="all"?"selected":""}>All who served</option></select>`:""}
     </div>
     ${filterBanner([quoted((params.get("q")||"").trim()), ch, pt?partyName(pt)+"s":"", ms!=="current"?({former:"Former members", all:"All who served"})[ms]:""], list.length, ["q","chamber","party","members"], "legislators")}
@@ -2261,19 +2397,19 @@ async function viewLegislator(id, params=new URLSearchParams()){
   const sponsored = D.index.filter(b=>b.sponsor_id===id);
   const cosponsored = D.index.filter(b=>(b.cosponsor_ids||[]).includes(id));
   const coms = (l.committees||[]).map(c=>typeof c==="string"?{code:c}:c);
-  const finIdx = await loadOptional("finance/index.json");
+  const finIdx = FEAT.finance ? await loadOptional("finance/index.json") : null;
   const [det, fin] = await Promise.all([loadOptional(`legislators/${encodeURIComponent(id)}.json`),
     finIdx && (finIdx.ids||[]).includes(id) ? loadOptional(`finance/${encodeURIComponent(id)}.json`) : null]);
-  const votes = (det&&det.votes)||[], sigs = (det&&det.signatures)||[];
+  const votes = (det&&det.votes)||[], sigs = FEAT.committee_reports ? (det&&det.signatures)||[] : [];
   const enacted = sponsored.filter(b=>b.status==="enacted").length;
-  const tTotal = sponsored.reduce((s,b)=>s+(b.testimony_count||0),0);
+  const tTotal = sponsored.reduce((s,b)=>s+tc(b),0);
   const pos = sponsored.reduce((a,b)=>{ const p=b.positions||{}; a.support+=p.support||0; a.neutral+=p.neutral||0; a.oppose+=p.oppose||0; return a; }, {support:0,neutral:0,oppose:0});
   const base = `/legislator/${encodeURIComponent(id)}`;
   const tabs = [["overview","Overview"],["sponsored","Sponsored",sponsored.length],["cosponsored","Cosponsored",cosponsored.length],
-    ["votes","Votes",votes.length],["committee","Committee work",sigs.length],["testimony","Testimony",tTotal], ...(fin?[["money","Money"]]:[])];
+    ["votes","Votes",votes.length],...(FEAT.committee_reports?[["committee","Committee work",sigs.length]]:[]),["testimony",STR.tab_testimony,tTotal], ...(fin?[["money","Money"]]:[])];
   const n = Math.max(25, Number(params.get("n"))||25);
-  const sortBills = (list, s) => [...list].sort(s==="ld" ? (a,b)=>a.ld-b.ld : s==="status" ? (a,b)=>String(a.status).localeCompare(String(b.status)) || a.ld-b.ld : (a,b)=>(b.testimony_count||0)-(a.testimony_count||0) || a.ld-b.ld);
-  const sortSel = s => `<select onchange="updateParam('sort', this.value, true)" aria-label="Sort bills"><option value="">Most testimony</option><option value="ld" ${s==="ld"?"selected":""}>LD number</option><option value="status" ${s==="status"?"selected":""}>Outcome</option></select>`;
+  const sortBills = (list, s) => [...list].sort(s==="ld" ? cmpBill : s==="status" ? (a,b)=>String(a.status).localeCompare(String(b.status)) || cmpBill(a,b) : (a,b)=>tc(b)-tc(a) || cmpBill(a,b));
+  const sortSel = s => `<select onchange="updateParam('sort', this.value, true)" aria-label="Sort bills"><option value="">${S("sort_most")}</option><option value="ld" ${s==="ld"?"selected":""}>${S("sort_number")}</option><option value="status" ${s==="status"?"selected":""}>Outcome</option></select>`;
   const billList = (list, label) => {
     const s = params.get("sort")||"";
     const sorted = sortBills(list, s);
@@ -2287,47 +2423,48 @@ async function viewLegislator(id, params=new URLSearchParams()){
   else if(tab==="votes"){
     const vf = params.get("v")||"", vc = params.get("vc")||"";
     const kind = v => /^(yea|yes|aye)/i.test(v||"") ? "yea" : /^(nay|no)/i.test(v||"") ? "nay" : "absent";
-    const vcoms = [...new Set(votes.map(v=>(D.idxByLd[v.ld]||{}).committee_code).filter(Boolean))].sort((a,b)=>comName(a).localeCompare(comName(b)));
+    const vcoms = [...new Set(votes.flatMap(v=>billComs(D.idxByBill[bk(v)]||{})))].sort((a,b)=>comName(a).localeCompare(comName(b)));
     const vqRaw = params.get("q")||"", vq = vqRaw.trim().toLowerCase();
-    const ldq = (vq.match(/^(?:ld\s*)?(\d+)$/)||[])[1];
-    const list = votes.filter(v=>(!vf || kind(v.vote)===vf) && (!vc || (D.idxByLd[v.ld]||{}).committee_code===vc) &&
-      (!vq || (ldq ? String(v.ld)===ldq : `ld ${v.ld} ${v.title||""} ${v.motion||""} ${plainMotion(v.motion)}`.toLowerCase().includes(vq))));
-    const explain = ldq && !list.length ? await explainNoVote(l, Number(ldq), votes) : "";
-    const comLine = ldq ? await committeeReportLine(l, Number(ldq)) : "";
+    const ldq = billFromQuery(vq);
+    const list = votes.filter(v=>(!vf || kind(v.vote)===vf) && (!vc || inCom(D.idxByBill[bk(v)]||{}, vc)) &&
+      (!vq || (ldq ? bk(v)===ldq : `${billLabel(bk(v))} ${v.title||""} ${v.motion||""} ${plainMotion(v.motion)}`.toLowerCase().includes(vq))));
+    const explain = ldq && !list.length ? await explainNoVote(l, ldq, votes) : "";
+    const comLine = ldq ? await committeeReportLine(l, ldq) : "";
     const voteCls = v => ({yea:"support", nay:"oppose"})[kind(v)] || "neutral";
     const nv = Math.max(50, Number(params.get("n"))||50);
     body = `<div class="panel">
-      ${filterBanner([vf?({yea:"Yea", nay:"Nay", absent:"Absent / not voting"})[vf]:"", vc?comName(vc):"", ldq?`LD ${ldq}`:quoted(vqRaw.trim())], list.length, ["v","vc","q"], list.length===1?"vote":"votes")}
-      <div class="toolbar" style="margin-bottom:10px"><input type="search" placeholder="Search these votes by LD number or keyword" value="${esc(vqRaw)}" oninput="updateParam('q', this.value, true)" aria-label="Search these votes by LD number or keyword"></div>
+      ${filterBanner([vf?({yea:"Yea", nay:"Nay", absent:"Absent / not voting"})[vf]:"", vc?comName(vc):"", ldq?billLabel(ldq):quoted(vqRaw.trim())], list.length, ["v","vc","q"], list.length===1?"vote":"votes")}
+      <div class="toolbar" style="margin-bottom:10px"><input type="search" placeholder="Search these votes by ${S("bill_number")} or keyword" value="${esc(vqRaw)}" oninput="updateParam('q', this.value, true)" aria-label="Search these votes by ${S("bill_number")} or keyword"></div>
       <div class="filters">
         <select onchange="updateParam('v', this.value, true)" aria-label="Filter by vote"><option value="">All votes (${fmtN(votes.length)})</option>${["yea","nay","absent"].map(k=>`<option value="${k}" ${vf===k?"selected":""}>${k==="absent"?"Absent / not voting":k[0].toUpperCase()+k.slice(1)} (${fmtN(votes.filter(v=>kind(v.vote)===k).length)})</option>`).join("")}</select>
         <select onchange="updateParam('vc', this.value, true)" aria-label="Filter by committee"><option value="">All committees</option>${vcoms.map(c=>`<option value="${esc(c)}" ${vc===c?"selected":""}>${esc(comName(c))}</option>`).join("")}</select>
         <span class="src" style="margin:0">${fmtN(list.length)} roll-call vote${list.length===1?"":"s"}</span>
         ${list.length?csvButton("leg-votes", ()=>({name:[id, "votes", vf, vc, vq?"search-"+vq:""], rows:list, cols:[
-          ["legislator", ()=>legName(id)], ["date", v=>v.date], ["chamber", v=>({H:"House",S:"Senate"})[v.chamber]||v.chamber], ["ld", v=>v.ld], ["bill_title", v=>v.title],
+          ["legislator", ()=>legName(id)], ["date", v=>v.date], ["chamber", v=>({H:"House",S:"Senate"})[v.chamber]||v.chamber], [M.bill.csv_column, v=>bk(v)], ["bill_title", v=>v.title],
           ["motion", v=>plainMotion(v.motion)], ["motion_as_recorded", v=>v.motion], ["vote", v=>v.vote], ["yea", v=>v.yea], ["nay", v=>v.nay], ["result", v=>v.result],
-          ["meple_url", v=>`${SITE_URL}#/bill/${v.ld}?tab=votes`], ["bill_status_url", v=>billStatusUrl(v.ld)]]})):""}
+          [`${M.site.file_prefix}_url`, v=>`${siteUrl()}#/bill/${bk(v)}?tab=votes`], ["bill_status_url", v=>billStatusUrl(bk(v))]]})):""}
       </div>
       ${comLine?`<p class="com-line" style="font-size:14.5px;margin:12px 0 4px"><b>Committee:</b> ${comLine}</p>`:""}
       ${explain?`<p style="font-size:14.5px;margin:12px 0 4px">${explain}</p>`:!list.length?`<p style="font-size:14.5px;color:var(--ink-2)">No votes match.</p>`:`<table class="plain votes-tbl"><tr><th>Date</th><th>Bill and motion</th><th>Vote</th></tr>
-      ${list.slice(0,nv).map(v=>`<tr><td>${esc(v.date||"")}</td><td style="white-space:normal"><div class="m-date">${esc(v.date?fmtDate(v.date):"")}</div><a href="#/bill/${v.ld}">LD ${v.ld}</a> <span class="clamp2" style="font-size:12.5px;color:var(--ink-2)" title="${esc(v.title||"")}">${esc(v.title||"")}</span><div style="font-size:12.5px;color:var(--ink-3)">${glossLink(motionGlossId(v.motion), plainMotion(v.motion), ` Recorded as: ${v.motion||""}`)}${v.yea!=null?` · ${v.yea}–${v.nay}`:""}${v.result?` · ${esc(v.result)}`:""}</div></td><td><span class="stance-pill ${voteCls(v.vote)}">${esc(v.vote||"—")}</span></td></tr>`).join("")}
+      ${list.slice(0,nv).map(v=>`<tr><td>${esc(v.date||"")}</td><td style="white-space:normal"><div class="m-date">${esc(v.date?fmtDate(v.date):"")}</div><a href="#/bill/${bk(v)}">${esc(billLabel(bk(v)))}</a> <span class="clamp2" style="font-size:12.5px;color:var(--ink-2)" title="${esc(v.title||"")}">${esc(v.title||"")}</span><div style="font-size:12.5px;color:var(--ink-3)">${glossLink(motionGlossId(v.motion), plainMotion(v.motion), ` Recorded as: ${v.motion||""}`)}${v.yea!=null?` · ${v.yea}–${v.nay}`:""}${v.result?` · ${esc(v.result)}`:""}</div></td><td><span class="stance-pill ${voteCls(v.vote)}">${esc(v.vote||"—")}</span></td></tr>`).join("")}
       </table>`}${moreBtn("n", Math.min(nv, list.length), list.length, 50)}</div>`;
   }
-  else if(tab==="committee"){
+  else if(tab==="committee" && FEAT.committee_reports){
     body = `<div class="panel"><h2>Committee assignments</h2>${coms.length?coms.map(c=>`<div style="font-size:14.5px;margin-bottom:6px"><a href="#/committee/${esc(c.code)}">${esc(comName(c.code))}</a>${c.role?` <span style="color:var(--ink-3)">· ${esc(c.role)}</span>`:""}</div>`).join(""):`<p style="font-size:14px;color:var(--ink-2)">No current assignments.</p>`}</div>
       <div class="panel"><h2>Committee reports signed · ${fmtN(sigs.length)}</h2>
       <p class="src" style="margin:-4px 0 10px">Lists divided reports, where the Legislature records who signed each report. Unanimous reports don't name members.</p>
       ${sigs.length?`<table class="plain"><tr><th>Bill</th><th>Report</th></tr>
-      ${sigs.slice(0,n).map(s=>`<tr><td style="white-space:normal"><a href="#/bill/${s.ld}">LD ${s.ld}</a> <span class="clamp2" style="font-size:12.5px;color:var(--ink-2)">${esc(s.title||"")}</span></td><td style="white-space:normal">${esc(s.report||"")}${s.recommendation?` — ${esc(s.recommendation)}`:""}${s.signer_count?` <span style="color:var(--ink-3)">(${s.signer_count} signers)</span>`:""}</td></tr>`).join("")}
+      ${sigs.slice(0,n).map(s=>`<tr><td style="white-space:normal"><a href="#/bill/${bk(s)}">${esc(billLabel(bk(s)))}</a> <span class="clamp2" style="font-size:12.5px;color:var(--ink-2)">${esc(s.title||"")}</span></td><td style="white-space:normal">${esc(s.report||"")}${s.recommendation?` — ${esc(s.recommendation)}`:""}${s.signer_count?` <span style="color:var(--ink-3)">(${s.signer_count} signers)</span>`:""}</td></tr>`).join("")}
       </table>${moreBtn("n", Math.min(n, sigs.length), sigs.length)}`:`<p style="font-size:14px;color:var(--ink-2)">None recorded.</p>`}</div>`;
   }
   else if(tab==="testimony"){
-    const withT = sortBills(sponsored.filter(b=>b.testimony_count), "");
-    body = `<div class="panel"><h2>Testimony on bills they sponsored · ${pl(tTotal, "letter")} on ${pl(withT.length, "bill")}</h2>
-      ${countsBar(pos, {unknown: tTotal-pos.support-pos.neutral-pos.oppose})}
-      <div style="margin-top:12px">${withT.slice(0,n).map(b=>billMini(b, `<span style="min-width:150px">${countsBar(b.positions, {total:b.testimony_count})}</span>`)).join("")}</div>
+    const withT = sortBills(sponsored.filter(b=>tc(b)), "");
+    const bars = FEAT.position_bars;
+    body = `<div class="panel"><h2>${S("leg_testimony_h2")} · ${bars?pl(tTotal, "letter"):tNoun(tTotal)} on ${pl(withT.length, "bill")}</h2>
+      ${bars?countsBar(pos, {unknown: tTotal-pos.support-pos.neutral-pos.oppose}):""}
+      <div style="margin-top:12px">${withT.slice(0,n).map(b=>billMini(b, bars?`<span style="min-width:150px">${countsBar(b.positions, {total:tc(b)})}</span>`:"")).join("")}</div>
       ${moreBtn("n", Math.min(n, withT.length), withT.length)}
-      <div class="src">Positions are inferred from the text of each letter.</div></div>`;
+      ${bars?`<div class="src">Positions are inferred from the text of each letter.</div>`:""}</div>`;
   }
   else if(tab==="money" && fin){
     const src = fin.by_source||[];
@@ -2352,36 +2489,36 @@ async function viewLegislator(id, params=new URLSearchParams()){
   else {
     const top5 = sortBills(sponsored, "").slice(0,5);
     body = `<div class="ov-grid">
-      <div class="panel"><h2>Most-testified bills they sponsored</h2>
+      <div class="panel"><h2>${S("leg_top_h2")}</h2>
         ${top5.length?top5.map(b=>billMini(b)).join(""):`<p style="color:var(--ink-2);font-size:14.5px">No sponsored bills in the loaded data.</p>`}
         ${sponsored.length>5?`<div class="src"><a href="#${base}?tab=sponsored">All ${fmtN(sponsored.length)} sponsored bills →</a></div>`:""}
       </div>
       <div>
-        <div class="panel"><h2>Testimony on their bills</h2>${countsBar(pos, {unknown: tTotal-pos.support-pos.neutral-pos.oppose})}
-          <div class="src"><a href="#${base}?tab=testimony">By bill →</a> · Positions inferred from the letters.</div></div>
+        ${FEAT.position_bars?`<div class="panel"><h2>Testimony on their bills</h2>${countsBar(pos, {unknown: tTotal-pos.support-pos.neutral-pos.oppose})}
+          <div class="src"><a href="#${base}?tab=testimony">By bill →</a> · Positions inferred from the letters.</div></div>`:""}
         <div class="panel"><h2>Committees</h2>${coms.length?coms.map(c=>`<div style="font-size:14px;margin-bottom:5px"><a href="#/committee/${esc(c.code)}">${esc(comName(c.code))}</a>${c.role&&c.role!=="Member"?` <span style="color:var(--ink-3)">· ${esc(c.role)}</span>`:""}</div>`).join(""):`<p style="font-size:14px;color:var(--ink-2)">${l.current===false?"No longer serving.":"No committee assignments."}</p>`}</div>
       </div>
     </div>`;
   }
   const towns = l.towns||[];
-  const distKey = l.district && l.district!=="TRIBE" ? `${l.chamber==="Senate"?"sd":"hd"}-${l.district}` : null;
+  const distKey = FEAT.districts && l.district && l.district!=="TRIBE" ? `${l.chamber==="Senate"?"sd":"hd"}-${l.district}` : null;
   return `
   <div class="wrap" style="padding-bottom:56px">
     <div class="crumb" style="margin-top:22px"><a href="#/legislators">Legislators</a> / ${esc(l.name)}</div>
     <div class="prof-head">
-      <div class="avatar ${(l.party||"u").toLowerCase()}" style="width:64px;height:64px;font-size:20px${l.current===false?";opacity:.55":""}">${esc(initials(l.name))}</div>
+      <div class="avatar ${partyCls(l.party)}" style="width:64px;height:64px;font-size:20px${l.current===false?";opacity:.55":""}">${esc(initials(l.name))}</div>
       <div style="min-width:0;flex:1">
         ${l.current===false?`<div class="kicker" style="color:var(--ink-3)">Former member · ${esc(leftLabel(l))}</div>`:l.role?`<div class="kicker">${esc(l.role)}</div>`:""}
         <h1>${l.chamber==="Senate"?"Sen.":"Rep."} ${esc(l.name)}</h1>
-        <div class="sub">${esc([partyName(l.party), l.chamber, distKey?`District ${l.district}`:seatLabel(l)].filter(Boolean).join(" · "))}${distKey?` · <a href="#/district/${distKey}">district page</a>`:""}</div>
+        <div class="sub">${esc([partyName(l.party), l.chamber, distKey?`District ${l.district}`:seatLabel(l), FEAT.districts?"":l.town].filter(Boolean).join(" · "))}${distKey?` · <a href="#/district/${distKey}">district page</a>`:""}</div>
         ${towns.length?`<div class="sub" style="font-size:13.5px;color:var(--ink-3)">${esc(towns.slice(0,8).join(", "))}${towns.length>8?` and ${towns.length-8} more`:""}</div>`:""}
         ${l.current===false?`<div class="sub" style="margin-top:4px">${l.replaced_by&&D.legById[l.replaced_by]?`Succeeded by ${legLink(l.replaced_by)}.`:"The seat is vacant."}</div>`:""}
         ${coms.length?`<div class="badges">${comBadges(coms)}</div>`:""}
-        ${l.url?`<div class="src" style="margin-top:10px"><a href="${esc(l.url)}" target="_blank" rel="noopener">Official profile on legislature.maine.gov ↗</a></div>`:""}
+        ${l.url||l.email?`<div class="src" style="margin-top:10px">${l.url?`<a href="${esc(l.url)}" target="_blank" rel="noopener">Official profile on ${esc(M.urls.official_site_label)} ↗</a>`:""}${l.url&&l.email?" · ":""}${l.email?`<a href="mailto:${esc(l.email)}">${esc(l.email)}</a>`:""}</div>`:""}
       </div>
     </div>
     ${tiles([[fmtN(sponsored.length),"Sponsored"],[fmtN(enacted),"Enacted",`of ${fmtN(sponsored.length)} sponsored`],[fmtN(cosponsored.length),"Cosponsored"],
-             [fmtN(votes.length),"Roll-call votes"],[fmtN(sigs.length),"Committee reports signed"],[fmtN(tTotal),"Testimony on their bills"]])}
+             [fmtN(votes.length),"Roll-call votes"],...(FEAT.committee_reports?[[fmtN(sigs.length),"Committee reports signed"]]:[]),[fmtN(tTotal),STR.leg_testimony_h2]])}
     ${tabsNav(base, tabs, tabs.some(t=>t[0]===tab)?tab:"overview")}
     ${body}
   </div>`;
@@ -2390,7 +2527,8 @@ async function viewLegislator(id, params=new URLSearchParams()){
 // Votes tab search for one LD: the committee report this member signed, or, for a unanimous report from the member's
 // committee, a note that unanimous reports don't name members. Never attributes a unanimous vote to a named member.
 async function committeeReportLine(l, ld){
-  const row = D.idxByLd[ld]; if(!row) return "";
+  if(!FEAT.committee_reports) return "";
+  const row = D.idxByBill[ld]; if(!row) return "";
   let b; try { b = await loadBill(ld); } catch(e){ return ""; }
   const cn = comName(b.committee_code);
   const acts = b.committee_actions||[];
@@ -2403,9 +2541,9 @@ async function committeeReportLine(l, ld){
 }
 // Why a member has no roll-call vote on a bill, for the Votes tab search.
 async function explainNoVote(l, ld, votes){
-  const row = D.idxByLd[ld];
-  if(!row) return `No bill LD ${ld} in the ${esc(D.meta.legislature)}.`;
-  const link = `<a href="#/bill/${ld}">LD ${ld}</a>`;
+  const row = D.idxByBill[ld];
+  if(!row) return `No bill ${esc(billLabel(ld))} in the ${esc(D.meta.legislature)}.`;
+  const link = `<a href="#/bill/${ld}">${esc(billLabel(ld))}</a>`;
   const who = `${l.chamber==="Senate"?"Sen.":"Rep."} ${esc(l.name)}`;
   let b; try { b = await loadBill(ld); } catch(e){ return ""; }
   const rolls = b.roll_calls||[];
@@ -2430,56 +2568,56 @@ async function explainNoVote(l, ld, votes){
   else if(rd.length && rd[0] > dates[dates.length-1]) why = ` These votes came after ${who}'s last recorded roll-call vote on ${esc(fmtDate(dates[dates.length-1]))}.`;
   return `${who} is not recorded on the roll calls for ${link}.${why}`;
 }
-const OUTCOMES = [["enacted","Enacted"],["died","Died"],["vetoed","Vetoed"],["withdrawn","Withdrawn"],["pending","Pending"],["held","Held by Governor"]];
+const OUTCOMES = () => ["enacted","died","vetoed","withdrawn","pending","held"].filter(k=>STATUS_LABELS[k]).map(k=>[k, STATUS_LABELS[k]]);
 async function viewCommittee(code, params=new URLSearchParams()){
   const c = D.comByCode[code];
   if(!c) return `<div class="wrap"><div class="empty">Committee not found. <a href="#/committees">Back to committees</a></div></div>`;
   setTitle(`${c.name} Committee`);
   const tab = params.get("tab")||"overview";
-  const lobIdx = await loadOptional("lobbying/index.json");
-  const bills = D.index.filter(b=>b.committee_code===code);
+  const bills = D.index.filter(b=>inCom(b, code));
   const members = (c.members||[]).map(m=>typeof m==="string"?{id:m}:m);
-  const tTotal = bills.reduce((s,b)=>s+(b.testimony_count||0),0);
+  const tTotal = bills.reduce((s,b)=>s+tc(b),0);
   const pos = bills.reduce((a,b)=>{ const p=b.positions||{}; a.support+=p.support||0; a.neutral+=p.neutral||0; a.oppose+=p.oppose||0; return a; }, {support:0,neutral:0,oppose:0});
-  const byOutcome = OUTCOMES.map(([k,l])=>[k,l,bills.filter(b=>b.status===k).length]).filter(x=>x[2]);
+  const byOutcome = OUTCOMES().map(([k,l])=>[k,l,bills.filter(b=>b.status===k).length]).filter(x=>x[2]);
   const hearings = bills.filter(b=>b.hearing_date).length;
   const base = `/committee/${encodeURIComponent(code)}`;
-  const tabs = [["overview","Overview"],["bills","Bills",bills.length],["testimony","Testimony",tTotal],["members","Members",members.length]];
+  const tabs = [["overview","Overview"],["bills","Bills",bills.length],["testimony",STR.tab_testimony,tTotal],["members","Members",members.length]];
   const n = Math.max(25, Number(params.get("n"))||25);
-  const byT = [...bills].sort((a,b)=>(b.testimony_count||0)-(a.testimony_count||0) || a.ld-b.ld);
+  const byT = [...bills].sort((a,b)=>tc(b)-tc(a) || cmpBill(a,b));
   const memberLine = m => `<div style="font-size:14px;margin-bottom:6px">${legLink(m.id)}${m.role&&m.role!=="Member"?` <span style="color:var(--ink-3)">· ${esc(m.role)}</span>`:""}</div>`;
   let body = "";
   if(tab==="bills"){
     const o = params.get("o")||"", s = params.get("sort")||"testimony";
-    const list = bills.filter(b=>!o || b.status===o).sort(s==="hearing" ? (a,b)=>String(b.hearing_date||"").localeCompare(String(a.hearing_date||"")) || a.ld-b.ld : s==="ld" ? (a,b)=>a.ld-b.ld : s==="lobbied" ? byLobbied : (a,b)=>(b.testimony_count||0)-(a.testimony_count||0) || a.ld-b.ld);
-    body = `<div class="panel">${filterBanner([o?(OUTCOMES.find(x=>x[0]===o)||[,o])[1]:"", s!=="testimony"?`sorted by ${({hearing:"Hearing date", lobbied:"Most lobbied", ld:"LD number"})[s]||s}`:""], list.length, ["o","sort"], list.length===1?"bill":"bills")}<div class="filters">
+    const list = bills.filter(b=>!o || b.status===o).sort(s==="hearing" ? (a,b)=>String(b.hearing_date||"").localeCompare(String(a.hearing_date||"")) || cmpBill(a,b) : s==="ld" ? cmpBill : s==="lobbied" && FEAT.lobbying ? byLobbied : (a,b)=>tc(b)-tc(a) || cmpBill(a,b));
+    body = `<div class="panel">${filterBanner([o?(OUTCOMES().find(x=>x[0]===o)||[,o])[1]:"", s!=="testimony"?`sorted by ${({hearing:"Hearing date", lobbied:"Most lobbied", ld:STR.sort_number})[s]||s}`:""], list.length, ["o","sort"], list.length===1?"bill":"bills")}<div class="filters">
         <select onchange="updateParam('o', this.value, true)" aria-label="Filter by outcome"><option value="">Any outcome (${fmtN(bills.length)})</option>${byOutcome.map(([k,l,cnt])=>`<option value="${k}" ${o===k?"selected":""}>${l} (${fmtN(cnt)})</option>`).join("")}</select>
-        <select onchange="updateParam('sort', this.value, true)" aria-label="Sort"><option value="testimony">Most testimony</option><option value="hearing" ${s==="hearing"?"selected":""}>Hearing date (newest)</option><option value="lobbied" ${s==="lobbied"?"selected":""}>Most lobbied</option><option value="ld" ${s==="ld"?"selected":""}>LD number</option></select>
+        <select onchange="updateParam('sort', this.value, true)" aria-label="Sort"><option value="testimony">${S("sort_most")}</option>${FEAT.public_hearings?`<option value="hearing" ${s==="hearing"?"selected":""}>Hearing date (newest)</option>`:""}${FEAT.lobbying?`<option value="lobbied" ${s==="lobbied"?"selected":""}>Most lobbied</option>`:""}<option value="ld" ${s==="ld"?"selected":""}>${S("sort_number")}</option></select>
         <span class="src" style="margin:0">${fmtN(list.length)} bill${list.length===1?"":"s"}</span>
-        ${csvButton("committee-bills", ()=>({name:[code, "bills", o], cols:billCols, rows:list}))}</div>
-      ${s==="lobbied"?`<div class="src" style="margin:0 0 10px;color:var(--ink-2)"><b>Most lobbied:</b> ${esc(LOBBY_NOTE)} Sorted by organizations, then monthly reports; never by pay.</div>`:""}
+        ${csvButton("committee-bills", ()=>({name:[code, "bills", o], cols:billCols(), rows:list}))}</div>
+      ${s==="lobbied"&&FEAT.lobbying?`<div class="src" style="margin:0 0 10px;color:var(--ink-2)"><b>Most lobbied:</b> ${esc(LOBBY_NOTE)} Sorted by organizations, then monthly reports; never by pay.</div>`:""}
       ${list.slice(0,n).map(b=>billMini(b, b.hearing_date?`<span class="tcount">Hearing ${esc(b.hearing_date)}</span>`:"")).join("")}
       ${moreBtn("n", Math.min(n, list.length), list.length)}</div>`;
   }
   else if(tab==="testimony"){
-    const withT = byT.filter(b=>b.testimony_count);
-    body = `<div class="panel"><h2>${pl(tTotal, "testimony", "testimonies")} on ${pl(withT.length, "bill")}</h2>
-      ${countsBar(pos, {unknown: tTotal-pos.support-pos.neutral-pos.oppose})}
-      <div class="src"><a href="#/testimony?committee=${esc(code)}">Read all testimony to this committee in the archive →</a> · Positions inferred from the letters.</div>
-      <div style="margin-top:12px">${withT.slice(0,n).map(b=>billMini(b, `<span style="min-width:150px">${countsBar(b.positions, {total:b.testimony_count})}</span>`)).join("")}</div>
+    const withT = byT.filter(b=>tc(b));
+    const bars = FEAT.position_bars;
+    body = `<div class="panel"><h2>${tNoun(tTotal)} on ${pl(withT.length, "bill")}</h2>
+      ${bars?countsBar(pos, {unknown: tTotal-pos.support-pos.neutral-pos.oppose}):""}
+      <div class="src"><a href="#/testimony?committee=${esc(code)}">${S("com_archive_link")}</a>${bars?" · Positions inferred from the letters.":""}</div>
+      <div style="margin-top:12px">${withT.slice(0,n).map(b=>billMini(b, bars?`<span style="min-width:150px">${countsBar(b.positions, {total:tc(b)})}</span>`:"")).join("")}</div>
       ${moreBtn("n", Math.min(n, withT.length), withT.length)}</div>`;
   }
   else if(tab==="members"){
     body = `<div class="grid-2">${members.map(m=>D.legById[m.id]?legCard({...D.legById[m.id], role: m.role&&m.role!=="Member"?m.role:D.legById[m.id].role}):"").join("")}</div>`;
   }
   else {
-    const lobbied = bills.filter(b=>b.lobbying_clients).sort(byLobbied).slice(0,5);
+    const lobbied = FEAT.lobbying ? bills.filter(b=>b.lobbying_clients).sort(byLobbied).slice(0,5) : [];
     const chairs = members.filter(m=>/chair/i.test(m.role||""));
     body = `<div class="ov-grid">
       <div>
-        <div class="panel"><h2>Most-testified bills</h2>${byT.slice(0,5).map(b=>billMini(b)).join("")}
+        <div class="panel"><h2>${S("com_top_h2")}</h2>${byT.slice(0,5).map(b=>billMini(b)).join("")}
           <div class="src"><a href="#${base}?tab=bills">All ${pl(bills.length, "bill")} →</a></div></div>
-        ${lobbied.length?`<div class="panel"><h2>Most lobbied bills here</h2>${lobbied.map(x=>`<div style="font-size:14px;margin-bottom:8px"><a href="#/bill/${x.ld}">LD ${x.ld}</a> <span style="color:var(--ink-3)">· ${pl(x.lobbying_clients, "organization")}, ${pl(x.lobbying_reports, "monthly report")}</span><div class="clamp2" style="font-size:13px;color:var(--ink-2)">${esc(x.title)}</div></div>`).join("")}<div class="src">From monthly lobbyist reports filed with the Maine Ethics Commission.</div></div>`:""}
+        ${lobbied.length?`<div class="panel"><h2>Most lobbied bills here</h2>${lobbied.map(x=>`<div style="font-size:14px;margin-bottom:8px"><a href="#/bill/${bk(x)}">${esc(billLabel(bk(x)))}</a> <span style="color:var(--ink-3)">· ${pl(x.lobbying_clients, "organization")}, ${pl(x.lobbying_reports, "monthly report")}</span><div class="clamp2" style="font-size:13px;color:var(--ink-2)">${esc(x.title)}</div></div>`).join("")}<div class="src">From monthly lobbyist reports filed with the Maine Ethics Commission.</div></div>`:""}
       </div>
       <div>
         <div class="panel"><h2>Outcomes</h2>${hbars(byOutcome.map(([k,l,cnt])=>[`<a href="#${base}?tab=bills&o=${k}">${esc(l)}</a>`, cnt]))}</div>
@@ -2492,12 +2630,12 @@ async function viewCommittee(code, params=new URLSearchParams()){
   <div class="wrap" style="padding-bottom:56px">
     <div class="crumb" style="margin-top:22px"><a href="#/committees">Committees</a> / ${esc(c.name)}</div>
     <div class="prof-head" style="display:block">
-      <div class="kicker">Joint standing committee</div>
+      <div class="kicker">${S("committee_kicker", {chamber:c.chamber||""}).trim()}</div>
       <h1>${esc(c.name)}</h1>
       ${c.description?`<div class="sub">${esc(c.description)}</div>`:""}
-      <div class="src" style="margin-top:8px"><a href="https://legislature.maine.gov/legis/bills/phwksched.html?CODE=${esc(code)}&snum=${esc(D.meta.session)}" target="_blank" rel="noopener">Hearings and work sessions ↗</a>${c.url?` · <a href="${esc(c.url)}" target="_blank" rel="noopener">Committee page ↗</a>`:""}</div>
+      <div class="src" style="margin-top:8px">${[U("committee_schedule", {code}) ? `<a href="${esc(U("committee_schedule", {code}))}" target="_blank" rel="noopener">${S("committee_schedule_label")} ↗</a>` : "", c.url?`<a href="${esc(c.url)}" target="_blank" rel="noopener">Committee page ↗</a>`:""].filter(Boolean).join(" · ")}</div>
     </div>
-    ${tiles([[fmtN(bills.length),"Bills referred"],[fmtN(hearings),"Public hearings"],[fmtN(tTotal),"Testimonies"],
+    ${tiles([[fmtN(bills.length),STR.com_tile_bills],...(FEAT.public_hearings?[[fmtN(hearings),"Public hearings"]]:[]),[fmtN(tTotal),STR.count_many.replace(/^./, c=>c.toUpperCase())],
              [fmtN(bills.filter(b=>b.status==="enacted").length),"Enacted"],[fmtN(bills.filter(b=>b.status==="died").length),"Died"],[fmtN(members.length),"Members"]])}
     ${tabsNav(base, tabs, tabs.some(t=>t[0]===tab)?tab:"overview")}
     ${body}
@@ -2519,7 +2657,7 @@ async function viewDistrict(key){
   const comCount = Object.fromEntries(dd.committees||[]);
   const bill = {length: dd.bills};
   const topBills = dd.top_bills||[];
-  const sponsored = members.flatMap(m=>D.index.filter(b=>b.sponsor_id===m.id)).sort((a,b)=>(b.testimony_count||0)-(a.testimony_count||0)).slice(0,10);
+  const sponsored = members.flatMap(m=>D.index.filter(b=>b.sponsor_id===m.id)).sort((a,b)=>tc(b)-tc(a)).slice(0,10);
   const archive = `#/testimony?district=${dk.key}`;
   return `
   <div class="wrap" style="padding-bottom:56px">
@@ -2536,7 +2674,7 @@ async function viewDistrict(key){
     <div class="ov-grid" style="margin-top:12px">
       <div>
         <div class="panel"><h2>Most-testified bills from these towns</h2>
-          ${topBills.length?topBills.map(x=>{ const b = D.idxByLd[x.ld]||{ld:x.ld,title:"",testimony_count:0}; return billMini({...b, testimony_count:x.n}, `<span style="min-width:150px">${countsBar(x.c, {total:x.n})}</span>`); }).join(""):`<p style="font-size:14px;color:var(--ink-2)">No testimony from these towns.</p>`}
+          ${topBills.length?topBills.map(x=>{ const b = D.idxByBill[bk(x)]||{ld:x.ld,title:"",testimony_count:0}; return billMini({...b, testimony_count:x.n}, `<span style="min-width:150px">${countsBar(x.c, {total:x.n})}</span>`); }).join(""):`<p style="font-size:14px;color:var(--ink-2)">No testimony from these towns.</p>`}
           <div class="src"><a href="${archive}">Read all ${fmtN(tt.length)} in the archive →</a> · Counts on each row are letters from these towns.</div></div>
         ${sponsored.length?`<div class="panel"><h2>Bills the member sponsored</h2>${sponsored.map(b=>billMini(b)).join("")}
           ${members[0]?`<div class="src"><a href="#/legislator/${esc(members[0].id)}?tab=sponsored">All sponsored bills →</a></div>`:""}</div>`:""}
@@ -2552,7 +2690,7 @@ async function viewDistrict(key){
 const PROFILE_TYPES = {organization:"Organization", agency:"State agency or public body", official:"Public official"};
 // "Secretary of State, Secretary of State" / "Attorney General, Office of the Attorney General": say it once.
 function officialRole(p, link=true){
-  const norm = s => String(s||"").toLowerCase().replace(/^(office of the|office of|department of the|department of|the)\s+/,"").replace(/^maine\s+/,"").trim();
+  const norm = s => String(s||"").toLowerCase().replace(/^(office of the|office of|department of the|department of|the)\s+/,"").replace(new RegExp(`^${M.state.name.toLowerCase()}\\s+`),"").trim();
   const ag = link && p.agency_id ? t => `<a href="#/profile/${esc(p.agency_id)}">${esc(t)}</a>` : t => esc(t);
   if(!p.title) return p.agency_name ? `Testified for ${ag(p.agency_name)}` : "";
   if(norm(p.title)===norm(p.agency_name)) return ag(p.title);
@@ -2607,7 +2745,7 @@ async function viewProfile(id, params){
   const tn = Math.max(PAGE, Number(params.get("tn"))||PAGE);
   const shown = [...items].reverse().slice(0, tn);
   const officials = (p.officials||[]).map(o=>byId[o]).filter(Boolean);
-  const lobIdx = await loadOptional("lobbying/index.json");
+  const lobIdx = FEAT.lobbying ? await loadOptional("lobbying/index.json") : null;
   const lobby = lobIdx && p.type!=="official" ? (lobIdx.by_client||[]).find(c=>c.profile_id===p.id) : null;
   const lobbyC = lobby && lobby.slug ? await loadOptional(`lobbying/clients/${encodeURIComponent(lobby.slug)}.json`) : null;
   const lbAll = params.get("lb")==="all";
@@ -2625,9 +2763,9 @@ async function viewProfile(id, params){
         </div>
         <div class="panel">
           <h2>Testimony</h2>
-          <div class="csv-row">${csvButton("profile", ()=>({name:[p.id, "testimony"], cols:[["profile", ()=>p.name], ...letterCols.map(([h,f])=>[h, t=>f({...t, id:t.testimony_id, organization:t.organization||(p.type!=="official"?p.name:"")})])], rows:[...items].reverse()}), `Download CSV (${fmtN(items.length)})`)}</div>
+          <div class="csv-row">${csvButton("profile", ()=>({name:[p.id, "testimony"], cols:[["profile", ()=>p.name], ...letterCols().map(([h,f])=>[h, t=>f({...t, id:t.testimony_id, organization:t.organization||(p.type!=="official"?p.name:"")})])], rows:[...items].reverse()}), `Download CSV (${fmtN(items.length)})`)}</div>
           <table class="plain"><tr><th>Date</th><th>Bill</th><th>Position</th></tr>
-          ${shown.map(t=>`<tr><td>${esc(t.date||"")}</td><td><a href="#/bill/${t.ld}${t.testimony_id?`?letter=${encodeURIComponent(t.testimony_id)}`:""}">LD ${t.ld}</a><div style="font-size:12.5px">${esc((t.bill_title||"").slice(0,90))}${(t.bill_title||"").length>90?"…":""}</div>${t.name&&p.type!=="official"?`<div style="font-size:12.5px;color:var(--ink-3)">${esc(t.name)}</div>`:""}</td><td>${stancePill(t.position, t.position_source)}${t.url?`<div style="font-size:12.5px;margin-top:4px"><a href="${esc(t.url)}" target="_blank" rel="noopener">PDF ↗</a></div>`:""}</td></tr>`).join("")}
+          ${shown.map(t=>`<tr><td>${esc(t.date||"")}</td><td><a href="#/bill/${bk(t)}${t.testimony_id?`?letter=${encodeURIComponent(t.testimony_id)}`:""}">${esc(billLabel(bk(t)))}</a><div style="font-size:12.5px">${esc((t.bill_title||"").slice(0,90))}${(t.bill_title||"").length>90?"…":""}</div>${t.name&&p.type!=="official"?`<div style="font-size:12.5px;color:var(--ink-3)">${esc(t.name)}</div>`:""}</td><td>${stancePill(t.position, t.position_source)}${t.url?`<div style="font-size:12.5px;margin-top:4px"><a href="${esc(t.url)}" target="_blank" rel="noopener">PDF ↗</a></div>`:""}</td></tr>`).join("")}
           </table>
           ${items.length>shown.length?`<div style="margin-top:12px"><button class="btn ghost block" onclick="updateParam('tn', ${tn+PAGE})">Show ${fmtN(Math.min(PAGE, items.length-shown.length))} more <span style="font-weight:400;color:var(--ink-3)">· ${fmtN(items.length-shown.length)} remaining</span></button></div>`:""}
           ${items.some(t=>isInferredSrc(t.position_source))?`<div class="src">Positions marked * are inferred from the text of the testimony.</div>`:""}
@@ -2664,7 +2802,7 @@ async function viewLobbying(params){
   const nc = Math.max(LOBBY_TOP, Number(params.get("nc"))||LOBBY_TOP), nl = Math.max(LOBBY_TOP, Number(params.get("nl"))||LOBBY_TOP);
   const lobbied = D.index.filter(b=>b.lobbying_clients);
   const bills = [...lobbied].sort(bsort==="reports"
-    ? (a,b)=>(b.lobbying_reports||0)-(a.lobbying_reports||0) || (b.lobbying_clients||0)-(a.lobbying_clients||0) || a.ld-b.ld
+    ? (a,b)=>(b.lobbying_reports||0)-(a.lobbying_reports||0) || (b.lobbying_clients||0)-(a.lobbying_clients||0) || cmpBill(a,b)
     : byLobbied).slice(0, LOBBY_TOP_BILLS);
   const clients = (idx.by_client||[]).filter(c=>c.client!=="—" && (!q || c.client.toLowerCase().includes(q)));
   const lobbyists = (idx.by_lobbyist||[]).filter(l=>l.lobbyist!=="—" && (!q || l.lobbyist.toLowerCase().includes(q)));
@@ -2681,10 +2819,10 @@ async function viewLobbying(params){
       <h2>Most lobbied bills</h2>
       <div class="src" style="margin:0 0 10px">Sort by ${sortLink("clients","organizations")} · ${sortLink("reports","monthly reports")}. Organizations are clients whose lobbyists listed the bill at least once; monthly reports count each client's report that named it.</div>
       <table class="plain"><tr><th>Bill</th><th style="text-align:right">Organizations</th><th style="text-align:right">Monthly reports</th></tr>
-      ${bills.map(b=>`<tr><td style="white-space:normal"><a href="#/bill/${b.ld}">LD ${b.ld}</a> <span class="clamp2" style="font-size:13px;color:var(--ink-2)">${esc(b.title)}</span></td><td style="text-align:right">${fmtN(b.lobbying_clients)}</td><td style="text-align:right">${fmtN(b.lobbying_reports)}</td></tr>`).join("")}
+      ${bills.map(b=>`<tr><td style="white-space:normal"><a href="#/bill/${bk(b)}">${esc(billLabel(bk(b)))}</a> <span class="clamp2" style="font-size:13px;color:var(--ink-2)">${esc(b.title)}</span></td><td style="text-align:right">${fmtN(b.lobbying_clients)}</td><td style="text-align:right">${fmtN(b.lobbying_reports)}</td></tr>`).join("")}
       </table>
       <div class="src"><a href="#/bills?sort=lobbied">All ${fmtN(lobbied.length)} lobbied bills on the Bills page →</a></div>
-      <div class="csv-row">${csvButton("lob-bills", ()=>({name:["lobbied-bills"], cols:billCols, rows:[...lobbied].sort(byLobbied)}), `Download CSV (all ${fmtN(lobbied.length)} bills)`)}</div>
+      <div class="csv-row">${csvButton("lob-bills", ()=>({name:["lobbied-bills"], cols:billCols(), rows:[...lobbied].sort(byLobbied)}), `Download CSV (all ${fmtN(lobbied.length)} bills)`)}</div>
     </div>
     ${filterBanner([quoted((params.get("q")||"").trim())], clients.length + lobbyists.length, ["q"], "clients and lobbyists")}
     <div class="toolbar" style="margin-top:8px">
@@ -2697,7 +2835,7 @@ async function viewLobbying(params){
         return `<tr><td style="white-space:normal"><a href="#/lobbying/client/${esc(c.slug)}">${esc(c.client)}</a>${p?` <span style="font-size:12.5px;color:var(--ink-3)">· <a href="#/profile/${esc(p.id)}">testimony profile</a></span>`:""}</td><td style="text-align:right">${fmtN(c.bills)}</td><td style="text-align:right">${fmtN(c.reports)}</td></tr>`; }).join("")}
       </table>${moreBtn("nc", Math.min(nc, clients.length), clients.length, LOBBY_TOP)}
       <div class="csv-row">${csvButton("lob-clients", ()=>({name:["lobbying-clients", q?"search-"+q:""], rows:clients, cols:[["client", c=>c.client], ["bills_lobbied", c=>c.bills], ["monthly_reports", c=>c.reports],
-        ["meple_url", c=>`${SITE_URL}#/lobbying/client/${c.slug}`], ["testimony_profile_url", c=>c.profile_id?`${SITE_URL}#/profile/${c.profile_id}`:""], ["source", ()=>idx.source||ETHICS_SITE]]}), `Download CSV (${fmtN(clients.length)})`)}</div>`:`<p style="font-size:14.5px;color:var(--ink-2)">No clients match.</p>`}
+        [`${M.site.file_prefix}_url`, c=>`${siteUrl()}#/lobbying/client/${c.slug}`], ["testimony_profile_url", c=>c.profile_id?`${siteUrl()}#/profile/${c.profile_id}`:""], ["source", ()=>idx.source||ETHICS_SITE]]}), `Download CSV (${fmtN(clients.length)})`)}</div>`:`<p style="font-size:14.5px;color:var(--ink-2)">No clients match.</p>`}
     </div>
     <div class="panel" id="lob-lobbyists">
       <h2>${q?`Lobbyists matching “${esc(params.get("q").trim())}” · ${fmtN(lobbyists.length)}`:"Most active lobbyists"}</h2>
@@ -2716,7 +2854,7 @@ async function viewLobbyClient(slug, params){
   const prof = c.profile_id ? {id:c.profile_id} : null;
   setTitle(c.client);
   const n = Math.max(50, Number(params.get("n"))||50);
-  const rows = c.bills.map(x=>({...x, b:D.idxByLd[x.ld]}));
+  const rows = c.bills.map(x=>({...x, b:D.idxByBill[bk(x)]}));
   return `
   <div class="wrap" style="padding-bottom:48px">
     <div class="crumb" style="margin-top:22px"><a href="#/lobbying">Lobbying</a> / ${esc(c.client)}</div>
@@ -2727,7 +2865,7 @@ async function viewLobbyClient(slug, params){
       <div style="font-size:14.5px">${c.lobbyists.map(l=>esc(l.lobbyist)+(l.firm?` <span style="color:var(--ink-3)">· ${esc(l.firm)}</span>`:"")).join("<br>")}</div></div>
     <div class="panel"><h2>Bills lobbied · ${fmtN(rows.length)}</h2>
       <table class="plain"><tr><th>Bill</th><th>Committee</th><th>Status</th><th>Months reported</th></tr>
-      ${rows.slice(0,n).map(x=>`<tr><td style="white-space:normal"><a href="#/bill/${x.ld}">LD ${x.ld}</a> <span class="clamp2" style="font-size:13px;color:var(--ink-2)">${esc(x.b?x.b.title:"")}</span></td><td style="white-space:normal;font-size:13px">${x.b?esc(comName(x.b.committee_code)):""}</td><td style="font-size:13px;white-space:normal">${x.b?esc(plainStatus(x.b.status_label||STATUS_LABELS[x.b.status]||x.b.status)):""}</td><td style="font-size:13px">${esc(monthsLabel(x.months))}</td></tr>`).join("")}
+      ${rows.slice(0,n).map(x=>`<tr><td style="white-space:normal"><a href="#/bill/${bk(x)}">${esc(billLabel(bk(x)))}</a> <span class="clamp2" style="font-size:13px;color:var(--ink-2)">${esc(x.b?x.b.title:"")}</span></td><td style="white-space:normal;font-size:13px">${x.b?esc(comName(x.b.committee_code)):""}</td><td style="font-size:13px;white-space:normal">${x.b?esc(plainStatus(x.b.status_label||STATUS_LABELS[x.b.status]||x.b.status)):""}</td><td style="font-size:13px">${esc(monthsLabel(x.months))}</td></tr>`).join("")}
       </table>${moreBtn("n", Math.min(n, rows.length), rows.length, 50)}
       <div class="src">Ordered by the number of months the bill was reported. The reports don't say whether the client supported or opposed a bill. <a href="${esc(c.source||ETHICS_SITE)}" target="_blank" rel="noopener">Maine Ethics Commission ↗</a></div>
     </div>
@@ -2736,7 +2874,7 @@ async function viewLobbyClient(slug, params){
 function lobbyBillsTable(c, all){
   const rows = (all ? c.bills : c.bills.slice(0,10));
   return `<table class="plain" style="margin-top:8px"><tr><th>Bill</th><th>Months</th></tr>
-    ${rows.map(x=>{ const b = D.idxByLd[x.ld]; return `<tr><td style="white-space:normal"><a href="#/bill/${x.ld}">LD ${x.ld}</a> <span class="clamp2" style="font-size:12.5px;color:var(--ink-2)">${esc(b?b.title:"")}</span></td><td style="font-size:12.5px">${esc(monthsLabel(x.months))}</td></tr>`; }).join("")}
+    ${rows.map(x=>{ const b = D.idxByBill[bk(x)]; return `<tr><td style="white-space:normal"><a href="#/bill/${bk(x)}">${esc(billLabel(bk(x)))}</a> <span class="clamp2" style="font-size:12.5px;color:var(--ink-2)">${esc(b?b.title:"")}</span></td><td style="font-size:12.5px">${esc(monthsLabel(x.months))}</td></tr>`; }).join("")}
   </table>`;
 }
 
@@ -2749,7 +2887,7 @@ function viewGlossary(params){
   return `
   <div class="page-head"><div class="wrap">
     <h1>Glossary</h1>
-    <p>The Legislature's terms as MEPLE uses them, in one or two plain sentences each. Every definition is based on the Legislature's own glossary, the Joint Rules or the statutes, linked under each entry.</p>
+    <p>The Legislature's terms as ${esc(M.site.name)} uses them, in one or two plain sentences each. Every definition is based on the Legislature's own published sources, linked under each entry.</p>
   </div></div>
   <div class="wrap"><div class="prose" style="padding-top:20px">
     ${groups.map(gr=>`<div class="g-index"><b>${esc(gr)}:</b> ${GLOSS.filter(g=>g[1]===gr).map(g=>`<a href="#/glossary?term=${g[0]}">${esc(g[2])}</a>`).join(" · ")}</div>`).join("")}
@@ -2759,32 +2897,22 @@ function viewGlossary(params){
       ${e.wording.length?`<div class="w">Legislature's wording: ${e.wording.map(w=>`“${esc(w)}”`).join(", ")}</div>`:""}
       <div class="w">Source: ${srcHtml(e.src)}</div>
     </section>`; }).join("")}`).join("")}
-    <p class="src" style="margin-top:20px">Unanimous committee reports don't name members; the journal lists Joint Rule 310 bills under “has voted unanimously to report the following bills out Ought Not to Pass.” Divided reports are printed with the members who signed each one.</p>
+    ${M.glossary.note?`<p class="src" style="margin-top:20px">${M.glossary.note}</p>`:""}
   </div></div>`;
 }
 
 function viewAbout(){
   setTitle("About");
   const m = D.meta;
+  // Sections come from meta.about: [{h, p:[html, ...]}], written for each state.
   return `
   <div class="page-head"><div class="wrap">
-    <h1>About MEPLE</h1>
-    <p>A public commons for legislative testimony: free, nonpartisan and useful to everyone. Adapted from <a href="https://github.com/codeforboston/maple" target="_blank" rel="noopener">MAPLE, which is open source</a>; MEPLE's code will be published.</p>
+    <h1>About ${esc(M.site.name)}</h1>
+    <p>${S("about_lede")}</p>
   </div></div>
   <div class="wrap"><div class="prose">
-    <h2>The idea</h2>
-    <p>Every year, thousands of Mainers testify before the Legislature — and their words vanish into PDFs and filing systems that almost no one can search. Meanwhile, most Mainers have never testified at all, not because they have nothing to say, but because nobody ever showed them how.</p>
-    <p><b>MEPLE — the Maine Platform for Legislative Engagement — starts with the second problem.</b> Today it turns the written testimony already on the Legislature's public record into a searchable archive, so journalists, researchers, legislators, and neighbors can see what Maine actually said about the bills that shape it. Helping first-timers write and submit testimony through MEPLE is planned for the 133rd Legislature; until then, testimony goes through the <a href="${LEG_TESTIFY}" target="_blank" rel="noopener">Legislature's online form</a>.</p>
-    <h2>A proven model</h2>
-    <p>MAPLE — the Massachusetts Platform for Legislative Engagement — launched in Massachusetts in 2023, built by <b>Code for Boston</b> volunteers with <b>NuLawLab at Northeastern University School of Law</b> and collaborators from the Harvard Berkman Klein Center. It is open source, nonpartisan, and free, and it has helped thousands of residents publish testimony to the Massachusetts Legislature.</p>
-    <p>MEPLE adapts that working codebase for Maine: our LD numbering, our 17 joint standing committees, our public hearing process, and our citizen Legislature.</p>
-    <h2>Where the data comes from</h2>
-    <p>Bills, sponsors, committee actions, reports, amendments, votes, and written testimony are drawn from the Maine Legislature's public record at legislature.maine.gov, with bill metadata cross-checked against LegiScan and Open States. Each bill page links to its sources. All testimony shown was filed with a committee through the Legislature's own submission system. Summaries marked "AI-written" are generated from the letters they cite; read the letters before relying on them. The <a href="#/glossary">glossary</a> explains the Legislature's terms, with a source for each.</p>
-    <h2>Stewardship</h2>
-    <p>MEPLE is stewarded by the <b>Center for Engaged Citizenship at the University of Southern Maine</b>, which provides nonpartisan editorial standards, student-powered civic education programming, and institutional continuity. MEPLE is adapted from <a href="https://github.com/codeforboston/maple" target="_blank" rel="noopener">MAPLE, which is open source</a> (MIT license); MEPLE's own code will be published. Its data comes from the public record.</p>
-    <h2>Why it matters for Maine</h2>
-    <p>Maine has one of the most accessible legislatures in the country — every bill gets a public hearing, and anyone may testify. But accessibility on paper isn't accessibility in practice when hearings happen on weekday mornings in Augusta. A farmer in Fort Kent, a sternman in Jonesport, and a nurse on the night shift in Bangor deserve the same voice as anyone who can spend a Tuesday at the State House.</p>
-    ${m.sample?`<p><i>This site is a demonstration prototype. The bills shown are real measures from the ${esc(m.legislature)}; testimony, counts, and organizational names are illustrative samples.</i></p>`:`<p><i>Data last updated ${esc(m.generated_at)}.</i></p>`}
+    ${(M.about||[]).map(sec=>`<h2>${esc(sec.h)}</h2>${(sec.p||[]).map(x=>`<p>${x.replace(/\{(\w+)\}/g, (k, v)=>v in BASE ? esc(BASE[v]) : v==="testify_url" ? esc((M.urls||{}).testify||"") : k)}</p>`).join("")}`).join("")}
+    ${m.sample?`<p><i>This site is a demonstration prototype. The bills shown are real measures from the ${esc(m.legislature)}; testimony, counts, and organizational names are illustrative samples.</i></p>`:m.generated_at?`<p><i>Data last updated ${esc(m.generated_at)}.</i></p>`:""}
   </div></div>`;
 }
 
@@ -2804,12 +2932,12 @@ function updateParam(k,v,resetPage){
    (filters, tabs, "Show more") keep the position. Each history entry gets an id; positions are saved per id. */
 if("scrollRestoration" in history) history.scrollRestoration = "manual";
 let navSeq = Date.now(), scrollPos = {};
-try { scrollPos = JSON.parse(sessionStorage.getItem("meple-scroll")||"{}"); } catch(e){}
+try { scrollPos = JSON.parse(sessionStorage.getItem("ple-scroll")||"{}"); } catch(e){}
 let saveTimer = null;
 window.addEventListener("scroll", ()=>{
-  const id = history.state && history.state.mepleId; if(!id) return;
+  const id = history.state && history.state.pleId; if(!id) return;
   scrollPos[id] = window.scrollY;
-  clearTimeout(saveTimer); saveTimer = setTimeout(()=>{ try { sessionStorage.setItem("meple-scroll", JSON.stringify(scrollPos)); } catch(e){} }, 200);
+  clearTimeout(saveTimer); saveTimer = setTimeout(()=>{ try { sessionStorage.setItem("ple-scroll", JSON.stringify(scrollPos)); } catch(e){} }, 200);
 }, {passive:true});
 function toggleMenu(open){
   const h = document.querySelector("header.site"), b = document.getElementById("menu-btn");
@@ -2830,7 +2958,7 @@ function initTabStrips(){
     fade(); t.addEventListener("scroll", fade, {passive:true});
   });
 }
-function setTitle(t){ pageTitle = t ? `${t} — MEPLE` : null; }
+function setTitle(t){ pageTitle = t ? `${t} — ${M.site.name}` : null; }
 function clampTitle(s, n){ s = String(s||""); return s.length>n ? s.slice(0, n-1).replace(/\s+\S*$/,"")+"…" : s; }
 function viewNotFound(){
   setTitle("Page not found");
@@ -2858,23 +2986,23 @@ async function render(scroll=true){
     else if(seg[0]==="testimony"){ html = await viewTestimony(params); nav="testimony"; }
     else if(seg[0]==="legislators"){ html = await viewLegislators(params); nav="legislators"; }
     else if(seg[0]==="legislator"){ html = await viewLegislator(decodeURIComponent(seg[1]||""), params); nav="legislators"; }
-    else if(seg[0]==="district"){ html = await viewDistrict(decodeURIComponent(seg[1]||"")); nav="legislators"; }
+    else if(seg[0]==="district" && FEAT.districts){ html = await viewDistrict(decodeURIComponent(seg[1]||"")); nav="legislators"; }
     else if(seg[0]==="committees"){ html = viewCommittees(); nav="committees"; }
     else if(seg[0]==="committee"){ html = await viewCommittee(decodeURIComponent(seg[1]||""), params); nav="committees"; }
-    else if(seg[0]==="profiles"){ html = await viewProfiles(params); nav="profiles"; }
-    else if(seg[0]==="profile"){ html = await viewProfile(decodeURIComponent(seg[1]||""), params); nav="profiles"; }
-    else if(seg[0]==="lobbying" && seg[1]==="client"){ html = await viewLobbyClient(decodeURIComponent(seg[2]||""), params); nav="lobbying"; }
-    else if(seg[0]==="lobbying"){ html = await viewLobbying(params); nav="lobbying"; }
+    else if(seg[0]==="profiles" && FEAT.profiles){ html = await viewProfiles(params); nav="profiles"; }
+    else if(seg[0]==="profile" && FEAT.profiles){ html = await viewProfile(decodeURIComponent(seg[1]||""), params); nav="profiles"; }
+    else if(seg[0]==="lobbying" && seg[1]==="client" && FEAT.lobbying){ html = await viewLobbyClient(decodeURIComponent(seg[2]||""), params); nav="lobbying"; }
+    else if(seg[0]==="lobbying" && FEAT.lobbying){ html = await viewLobbying(params); nav="lobbying"; }
     else if(seg[0]==="about"){ html = viewAbout(); nav="about"; }
-    else if(seg[0]==="glossary"){ html = viewGlossary(params); nav="about"; }
+    else if(seg[0]==="glossary" && FEAT.glossary){ html = viewGlossary(params); nav="about"; }
     else { html = viewNotFound(); }
   }catch(e){ console.error(e); html = `<div class="wrap"><div class="empty">Something went wrong loading this page.</div></div>`; }
   if(seq!==renderSeq) return; // a newer render superseded this one
   const samePath = path===lastPath; lastPath = path;   // tabs, filters and "show more" keep the scroll position
   // A history entry we've seen before (Back/Forward) has an id with a saved position; a new entry gets an id now.
   const st = history.state || {};
-  const restoreY = st.mepleId && scrollPos[st.mepleId]!=null ? scrollPos[st.mepleId] : null;
-  if(!st.mepleId) history.replaceState({...st, mepleId: String(++navSeq)}, "");
+  const restoreY = st.pleId && scrollPos[st.pleId]!=null ? scrollPos[st.pleId] : null;
+  if(!st.pleId) history.replaceState({...st, pleId: String(++navSeq)}, "");
   const app = $("#app");
   const active = document.activeElement;
   const keepFocus = active && (active.tagName==="INPUT"||active.tagName==="SELECT") && app.contains(active);
@@ -2897,22 +3025,45 @@ async function render(scroll=true){
 
 function setChrome(){
   const m = D.meta;
+  // Head, brand and footer, from meta.json (the static HTML carries no state names).
+  document.title = `${M.site.name} — ${S("site_title")}`;
+  DEFAULT_TITLE = document.title;
+  const setMeta = (sel, v) => { const el = document.querySelector(sel); if(el) el.setAttribute("content", v); };
+  setMeta('meta[name="description"]', M.site.description);
+  setMeta('meta[property="og:site_name"]', M.site.name);
+  setMeta('meta[property="og:title"]', document.title);
+  setMeta('meta[property="og:description"]', M.site.description);
+  setMeta('meta[property="og:url"]', M.site.url);
+  setMeta('meta[property="og:image"]', M.site.url + "og.png");
+  const word = `${esc(M.site.brand_prefix)}<em>${esc(M.site.brand_suffix)}</em>`;
+  $("#brand-word").innerHTML = word;
+  $("#brand-tag").textContent = S("site_title");
+  $("#brand").setAttribute("aria-label", `${M.site.name} home`);
+  $("#f-brand").innerHTML = word;
+  $("#f-blurb").innerHTML = S("footer_blurb");
+  $("#f-about").textContent = `About ${M.site.name}`;
+  document.querySelectorAll("[data-str]").forEach(el=>{ if(STR[el.dataset.str]!=null) el.innerHTML = S(el.dataset.str); });
+  document.querySelectorAll("[data-feature]").forEach(el=>{ if(!FEAT[el.dataset.feature]) el.remove(); });
+  const cta = $("#hdr-cta");
+  if(cta){ cta.href = M.urls.testify; cta.title = S("testify_title"); }
   const rib = $("#ribbon");
   if(m.sample){
     rib.innerHTML = `<strong>Demonstration prototype.</strong> ${esc(m.notice||"Bills shown are real measures; testimony and counts are illustrative sample content.")}`;
   } else {
-    rib.innerHTML = `<span class="rib-long"><strong>Public record.</strong> Bills, votes and written testimony from the Maine Legislature's website, ${esc(m.legislature)} · data updated ${esc(m.generated_at)}</span><span class="rib-short"><strong>Public record</strong> · ${esc(m.legislature)} · updated ${esc(m.generated_at)}</span>`;
+    const upd = m.generated_at ? ` · data updated ${esc(m.generated_at)}` : "";
+    rib.innerHTML = `<span class="rib-long"><strong>Public record.</strong> ${S("ribbon_source")}, ${esc(m.legislature)}${upd}</span><span class="rib-short"><strong>Public record</strong> · ${esc(m.legislature)}${m.generated_at?` · updated ${esc(m.generated_at)}`:""}</span>`;
   }
   const ff = $("#footfine");
+  ff.innerHTML = [M.STEWARD_LINE ? `<b style="color:#D5E4DC">${esc(M.STEWARD_LINE)}</b>` : "", S("footer_credit")].filter(Boolean).join(" · ");
   ff.innerHTML += m.sample
     ? `<br>Demonstration build — testimony shown is illustrative and has not been submitted to the Legislature. Bill data reflects the ${esc(m.legislature)} (${esc(m.years)}).`
-    : `<br>Bill and testimony data from legislature.maine.gov, ${esc(m.legislature)} (${esc(m.years)}), last updated ${esc(m.generated_at)}. MEPLE is an independent project, not affiliated with the Maine Legislature.`;
+    : `<br>${S("footer_data")}`;
 }
 
 window.addEventListener("hashchange", ()=>render());
 loadCore().then(()=>{ setChrome(); render(); }).catch(e=>{
   console.error(e);
-  $("#app").innerHTML = `<div class="wrap"><div class="empty">Couldn't load MEPLE's data files (${esc(e.message)}). If you opened this file directly, serve the folder over HTTP instead.</div></div>`;
+  $("#app").innerHTML = `<div class="wrap"><div class="empty">Couldn't load the site's data files (${esc(e.message)}). If you opened this file directly, serve the folder over HTTP instead.</div></div>`;
 });
 </script>
 </body>

@@ -1,0 +1,155 @@
+{
+ "session": "2026",
+ "legislature": "2025–2026 Vermont General Assembly",
+ "years": "2025–2026",
+ "generated_at": null,
+ "sample": false,
+ "notice": null,
+ "featured": [],
+ "counts": {},
+ "STEWARD_LINE": "",
+ "site": {
+  "name": "VT-PLE",
+  "brand_prefix": "VT-",
+  "brand_suffix": "PLE",
+  "url": "https://vt-ple.netlify.app/",
+  "file_prefix": "vtple",
+  "description": "Search the bills, roll-call votes, witness lists and committee testimony of the Vermont General Assembly. Free, nonpartisan and read-only."
+ },
+ "state": {
+  "name": "Vermont",
+  "abbr": "VT",
+  "zip_re": "(VT|Vermont)\\s+05\\d{3}"
+ },
+ "chambers": {"house": 150, "senate": 30},
+ "bill": {
+  "label": "{bill}",
+  "file": "{bill}",
+  "csv_column": "bill",
+  "search_strip": "",
+  "heading_re": "(H|S|PR|J\\.R\\.[HS]|[HS]\\.C\\.R|[HS]\\.R)\\.\\s?\\d+\\b"
+ },
+ "urls": {
+  "bill_status": "https://legislature.vermont.gov/bill/status/{session}/{bill}",
+  "testimony_doc": "",
+  "testify": "",
+  "committee_schedule": "https://legislature.vermont.gov/committee/agenda/{session}/{code}",
+  "official_site_label": "legislature.vermont.gov"
+ },
+ "seat_label": "District {district}",
+ "parties": [
+  ["D", "Democrat", "Democrats"],
+  ["R", "Republican", "Republicans"],
+  ["P", "Progressive", "Progressives"],
+  ["D/P", "Democrat/Progressive", "Democrats/Progressives"],
+  ["P/D", "Progressive/Democrat", "Progressives/Democrats"],
+  ["I", "Independent", "Independents"]
+ ],
+ "status_labels": {
+  "enacted": "Became law",
+  "vetoed": "Vetoed",
+  "died": "Died",
+  "held": "Delivered to Governor",
+  "pending": "Pending",
+  "withdrawn": "Withdrawn"
+ },
+ "features": {
+  "witnesses": true,
+  "position_bars": false,
+  "lobbying": false,
+  "districts": false,
+  "town_finder": false,
+  "profiles": false,
+  "synthesis": false,
+  "finance": false,
+  "committee_reports": false,
+  "public_hearings": false,
+  "fiscal_status": false,
+  "paper_numbers": false,
+  "maine_action_vocabulary": false
+ },
+ "strings": {
+  "site_title": "Vermont Platform for Legislative Engagement",
+  "nav_testimony": "Witnesses",
+  "footer_archive": "Witness archive",
+  "footer_legislators": "Legislators",
+  "footer_blurb": "A free, nonpartisan, read-only public record of the Vermont General Assembly: bills, roll-call votes, and the witnesses who testified, with what they submitted.",
+  "footer_credit": "VT-PLE is an adaptation of MAPLE, an open-source project of Partners in Democracy.",
+  "footer_data": "Bill data from LegiScan (CC BY 4.0); witness lists and testimony from legislature.vermont.gov, {legislature}{updated}. VT-PLE is an independent project, not affiliated with the Vermont General Assembly.",
+  "ribbon_source": "Bills and votes from LegiScan; witnesses and testimony from the Vermont General Assembly's website",
+  "testify_title": "",
+  "hero_h1": "The people's voice, <em>on the record</em> in Montpelier.",
+  "hero_lede": "Read and search who testified before the General Assembly and what they submitted: every witness and committee document on the public record for the {legislature}, bill by bill, in one place, free.",
+  "hero_testify": "",
+  "search_short": "Search bills or a bill number",
+  "search_long": "Search bills — try &quot;housing&quot;, &quot;education&quot;, or a bill number like H.955…",
+  "hint_most": "Most witnesses",
+  "stat_testimony": "Witnesses on record",
+  "committees_label": "Standing committees",
+  "committees_lede": "The House and the Senate each have their own standing committees. A bill is taken up by the committee it is referred to, and often by others as well; every witness a committee lists for a bill is on that bill's page.",
+  "home_top_h2": "Bills with the most witnesses",
+  "how_1_h": "Find your bill",
+  "how_1": "Search by keyword, bill number, committee, or sponsor. Every bill carries its summary alongside the bill text and its history.",
+  "how_2_h": "See who testified",
+  "how_2": "Every witness each committee listed for the bill, with the documents they submitted and their text, and the official PDF one click away.",
+  "how_3_h": "Follow the votes",
+  "how_3": "Every roll call on the bill, with how each member voted, and the bill's history from introduction to the Governor's desk.",
+  "steward_text": "",
+  "bills_lede": "Every bill and resolution before the {legislature}, with its summary, history, roll calls and the witnesses who testified.",
+  "bill_number": "bill number",
+  "sort_most": "Most witnesses",
+  "sort_number": "Bill number",
+  "count_one": "witness",
+  "count_many": "witnesses",
+  "archive_h1": "Witness archive",
+  "archive_lede": "Every committee document on the public record for the {legislature}: testimony, written submissions and reports, with the witness who submitted it.",
+  "archive_search": "Search by name, organization, document, or bill number…",
+  "archive_one": "document",
+  "archive_many": "documents",
+  "witnesses_tab": "Witnesses",
+  "witnesses_h2": "Witnesses who testified",
+  "witnesses_source": "From each committee's witness list and document folders on legislature.vermont.gov.",
+  "no_witnesses": "No witnesses are listed for this bill.",
+  "other_documents": "Other committee documents",
+  "heard_in": "Heard in",
+  "inferred_h2": "Positions inferred from the documents",
+  "inferred_note": "position inferred from the text of the document. Vermont committees record who testified, not which side they took.",
+  "conference_h": "Committee of Conference",
+  "summary_official_note": "",
+  "fiscal_note_source": "Fiscal notes from the Joint Fiscal Office.",
+  "fiscal_status_note": "",
+  "aside_testify_note": "",
+  "legislators_lede": "Vermont's citizen Legislature: 150 Representatives and 30 Senators.",
+  "town_placeholder": "Your town",
+  "town_not_found_hint": "",
+  "tab_testimony": "Witnesses",
+  "leg_testimony_h2": "Witnesses on their bills",
+  "leg_top_h2": "Sponsored bills with the most witnesses",
+  "com_top_h2": "Bills with the most witnesses",
+  "com_tile_bills": "Bills heard",
+  "com_archive_link": "All documents filed with this committee in the archive →",
+  "committee_kicker": "{chamber} committee",
+  "committee_schedule_label": "Agendas and meetings",
+  "about_lede": "A free, nonpartisan, read-only public record of the Vermont General Assembly."
+ },
+ "about": [
+  {"h": "What this is", "p": [
+   "VT-PLE, the Vermont Platform for Legislative Engagement, gathers the public record of the {legislature} in one searchable place: every bill and resolution, its sponsors, history and roll-call votes, and the witnesses each committee heard, with the documents they submitted and their text.",
+   "It is read-only. VT-PLE does not submit testimony, and it takes no position on any bill."
+  ]},
+  {"h": "Where the data comes from", "p": [
+   "Bills, sponsors, actions, roll-call votes and links to bill text come from <a href=\"https://legiscan.com\" target=\"_blank\" rel=\"noopener\">LegiScan</a> (legiscan.com), used under the <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a> license, and are cross-checked against the Legislature's own site.",
+   "Testimony, witness lists and committee records come from the Vermont General Assembly at <a href=\"https://legislature.vermont.gov\" target=\"_blank\" rel=\"noopener\">legislature.vermont.gov</a>. Each bill page links to its official sources, and every document links to the official PDF."
+  ]},
+  {"h": "Positions", "p": [
+   "Vermont's committees record who testified, not which side they took. VT-PLE never shows a position as if it were on the record. Where a position appears, it was inferred from the text of the document, is marked with an asterisk (*), and may be wrong; read the document before relying on it."
+  ]},
+  {"h": "Privacy", "p": [
+   "VT-PLE shows legislators' official contact details only, never home addresses or personal phone numbers or email addresses."
+  ]},
+  {"h": "Credits", "p": [
+   "VT-PLE is an adaptation of <a href=\"https://github.com/codeforboston/maple\" target=\"_blank\" rel=\"noopener\">MAPLE</a>, an open-source project of Partners in Democracy."
+  ]}
+ ],
+ "glossary": {"sources": {}, "terms": [], "note": ""}
+}
