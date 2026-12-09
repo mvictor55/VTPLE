@@ -2,11 +2,21 @@
  "session": "2026",
  "legislature": "2025–2026 Vermont General Assembly",
  "years": "2025–2026",
- "generated_at": null,
+ "generated_at": "2026-12-09",
  "sample": false,
  "notice": null,
  "featured": [],
- "counts": {},
+ "counts": {
+  "bills_loaded": 1717,
+  "bills_introduced": 1717,
+  "legislators": 180,
+  "house": 150,
+  "senate": 30,
+  "former": 10,
+  "committees": 27,
+  "witnesses": 140,
+  "documents": 0
+ },
  "STEWARD_LINE": "",
  "site": {
   "name": "VT-PLE",
@@ -21,7 +31,10 @@
   "abbr": "VT",
   "zip_re": "(VT|Vermont)\\s+05\\d{3}"
  },
- "chambers": {"house": 150, "senate": 30},
+ "chambers": {
+  "house": 150,
+  "senate": 30
+ },
  "bill": {
   "label": "{bill}",
   "file": "{bill}",
@@ -38,12 +51,41 @@
  },
  "seat_label": "District {district}",
  "parties": [
-  ["D", "Democrat", "Democrats"],
-  ["R", "Republican", "Republicans"],
-  ["P", "Progressive", "Progressives"],
-  ["D/P", "Democrat/Progressive", "Democrats/Progressives"],
-  ["P/D", "Progressive/Democrat", "Progressives/Democrats"],
-  ["I", "Independent", "Independents"]
+  [
+   "D",
+   "Democrat",
+   "Democrats"
+  ],
+  [
+   "R",
+   "Republican",
+   "Republicans"
+  ],
+  [
+   "P",
+   "Progressive",
+   "Progressives"
+  ],
+  [
+   "D/P",
+   "Democrat/Progressive",
+   "Democrats/Progressives"
+  ],
+  [
+   "P/D",
+   "Progressive/Democrat",
+   "Progressives/Democrats"
+  ],
+  [
+   "I",
+   "Independent",
+   "Independents"
+  ],
+  [
+   "R/D",
+   "Republican/Democrat",
+   "Republicans/Democrats"
+  ]
  ],
  "status_labels": {
   "enacted": "Became law",
@@ -133,23 +175,42 @@
   "about_lede": "A free, nonpartisan, read-only public record of the Vermont General Assembly."
  },
  "about": [
-  {"h": "What this is", "p": [
-   "VT-PLE, the Vermont Platform for Legislative Engagement, gathers the public record of the {legislature} in one searchable place: every bill and resolution, its sponsors, history and roll-call votes, and the witnesses each committee heard, with the documents they submitted and their text.",
-   "It is read-only. VT-PLE does not submit testimony, and it takes no position on any bill."
-  ]},
-  {"h": "Where the data comes from", "p": [
-   "Bills, sponsors, actions, roll-call votes and links to bill text come from <a href=\"https://legiscan.com\" target=\"_blank\" rel=\"noopener\">LegiScan</a> (legiscan.com), used under the <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a> license, and are cross-checked against the Legislature's own site.",
-   "Testimony, witness lists and committee records come from the Vermont General Assembly at <a href=\"https://legislature.vermont.gov\" target=\"_blank\" rel=\"noopener\">legislature.vermont.gov</a>. Each bill page links to its official sources, and every document links to the official PDF."
-  ]},
-  {"h": "Positions", "p": [
-   "Vermont's committees record who testified, not which side they took. VT-PLE never shows a position as if it were on the record. Where a position appears, it was inferred from the text of the document, is marked with an asterisk (*), and may be wrong; read the document before relying on it."
-  ]},
-  {"h": "Privacy", "p": [
-   "VT-PLE shows legislators' official contact details only, never home addresses or personal phone numbers or email addresses."
-  ]},
-  {"h": "Credits", "p": [
-   "VT-PLE is an adaptation of <a href=\"https://github.com/codeforboston/maple\" target=\"_blank\" rel=\"noopener\">MAPLE</a>, an open-source project of Partners in Democracy."
-  ]}
+  {
+   "h": "What this is",
+   "p": [
+    "VT-PLE, the Vermont Platform for Legislative Engagement, gathers the public record of the {legislature} in one searchable place: every bill and resolution, its sponsors, history and roll-call votes, and the witnesses each committee heard, with the documents they submitted and their text.",
+    "It is read-only. VT-PLE does not submit testimony, and it takes no position on any bill."
+   ]
+  },
+  {
+   "h": "Where the data comes from",
+   "p": [
+    "Bills, sponsors, actions, roll-call votes and links to bill text come from <a href=\"https://legiscan.com\" target=\"_blank\" rel=\"noopener\">LegiScan</a> (legiscan.com), used under the <a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY 4.0</a> license, and are cross-checked against the Legislature's own site.",
+    "Testimony, witness lists and committee records come from the Vermont General Assembly at <a href=\"https://legislature.vermont.gov\" target=\"_blank\" rel=\"noopener\">legislature.vermont.gov</a>. Each bill page links to its official sources, and every document links to the official PDF."
+   ]
+  },
+  {
+   "h": "Positions",
+   "p": [
+    "Vermont's committees record who testified, not which side they took. VT-PLE never shows a position as if it were on the record. Where a position appears, it was inferred from the text of the document, is marked with an asterisk (*), and may be wrong; read the document before relying on it."
+   ]
+  },
+  {
+   "h": "Privacy",
+   "p": [
+    "VT-PLE shows legislators' official contact details only, never home addresses or personal phone numbers or email addresses."
+   ]
+  },
+  {
+   "h": "Credits",
+   "p": [
+    "VT-PLE is an adaptation of <a href=\"https://github.com/codeforboston/maple\" target=\"_blank\" rel=\"noopener\">MAPLE</a>, an open-source project of Partners in Democracy."
+   ]
+  }
  ],
- "glossary": {"sources": {}, "terms": [], "note": ""}
+ "glossary": {
+  "sources": {},
+  "terms": [],
+  "note": ""
+ }
 }

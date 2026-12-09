@@ -29,6 +29,35 @@ shape of the MEPLE repo, and lessons from running the MEPLE build on Windows.
   stance summary goes below the witness list, labeled as inferred with the
   asterisk caveat. No stance bar at the top of the page.
 
+## What the live record showed (first-run checks, Dec 9, 2026)
+
+Where these differ from the rest of this file, these win.
+
+- robots.txt is unchanged: `Crawl-delay: 30` and the same four Disallow lines.
+- `/people/loadAll/2026` returns 190 rows: the 180 current members (150 House, 30
+  Senate) plus 10 who resigned, marked in `TerminationReason` ("Resigned March 16,
+  2026"). Party is spelled out ("Democrat/Progressive", "Republican/Democrat"), not
+  coded; rosters.py maps it to D, R, I, D/P, P/D, R/D. Besides the Home* and Mailing*
+  fields there are Work* fields (WorkAddress1, WorkEmail, …); the keep list drops them
+  too. No row has a `@vtleg.gov` or `leg.state.vt.us` address in `Email` (the 43
+  non-blank ones are personal), so no email is published.
+- The bill status page carries the whole witness list by committee (8 groups on
+  H.955, Committee of Conference included), the full meeting list with each meeting's
+  witnesses, the conference members (PersonID links), fiscal notes and the links to
+  each committee's document folder for the bill. `witnesses.py` parses the saved
+  status page, so `/bill/print/.../witnesses` is not fetched and the crawl is one page
+  per bill.
+- Committee document folders are two levels deep: the bill folder holds typed
+  subfolders ("Drafts, Amendments, and Legal Documents", "Witness Documents",
+  "Committee of Conference"), and those hold dated entries with the witness name.
+  PDF paths use `Workgroups`. H.37's folder has a single document (As Introduced).
+- LegiScan names the dataset "2025-2026 Session" (not "Regular Session"): 1,717
+  items, 148 roll calls. The bill-number mapping round-trips for H0955, S0325,
+  JRS055 and HCR155. There are no PR items this biennium (LegiScan has none and
+  `/bill/status/2026/PR.1` is an empty page).
+- Veto overrides are not recorded in LegiScan's actions; a vetoed bill whose status
+  page shows an Act number is labeled "Veto overridden (Act N)".
+
 ## Where this runs
 
 - Matt's Windows PC. VT-PLE lives at `C:\Users\matth\vtple`, outside OneDrive

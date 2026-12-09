@@ -1,78 +1,59 @@
 """
-Fetch and parse every bill status page for the session.
+Fetch every bill's status page, /bill/status/2026/{BILL}, 30 s apart (robots.txt Crawl-delay).
 
-The LD list is the union of LegiScan's LDs (pipeline/raw/legiscan/bills.json, if
-present) and every LD from 1 to the highest LD listed in the Legislature's own
-bill directory (billdirectory_ps.asp, 200 LDs per page), so a bill LegiScan
-lacks is still fetched. If the directory can't be read, we walk LD 1..N until
-25 status pages in a row report "Cannot find requested paper".
+    python -m pipeline.crawl_bills                 # all ~1,700 items; about 14 hours; resumable
+    python -m pipeline.crawl_bills --only H.955 S.325
+    python -m pipeline.crawl_bills --limit 20
+
+The bill list is LegiScan's (pipeline/raw/legiscan/bills.json, from `python run.py legiscan`).
+Bills come first, then joint resolutions, then the other resolutions, so useful data arrives early.
+Each page is saved as pipeline/raw/status/{BILL}.html and skipped on the next run, so after an
+interruption the same command picks up where it stopped. The status page carries everything this
+pipeline needs from the Legislature: sponsors, text versions and Act number, fiscal notes, the
+Committee of Conference, the witness list by committee, the committee meetings, and links to the
+committee document folders. Its detailed-status table is filled by a disallowed endpoint and is
+never requested; actions come from LegiScan.
 """
-import json, re, sys
+import json, sys, time
 from . import config, fetch
-from .bills import fetch_status_page, parse_status_page, attach_hearings
 
-def directory_max_ld() -> int | None:
-    """Highest LD in the bill directory. Pages past the last LD say
-    'Legislative documents from N to M are not available at this time.'"""
-    best, start = None, 1
-    while start < 10000:
-        html = fetch.get(config.BILL_DIRECTORY.format(snum=config.SESSION, ld_from=start), refresh=True)
-        found = [int(x) for x in re.findall(r"\bLD (\d{1,4}), [HS]P ?\d+", html)]
-        if not found:
-            break
-        best = max(found + [best or 0])
-        start += 200
-    return best
+STATUS_DIR = config.RAW / "status"
+ORDER = ["H.", "S.", "J.R.H.", "J.R.S.", "PR.", "H.C.R.", "S.C.R.", "H.R.", "S.R."]
 
-def run(start: int = 1, end: int | None = None, refresh=False):
-    out = config.RAW / "bills"; out.mkdir(parents=True, exist_ok=True)
-    lg = config.RAW / "legiscan" / "bills.json"
-    lg_lds = {int(k) for k in json.loads(lg.read_text(encoding="utf-8")).keys()} if lg.exists() else set()
-    try:
-        top = directory_max_ld()
-    except Exception as e:
-        print(f"bill directory unreadable ({str(e)[:80]}); falling back", file=sys.stderr); top = None
-    if top:
-        extra = set(range(1, top + 1)) - lg_lds
-        print(f"bill directory: highest LD {top}; LegiScan has {len(lg_lds)}; {len(extra)} LDs only on the Legislature's site"
-              + (f": {sorted(extra)[:20]}" if extra else ""), file=sys.stderr)
-        lds = sorted(lg_lds | set(range(1, top + 1)))
-    else:
-        lds = sorted(lg_lds) or None
-    if lds:
-        lds = [x for x in lds if x >= start and (not end or x <= end)]
-    misses, ld, n = 0, start, 0
-    it = iter(lds) if lds else None
-    while True:
-        if it:
-            try: ld = next(it)
-            except StopIteration: break
-        elif end and ld > end:
-            break
-        p = out / f"LD{ld}.json"
-        if p.exists() and not refresh:
-            ld += 1; continue
-        try:
-            parsed = attach_hearings(parse_status_page(fetch_status_page(ld, refresh=refresh), ld), refresh=refresh)
-        except Exception as e:
-            parsed = {"ld": ld, "error": str(e)[:200]}
-        p.write_text(json.dumps(parsed, indent=1), encoding="utf-8")
+def bill_list() -> list[str]:
+    p = config.RAW / "legiscan" / "bills.json"
+    if not p.exists():
+        sys.exit("Run `python run.py legiscan` first: the bill list comes from LegiScan.")
+    bills = list(json.loads(p.read_text(encoding="utf-8")))
+    def key(b):
+        pre = b.rstrip("0123456789")
+        return (ORDER.index(pre) if pre in ORDER else len(ORDER), pre, int(b[len(pre):]))
+    return sorted(bills, key=key)
+
+def run(only=None, limit=None, refresh=False):
+    fetch.check_robots(verbose=True)
+    STATUS_DIR.mkdir(parents=True, exist_ok=True)
+    todo = only or bill_list()
+    left = [b for b in todo if refresh or not (STATUS_DIR / f"{b}.html").exists()]
+    if limit:
+        left = left[:limit]
+    have = len(todo) - len([b for b in todo if not (STATUS_DIR / f"{b}.html").exists()])
+    print(f"crawl_bills: {len(todo)} items, {have} already saved, {len(left)} to fetch "
+          f"(~{len(left) * config.DYNAMIC_DELAY_SECONDS / 3600:.1f} h at {config.DYNAMIC_DELAY_SECONDS} s apart)", flush=True)
+    t0, n = time.time(), 0
+    for b in left:
+        html = fetch.get(config.BILL_STATUS.format(session=config.SESSION, bill=b), cache=False)
+        tmp = STATUS_DIR / f"{b}.html.part"
+        tmp.write_text(html, encoding="utf-8"); tmp.replace(STATUS_DIR / f"{b}.html")
         n += 1
-        if parsed.get("missing"):
-            misses += 1
-            if not it and misses >= 25:
-                break
-        else:
-            misses = 0
-        if n % 100 == 0:
-            print(f"...{n} pages (LD {ld})", file=sys.stderr, flush=True)
-        ld += 1
-    print(f"fetched {n} status pages -> {out}")
+        if n % 20 == 0 or n == len(left):
+            rate = (time.time() - t0) / n
+            print(f"  {n}/{len(left)} fetched (last {b}); about {(len(left) - n) * rate / 3600:.1f} h left", flush=True)
+    print(f"crawl_bills: rows in {len(todo)}, fetched {n}, cache hits {len(todo) - len(left) if not limit else have}")
 
 if __name__ == "__main__":
     import argparse
     ap = argparse.ArgumentParser()
-    ap.add_argument("--start", type=int, default=1); ap.add_argument("--end", type=int)
-    ap.add_argument("--refresh", action="store_true")
+    ap.add_argument("--only", nargs="*"); ap.add_argument("--limit", type=int); ap.add_argument("--refresh", action="store_true")
     a = ap.parse_args()
-    run(a.start, a.end, a.refresh)
+    run(a.only, a.limit, a.refresh)

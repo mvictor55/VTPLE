@@ -1,97 +1,84 @@
 """
-MEPLE data pipeline — configuration and the URL patterns we rely on.
+VT-PLE data pipeline: configuration and the URL patterns we rely on.
 
-Every pattern below was observed on legislature.maine.gov on 2026-11-06 unless
-marked UNVERIFIED. Verify the UNVERIFIED ones first when the pipeline runs with
-network access (see README.md, "First run").
+Every session identifier lives here and nowhere else. In January 2027 the
+pipeline is re-pointed to the 2027–2028 biennium by changing SESSION ("2028"),
+LEGISCAN_SESSION and the two labels below.
 """
 from pathlib import Path
 
-SESSION = "132"                      # Maine Legislature number (snum)
-LEGISLATURE_LABEL = "132nd Maine Legislature"
+# The Legislature labels the 2025–2026 biennium "2026" in every URL.
+SESSION = "2026"
+LEGISCAN_STATE = "VT"
+LEGISCAN_SESSION = "2025-2026 Session"   # as getDatasetList names it (checked Dec 9, 2026)
+LEGISLATURE_LABEL = "2025–2026 Vermont General Assembly"
 YEARS = "2025–2026"
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "pipeline" / "raw"       # cached downloads (gitignored)
 OUT = ROOT / "site" / "data"          # what the site reads
 
-BASE = "https://legislature.maine.gov"
+BASE = "https://legislature.vermont.gov"
 
-# --- Bill status page (verified): title, sponsor, committee, committee action
-#     history, divided reports with signers, amendments, fiscal notes,
-#     final disposition, affected statutes.
-BILL_STATUS = BASE + "/legis/bills/display_ps.asp?LD={ld}&snum={snum}"
+# ---- robots.txt (Matt's decision, Dec 9, 2026: honor it; do not lower these numbers) ----
+ROBOTS_URL = BASE + "/robots.txt"
+# The Disallow lines robots.txt had on Nov 7, 2026. Every run re-reads robots.txt; if its
+# Disallow list or Crawl-delay differs from this, the run stops so Matt can review.
+ROBOTS_EXPECTED_DISALLOW = [
+    "/bill/loadBillDetailedStatus/",
+    "/bill/loadBillRollCalls/",
+    "/bill/loadBillRollCallDetails/",
+    "/bill/loadBillsIntroduced/",
+]
+ROBOTS_EXPECTED_CRAWL_DELAY = 30
+DYNAMIC_DELAY_SECONDS = 30     # between requests to dynamic pages on legislature.vermont.gov
+STATIC_DELAY_SECONDS = 3       # between static files under /Documents/
+STATIC_PREFIXES = ("/Documents/",)
 
-# --- Public hearings / work sessions for one paper (verified 2026-11-06): JSON
-#     list loaded by XHR on the status page; publicHearing=-1 marks a hearing.
-PHWS = BASE + "/legis/bills/getPHWS.asp?paper={paper}&snum={snum}"
+# ---- legislature.vermont.gov patterns ----
+PEOPLE_ALL = BASE + "/people/loadAll/{session}"                          # roster JSON (verified)
+COMMITTEE_LIST = BASE + "/committee/list/{session}"
+COMMITTEE_DETAIL = BASE + "/committee/detail/{session}/{id}"
+COMMITTEE_DOCS = BASE + "/committee/document/{session}/{id}/Bill"        # per-committee list of bill folders
+COMMITTEE_DOC_FOLDER = BASE + "/committee/document/{session}/{id}/Bill/{folder}"
+COMMITTEE_AGENDA = BASE + "/committee/agenda/{session}/{id}"
+BILL_STATUS = BASE + "/bill/status/{session}/{bill}"
+BILL_WITNESSES = BASE + "/bill/print/{session}/{bill}/witnesses"
+BILL_MEETINGS = BASE + "/bill/print/{session}/{bill}/meetings"
+BILL_CONFERENCE = BASE + "/bill/print/{session}/{bill}/conference"
 
-# --- Bill directory (verified link; page structure UNVERIFIED): list of LDs.
-BILL_DIRECTORY = BASE + "/legis/bills/billdirectory_ps.asp?snum={snum}&ldFrom={ld_from}"
+# Committees of reference for 2026 (ids verified Nov 7, 2026). Ethics and harassment
+# panels (324, 326, 335, 340, 346) and LCAR (39) are not committees of reference.
+HOUSE_COMMITTEES = {8: "Agriculture, Food Resiliency & Forestry", 9: "Appropriations", 10: "Education",
+    11: "Commerce & Economic Development", 12: "Environment", 13: "General & Housing",
+    14: "Government Operations & Military Affairs", 15: "Health Care", 16: "Human Services",
+    17: "Corrections & Institutions", 18: "Judiciary", 19: "Energy & Digital Infrastructure",
+    20: "Transportation", 21: "Ways & Means", 48: "Rules"}
+SENATE_COMMITTEES = {22: "Agriculture", 23: "Appropriations", 24: "Education", 25: "Finance",
+    26: "Government Operations", 27: "Health & Welfare", 28: "Institutions", 29: "Judiciary",
+    30: "Natural Resources & Energy", 31: "Transportation",
+    32: "Economic Development, Housing & General Affairs", 49: "Rules"}
+COMMITTEES = {**{i: ("House", n) for i, n in HOUSE_COMMITTEES.items()},
+              **{i: ("Senate", n) for i, n in SENATE_COMMITTEES.items()}}
 
-# --- Printed documents (verified): item=1 is the bill as printed; later items
-#     are amendments (item numbers appear on the status page).
-BILL_PDF = BASE + "/legis/bills/getPDF.asp?paper={paper}&item={item}&snum={snum}"
-# HTML version of the bill text (UNVERIFIED — common pattern; check one bill).
-BILL_HTML = BASE + "/legis/bills/bills_{snum}nd/billtexts/{paper}{item:02d}.asp"
-
-# --- Fiscal notes (verified).
-FISCAL_PDF = BASE + "/legis/bills/bills_{snum}nd/fiscalpdfs/FN{ld:04d}{n:02d}.pdf"
-FISCAL_HTML = BASE + "/legis/bills/bills_{snum}nd/fiscalnotes/FN{ld:04d}{n:02d}.htm"
-
-# --- Committee docket / hearings (verified link).
-COMMITTEE_SCHEDULE = BASE + "/legis/bills/phwksched.html?CODE={code}&snum={snum}"
-HEARINGS_BY_COMMITTEE = BASE + "/bills/phwkSched_ps.asp?snum={snum}&PID=0"
-
-# --- Testimony. The Legislature's testimony pages are JavaScript-rendered
-#     ("Gathering testimony data, one moment please...") and the underlying
-#     endpoint is UNVERIFIED. Discover it on first run with
-#     pipeline/discover_testimony_endpoint.py (Playwright, logs XHR requests).
-TESTIMONY_LANDING = BASE + "/legis/bills/testimony.html?snum={snum}&PID=1456"
-TESTIMONY_BY_CMTE_STUB = BASE + "/legis/bills/TestimonyByCmte-stub.asp?snum={snum}&PID=1456"
-TESTIMONY_BY_DATE_STUB = BASE + "/legis/bills/TestimonyByDate-stub.asp?snum={snum}&PID=1456"
-# Individual testimony documents have historically been served from
-# /legis/bills/getTestimonyDoc.asp?id=NNNN (UNVERIFIED for the 132nd).
-TESTIMONY_DOC = BASE + "/legis/bills/getTestimonyDoc.asp?id={id}"
-
-# --- Rosters (verified 2026-11-06; see pipeline/rosters.py).
-HOUSE_ROSTER_CSV = BASE + "/house/Home/ExportActiveMembers?format=csv"
-HOUSE_ROSTER = BASE + "/house/MemberProfiles/List?sort=alpha"
-SENATE_ROSTER = BASE + "/senate/district-listing/9526"
-HOUSE_DISTRICT_TOWNS = BASE + "/house/MemberProfiles/ListDistrictTowns"   # every municipality / township by House district
-COMMITTEE_LIST = BASE + "/committee/#Committees"
-
-# --- Roll calls (UNVERIFIED paths).
-HOUSE_ROLLCALLS = BASE + "/house/house/RollCalls"
-SENATE_ROLLCALLS = BASE + "/senate/roll-call-votes"
-
-# --- LegiScan (free API key; datasets are CC BY 4.0). Set LEGISCAN_KEY in env.
-LEGISCAN_API = "https://api.legiscan.com/?key={key}&op={op}"
-# Open States v3 (free key). Set OPENSTATES_KEY in env.
-OPENSTATES_API = "https://v3.openstates.org"
-
-# Joint standing committees of the 132nd and the codes the Legislature uses in
-# phwksched.html?CODE=... (all 17 confirmed 2026-11-06 against the CODE=
-# links on bill status pages and against getTestyCmte.asp).
-COMMITTEES = {
-    "ACF": "Agriculture, Conservation and Forestry",
-    "AFA": "Appropriations and Financial Affairs",
-    "CJPS": "Criminal Justice and Public Safety",
-    "EDU": "Education and Cultural Affairs",
-    "EUT": "Energy, Utilities and Technology",
-    "ENR": "Environment and Natural Resources",
-    "HHS": "Health and Human Services",
-    "HCIFS": "Health Coverage, Insurance and Financial Services",
-    "HED": "Housing and Economic Development",
-    "IFW": "Inland Fisheries and Wildlife",
-    "JUD": "Judiciary",
-    "LAB": "Labor",
-    "MAR": "Marine Resources",
-    "SLG": "State and Local Government",
-    "TAX": "Taxation",
-    "TRA": "Transportation",
-    "VLA": "Veterans and Legal Affairs",
+# Committee document subfolders, by the name the folder pages show -> folder_type.
+# Seen on Dec 9, 2026 (first-run check 4, House Education, H.37 and H.955): the first three.
+# The others are the names the brief recorded; any unseen name becomes a slug of itself.
+# PDF paths were seen as /Documents/2026/Workgroups/... (the brief also noted "WorkGroups").
+FOLDER_TYPES = {
+    "Drafts, Amendments, and Legal Documents": "drafts",
+    "Witness Documents": "witness_documents",
+    "Committee of Conference": "conference",
+    "Witness Testimony": "witness_testimony",
+    "Reports": "reports",
 }
 
-USER_AGENT = "MEPLE data pipeline (civic, non-commercial; contact: see repo README)"
-REQUEST_DELAY_SECONDS = 0.75   # be polite to legislature.maine.gov
+# ---- privacy (VTPLE-BRIEF.md: drop before anything is written to disk, raw cache included) ----
+# Every Home* and Mailing* field and HomeEmail are dropped. Only these fields are kept.
+ROSTER_KEEP = ["PersonID", "Title", "FirstName", "MI", "LastName", "Party", "District", "Town", "Email"]
+OFFICIAL_EMAIL_DOMAINS = ("@vtleg.gov", "leg.state.vt.us")
+
+# ---- LegiScan (free API key in .env; datasets are CC BY 4.0) ----
+LEGISCAN_API = "https://api.legiscan.com/?key={key}&op={op}"
+
+USER_AGENT = "VT-PLE data pipeline (civic, non-commercial, read-only public record)"

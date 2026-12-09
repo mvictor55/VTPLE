@@ -1,327 +1,205 @@
 """
 Merge every raw source into the JSON the site reads (site/data/).
 
-Inputs (all optional; the build uses what exists):
-  pipeline/raw/legiscan/{bills,people,votes}.json   from pipeline.legiscan
-  pipeline/raw/bills/LD*.json                       from pipeline.crawl_bills
-  pipeline/raw/billtext/summaries.json              from pipeline.billtext
-  pipeline/raw/rosters/rosters.json                 from pipeline.rosters
-  pipeline/raw/testimony/index.json + text/*.txt    from pipeline.testimony
-
+Inputs (each optional; the build uses what exists):
+  raw/legiscan/{bills,people,votes}.json   pipeline.legiscan
+  raw/rosters/rosters.json                 pipeline.rosters (already privacy-filtered)
+  raw/bills/{BILL}.json                    pipeline.bills (status pages)
+  raw/witnesses/{BILL}.json                pipeline.witnesses
+  raw/billtext/summaries.json              pipeline.billtext
+  raw/documents/index.json + text/*.txt    pipeline.documents
 Outputs:
-  site/data/meta.json, committees.json, legislators.json,
-  bills/index.json, bills/LD{ld}.json, testimony/index.json, testimony/LD{ld}.json
+  meta.json (only "counts" and "generated_at" are written; every other key is hand-maintained),
+  committees.json, legislators.json, bills/index.json, bills/{BILL}.json,
+  testimony/index.json, testimony/{BILL}.json
 """
-import json, re, shutil, sys, unicodedata
+import json, re, shutil, stat, os, sys, unicodedata
 from datetime import date
 from pathlib import Path
 from . import config
-from .normalize import normalize_disposition
+from .bills import committee_code
+from .normalize import derive_status
+from .witnesses import norm_name
+
+R = config.RAW
+LEGISLATOR_FIELDS = ["id", "name", "chamber", "party", "district", "town", "email", "current", "left_reason",
+                     "served_until", "url", "committees", "role"]
+PRIVATE = re.compile(r"^(home|mailing|work)", re.I)
+MAX_TEXT = 120_000   # characters of extracted text kept per document
 
 def _load(p: Path, default):
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else default
 
-def _force_remove(func, path, exc):
-    """OneDrive marks synced folders read-only; clear the flag and retry."""
-    import os, stat
-    os.chmod(path, stat.S_IWRITE)
-    func(path)
+def _rm(func, path, exc):
+    os.chmod(path, stat.S_IWRITE); func(path)
 
-def slug(s: str) -> str:
-    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode()
-    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+def _write(p: Path, obj, indent=None):
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(obj, ensure_ascii=False, indent=indent, separators=None if indent else (",", ":")), encoding="utf-8")
 
-def last_name(name: str) -> str:
-    name = re.sub(r",?\s+(Jr\.?|Sr\.?|II|III|IV)$", "", name.strip())
-    return name.split()[-1].lower()
+def _ascii(s): return unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower()
 
-LEGISCAN_STATUS = {1: ("pending", "Introduced"), 2: ("pending", "Engrossed"), 3: ("pending", "Enrolled"),
-                   4: ("enacted", "Passed"), 5: ("vetoed", "Vetoed"), 6: ("died", "Failed")}
+def legiscan_to_person(ls_people: dict, roster: list[dict]) -> dict:
+    """LegiScan people_id -> roster PersonID, by chamber + last name (+ first name when needed)."""
+    out = {}
+    for lid, p in ls_people.items():
+        if p.get("committee_sponsor"):
+            continue
+        last = _ascii(p.get("last")); first = _ascii(p.get("first"))
+        cands = [r for r in roster if r["chamber"] == p["chamber"] and _ascii(r["last"]) == last]
+        if len(cands) > 1:
+            cands = [r for r in cands if _ascii(r["first"])[:3] == first[:3]] or cands
+        if len(cands) > 1:
+            cands = [r for r in cands if r["current"]] or cands
+        if len(cands) == 1:
+            out[lid] = cands[0]["id"]
+    return out
 
-# Side labels set by reading the letter, which replace the keyword labels for those letters (synthesis_manual/stance_overrides.json).
-# position_source: "inferred" = keyword rule (the site also accepts "keyword"), "model" = a model read the letter,
-# "person" = set by a person, "none" = no readable text. Where an override replaces a keyword label, the old label is kept
-# in keyword_label. Letters without an override are written exactly as before.
-POSITIONS = ("support", "neutral", "oppose", "unclear")
-def load_overrides() -> dict:
-    p = config.ROOT / "synthesis_manual" / "stance_overrides.json"
-    if not p.exists(): return {}
-    labels = json.loads(p.read_text(encoding="utf-8")).get("labels", {})
-    for tid, o in labels.items():
-        assert o.get("source") in ("model", "person", "none"), f"stance_overrides {tid}: source {o.get('source')}"
-        assert o.get("position") in POSITIONS + (None,), f"stance_overrides {tid}: position {o.get('position')}"
-        assert (o.get("position") is None) == (o.get("source") == "none"), f"stance_overrides {tid}: position and source disagree"
-    return labels
+def referral_code(r: dict) -> str | None:
+    ch = {"H": "House", "S": "Senate"}.get(r.get("chamber"), r.get("chamber"))
+    return committee_code(f"{ch} Committee on {r.get('name') or ''}")
 
-def apply_override(t: dict, ld: int, overrides: dict) -> bool:
-    o = overrides.get(str(t["id"]))
-    if not o: return False
-    assert int(o.get("ld", ld)) == ld, f"stance_overrides {t['id']}: ld {o.get('ld')} but the letter is on LD {ld}"
-    if t.get("position") and t.get("position_source") in ("inferred", "keyword"):
-        t["keyword_label"] = t["position"]
-    t["position"], t["position_source"] = o.get("position"), o["source"]
-    return True
-
-def run(sample_notice: str | None = None):
-    R = config.RAW
-    lg_bills = _load(R / "legiscan" / "bills.json", {})
-    lg_people = _load(R / "legiscan" / "people.json", {})
-    lg_votes = _load(R / "legiscan" / "votes.json", {})
+def run():
+    if not (R / "legiscan" / "bills.json").exists():
+        sys.exit("build: run `python run.py legiscan` first")
+    ls_bills = _load(R / "legiscan" / "bills.json", {})
+    ls_people = _load(R / "legiscan" / "people.json", {})
+    ls_votes = _load(R / "legiscan" / "votes.json", {})
+    rosters = _load(R / "rosters" / "rosters.json", {"people": [], "committees": []})
     summaries = _load(R / "billtext" / "summaries.json", {})
-    rosters = _load(R / "rosters" / "rosters.json", {"house": [], "senate": [], "committees": {}})
-    t_rows = _load(R / "testimony" / "index.json", [])
-    status_pages = {int(p.stem[2:]): json.loads(p.read_text(encoding="utf-8")) for p in (R / "bills").glob("LD*.json")} if (R / "bills").exists() else {}
+    docs_all = _load(R / "documents" / "index.json", [])
+    roster = rosters["people"]
+    ls2p = legiscan_to_person(ls_people, roster)
 
-    # ---- legislators: LegiScan people as the spine; rosters add towns/roles/urls/committees.
-    # Join on (chamber, district) when the last names agree (or one contains the other:
-    # "Roberts" / "Roberts-Lovell"); a different name in the same district is a
-    # replacement member and gets their own record.
-    def _dist(d):
-        d = str(d or "").strip()
-        return str(int(d)) if d.isdigit() else (d or None)
-    def _same_person(a, b):
-        a, b = last_name(a), last_name(b)
-        return a == b or a in b or b in a
-    legislators, by_key, by_district = {}, {}, {}
-    for pid, p in lg_people.items():
-        lid = f"{p['chamber'][0].lower()}-{slug(p.get('last') or last_name(p['name']))}-{slug(p.get('first') or '')}".rstrip("-")
-        legislators[lid] = {"id": lid, "legiscan_id": p["legiscan_id"], "name": p["name"], "party": (p.get("party") or "")[:1] or None,
-                            "chamber": p["chamber"], "district": _dist(p.get("district")), "towns": [], "town": None, "role": None,
-                            "committees": [], "bio": None, "url": None, "current": False}
-        by_district.setdefault((p["chamber"], _dist(p.get("district"))), []).append(lid)
-    roster_lids = []
-    for m in rosters.get("house", []) + rosters.get("senate", []):
-        cands = [l for l in by_district.get((m["chamber"], _dist(m.get("district"))), []) if _same_person(legislators[l]["name"], m["name"])]
-        if not cands:   # fall back to a unique last-name match in the chamber
-            cands = [l for l, L in legislators.items() if L["chamber"] == m["chamber"] and L.get("legiscan_id") and last_name(L["name"]) == last_name(m["name"])]
-            cands = cands if len(cands) == 1 else []
-        if cands:
-            lid = cands[0]
-        else:
-            lid = f"{m['chamber'][0].lower()}-{slug(m['name'])}"
-            legislators[lid] = {"id": lid, "legiscan_id": None, "name": m["name"], "party": m.get("party"), "chamber": m["chamber"],
-                                "district": _dist(m.get("district")), "towns": [], "town": None, "role": None, "committees": [], "bio": None, "url": None}
-        L = legislators[lid]
-        L["current"] = True
-        L["url"] = m.get("url") or L["url"]; L["district"] = _dist(m.get("district")) or L["district"]
-        L["role"] = m.get("role") or L["role"]
-        if m["chamber"] == "House" and m.get("town"):
-            L["town"] = m["town"]; L["towns"] = [m["town"]]
-        elif m["chamber"] == "Senate":
-            # Maine styles senators by county ("Senator Carney of Cumberland"); keep the district's towns for search
-            L["town"] = m.get("county") or L["town"]; L["towns"] = m.get("towns") or L["towns"]
-        if m.get("party") and not L["party"]: L["party"] = m["party"]
-        for c in m.get("committees", []):
-            L["committees"].append({"code": c["code"], "role": c.get("role") or "Member"})
-        roster_lids.append(lid)
-    # Members who left during the session: the House list page marks them Resigned/Deceased;
-    # their replacement (if one has been elected) is the current member for the same district.
-    for f in rosters.get("former", []):
-        cands = [l for l in by_district.get((f["chamber"], _dist(f.get("district"))), [])
-                 if _same_person(legislators[l]["name"], f["name"]) and not legislators[l].get("current")]
-        if not cands:
-            print(f"warning: former member {f['name']} not found in LegiScan people", file=sys.stderr)
-            continue
-        L = legislators[cands[0]]
-        succ = [l for l in roster_lids if legislators[l]["chamber"] == f["chamber"] and legislators[l]["district"] == _dist(f.get("district"))]
-        L.update({"served_until": f.get("served_until"), "left_reason": {"deceased": "died"}.get(f["status"], f["status"]),
-                  "replaced_by": succ[0] if succ else None, "url": f.get("url") or L["url"],
-                  "town": L["town"] or f.get("town")})
-        if not L["towns"] and f.get("town"): L["towns"] = [f["town"]]
-    for lid, L in legislators.items():
-        if not L.get("current") and "served_until" not in L:
-            print(f"warning: {L['name']} ({L['chamber']} {L['district']}) is in LegiScan but on no current roster", file=sys.stderr)
-    # Name -> id for sources that only give a name (report signers, status-page sponsors).
-    # Current members win a last-name collision; ambiguous names (two current members) are left out.
-    counts = {}
-    for lid, L in legislators.items():
-        if L.get("current"):
-            counts[(L["chamber"], last_name(L["name"]))] = counts.get((L["chamber"], last_name(L["name"])), 0) + 1
-    for lid, L in sorted(legislators.items(), key=lambda kv: kv[1].get("current", False)):
-        k = (L["chamber"], last_name(L["name"]))
-        if counts.get(k, 0) <= 1:
-            by_key[k] = lid
-        else:
-            by_key.pop(k, None)
-    by_full = {(L["chamber"], re.sub(r"[^a-z]", "", (L["name"].split()[0] + last_name(L["name"])).lower())): lid for lid, L in legislators.items()}
-    pid_to_lid = {str(p["legiscan_id"]): lid for lid, p in legislators.items() if p.get("legiscan_id")}
-
-    # ---- committees (membership straight from the roster rows matched above)
-    committees = []
-    for code, name in config.COMMITTEES.items():
-        r = rosters.get("committees", {}).get(code, {})
-        members = [{"id": lid, "role": c["role"]} for lid in dict.fromkeys(roster_lids) for c in legislators[lid]["committees"] if c["code"] == code]
-        order = {"Senate Chair": 0, "House Chair": 1}
-        members.sort(key=lambda x: (order.get(x["role"], 2), legislators[x["id"]]["chamber"] != "Senate", last_name(legislators[x["id"]]["name"])))
-        committees.append({"code": code, "name": name, "chamber": "joint", "members": members, "url": r.get("url"), "bill_count": 0})
-    for L in legislators.values():
-        L["current"] = bool(L.get("current"))
-        if L["current"]:
-            for k in ("served_until", "left_reason", "replaced_by"):
-                L.pop(k, None)
-        else:
-            L.setdefault("served_until", None); L.setdefault("replaced_by", None)
-    com_by_name = {c["name"].lower(): c["code"] for c in committees}
-    com_members = {c["code"]: {m["id"] for m in c["members"]} for c in committees}
-
-    # ---- testimony by LD
-    t_by_ld = {}
-    for t in t_rows:
-        t_by_ld.setdefault(t.get("ld"), []).append(t)
-    text_dir = R / "testimony" / "text"
-
-    # ---- bills
-    lds = sorted(set(int(k) for k in lg_bills.keys()) | set(status_pages.keys()))
-    index, out_bills = [], config.OUT / "bills"
-    if config.OUT.exists():
-        shutil.rmtree(config.OUT, onexc=_force_remove)
-    (out_bills).mkdir(parents=True); (config.OUT / "testimony").mkdir()
-    t_index, t_total, dup_actions = [], 0, 0
-    overrides, n_override = load_overrides(), 0
-    for ld in lds:
-        lg = lg_bills.get(str(ld), {}); sp = status_pages.get(ld, {})
-        if sp.get("missing") and not lg:
-            continue
-        title = sp.get("title") or lg.get("title")
-        # sponsor
-        sponsor_id, cos_ids = None, []
-        for s in lg.get("sponsors", []):
-            lid = pid_to_lid.get(s["people_id"])
-            if not lid: continue
-            if s.get("primary") and not sponsor_id: sponsor_id = lid
-            else: cos_ids.append(lid)
-        if not sponsor_id and sp.get("sponsor"):
-            sponsor_id = by_key.get((sp["sponsor"]["chamber"], last_name(sp["sponsor"]["name"])))
-            if sponsor_id and sp["sponsor"].get("town") and not legislators[sponsor_id]["town"]:
-                legislators[sponsor_id]["town"] = sp["sponsor"]["town"]; legislators[sponsor_id]["towns"] = [sp["sponsor"]["town"]]
-        # committee
-        code = sp.get("committee_code") or com_by_name.get((lg.get("committee") or "").lower())
-        # status
-        if sp.get("final_disposition", {}).get("label"):
-            status, status_label = normalize_disposition(sp["final_disposition"]["label"])   # re-derive: rules may have changed since the crawl
-        else:
-            status, status_label = LEGISCAN_STATUS.get(lg.get("status_code"), ("pending", "Pending"))
-        # roll calls
-        rolls = []
-        for rid in lg.get("roll_call_ids", []):
-            v = lg_votes.get(rid)
-            if v:
-                rolls.append({**v, "votes": [{"id": pid_to_lid.get(x["people_id"]), "vote": x["vote"]} for x in v["votes"]]})
-        # summary
-        sm = summaries.get(str(ld), {})
-        summary = {"text": sm.get("summary") or lg.get("description") or title, "official": bool(sm.get("summary")),
-                   "source": ("Bill text, " + sm["url"]) if sm.get("summary") else ("LegiScan description" if lg.get("description") else None)}
-        # testimony
-        trows = sorted(t_by_ld.get(ld, []), key=lambda t: (t.get("date") or "", t.get("name") or ""))
-        texts = {}
-        for t in trows:
-            tp = text_dir / f"{t['id']}.txt"
-            if tp.exists():
-                txt = tp.read_text(encoding="utf-8")
-                if txt.strip(): texts[t["id"]] = txt
-            t["has_text"] = t["id"] in texts
-            n_override += apply_override(t, ld, overrides)
-        t_total += len(trows)
-        # Public hearing: status page (getPHWS) first; else the date the testimony was filed for; else LegiScan's calendar,
-        # but only when the status page's hearing list couldn't be fetched. When the Legislature lists the bill's hearings
-        # and work sessions and none is a public hearing, LegiScan's "hearing" entries are work sessions or withdrawals
-        # (checked on LD 595, 609, 302, 705, 1880), so they are not used.
-        t_dates = sorted({t["hearing_date"] for t in trows if t.get("hearing_date")})
-        hearing = sp.get("hearing") or ({"date": t_dates[0], "committee_code": code} if t_dates else None) or (None if sp.get("hearings") is not None else next(({"date": c["date"], "time": c.get("time"), "location": c.get("location")} for c in lg.get("calendar", []) if "hearing" in (c.get("type") or c.get("description") or "").lower()), None))
-        # LegiScan's history repeats the committee docket as committee rows (chamber "J"/"JOINT": "Work Session Held: TABLED").
-        # Drop those that match a docket entry by date and text; keep any others, labeled with the full committee name.
-        def _norm_act(s): return re.sub(r"[^a-z0-9]+", " ", str(s or "").lower()).strip()
-        docket = {(a.get("date"), _norm_act(f"{a.get('action')} {a.get('result') or ''}")) for a in sp.get("committee_actions", [])}
-        chamber_actions = []
-        for a in lg.get("chamber_actions", []):
-            ch = {"H": "House", "S": "Senate"}.get(a.get("chamber"), a.get("chamber"))
-            if ch not in ("House", "Senate"):
-                if (a.get("date"), _norm_act(a.get("action"))) in docket: dup_actions += 1; continue
-                ch = config.COMMITTEES.get(code) or ch
-            chamber_actions.append({**a, "chamber": ch})
-        full = {
-            "ld": ld, "paper": sp.get("paper"), "session": config.SESSION, "title": title,
-            "sponsor_id": sponsor_id, "cosponsor_ids": cos_ids,
-            "committee_code": code, "committee_name": config.COMMITTEES.get(code),
-            "summary": summary, "status": status, "status_label": status_label,
-            "final_disposition": sp.get("final_disposition") or {"label": status_label, "date": lg.get("status_date")},
-            "fiscal_status": sp.get("fiscal_status"),
-            "fiscal_note_url": sp.get("fiscal_note_url"),
-            "documents": sp.get("documents") or [{"label": t["label"] or "Bill text", "url": t["url"]} for t in lg.get("texts", []) if t.get("url")],
-            "amendments": sp.get("amendments", []),
-            "committee_actions": sp.get("committee_actions", []),
-            "committee_reports": _link_signers(sp.get("committee_reports", []), by_key, by_full, com_members.get(code)),
-            "chamber_actions": chamber_actions,
-            "roll_calls": rolls, "hearing": hearing,
-            # other bills whose testimony includes the same documents at the same hearing
-            # (one letter filed under several bills); see testimony.positions()
-            "heard_with": sorted({x for t in trows for x in (t.get("shared_with") or [])}),
-            "tags": lg.get("subjects", []), "affected_statutes": sp.get("affected_statutes", []),
-            "testimony": [{k: t.get(k) for k in ("id", "name", "organization", "town", "position", "position_source", "date", "hearing_date", "url", "has_text", "shared_with")}
-                          | ({"keyword_label": t["keyword_label"]} if t.get("keyword_label") else {}) for t in trows],
-            "sources": list(dict.fromkeys((sp.get("sources") or []) + ([f"https://legiscan.com/ME/bill/LD{ld}/2025"] if lg else []))),
-            "sample": False,
-        }
-        (out_bills / f"LD{ld}.json").write_text(json.dumps(full, ensure_ascii=False), encoding="utf-8")
-        if texts:
-            (config.OUT / "testimony" / f"LD{ld}.json").write_text(json.dumps(texts, ensure_ascii=False), encoding="utf-8")
-        index.append({"ld": ld, "paper": full["paper"], "title": title, "sponsor_id": sponsor_id, "cosponsor_ids": cos_ids,
-                      "committee_code": code, "status": status, "status_label": status_label,
-                      "final_date": full["final_disposition"].get("date"), "hearing_date": (hearing or {}).get("date"),
-                      "testimony_count": len(trows), "tags": full["tags"][:6],
-                      # position counts for stance bars on cards and overviews (inferred positions, see testimony.positions)
-                      "positions": {k: sum(1 for t in trows if t.get("position") == k) for k in ("support", "neutral", "oppose")}
-                                   | ({"unclear": n_un} if (n_un := sum(1 for t in trows if t.get("position") == "unclear")) else {})})
-        for t in trows:
-            t_index.append({k: t.get(k) for k in ("id", "name", "organization", "town", "position", "position_source", "date", "url", "has_text")} | {"ld": ld, "committee_code": code}
-                           | ({"keyword_label": t["keyword_label"]} if t.get("keyword_label") else {}))
+    # ---- committees and legislators
+    committees = [{k: c[k] for k in ("code", "name", "chamber", "full_name", "url", "members")} for c in rosters["committees"]]
+    seats = {}
     for c in committees:
-        c["bill_count"] = sum(1 for b in index if b["committee_code"] == c["code"])
+        for m in c["members"]:
+            seats.setdefault(m["id"], []).append({"code": c["code"], "role": m["role"]})
+    legislators = []
+    for p in roster:
+        row = {**{k: p.get(k) for k in LEGISLATOR_FIELDS if k in p}, "committees": seats.get(p["id"], [])}
+        legislators.append({k: row.get(k) for k in LEGISLATOR_FIELDS if k in row})
+    leg_ids = {l["id"] for l in legislators}
 
-    (out_bills / "index.json").write_text(json.dumps(index, ensure_ascii=False), encoding="utf-8")
-    # The full archive index stays in pipeline/raw (pipeline.profiles adds profile ids to it); pipeline.districts
-    # writes the slim site/data/testimony/index.json and the per-district files from it.
-    (config.RAW / "testimony_index_full.json").write_text(json.dumps(t_index, ensure_ascii=False), encoding="utf-8")
-    print(f"build: removed {dup_actions} chamber-history rows that repeated a committee docket entry")
-    print(f"build: {n_override} letter positions set from synthesis_manual/stance_overrides.json ({len(overrides)} entries)")
-    assert n_override == len(overrides), "stance_overrides.json names letters that are not in the testimony index"
-    (config.OUT / "legislators.json").write_text(json.dumps(sorted(legislators.values(), key=lambda l: (l["chamber"], last_name(l["name"]))), ensure_ascii=False, indent=0), encoding="utf-8")
-    (config.OUT / "committees.json").write_text(json.dumps(committees, ensure_ascii=False, indent=0), encoding="utf-8")
-    # Municipalities with their House and Senate districts (House district-towns list), for the town picker and district pages
-    (config.OUT / "towns.json").write_text(json.dumps(sorted(rosters.get("towns", []), key=lambda t: t["town"].lower()), ensure_ascii=False), encoding="utf-8")
-    top = [b["ld"] for b in sorted(index, key=lambda b: -b["testimony_count"])[:3]]
-    meta = {"session": config.SESSION, "legislature": config.LEGISLATURE_LABEL, "years": config.YEARS,
-            "generated_at": date.today().isoformat(), "sample": bool(sample_notice), "notice": sample_notice,
-            "featured": top,
-            # current members only; former members stay in legislators.json with current: false
-            "counts": {"bills_introduced": len(index), "bills_loaded": len(index),
-                       "legislators": sum(1 for l in legislators.values() if l["current"]),
-                       "house": sum(1 for l in legislators.values() if l["current"] and l["chamber"] == "House"),
-                       "house_tribal": sum(1 for l in legislators.values() if l["current"] and l["district"] == "TRIBE"),
-                       "house_vacancies": 151 - sum(1 for l in legislators.values() if l["current"] and l["chamber"] == "House" and l["district"] != "TRIBE"),
-                       "senate": sum(1 for l in legislators.values() if l["current"] and l["chamber"] == "Senate"),
-                       "former": sum(1 for l in legislators.values() if not l["current"]),
-                       "committees": len(committees), "testimony": t_total}}
-    (config.OUT / "meta.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
-    print(f"built {len(index)} bills, {len(legislators)} legislators, {t_total} testimony rows -> {config.OUT}")
+    # ---- documents by bill
+    docs_by_bill = {}
+    for d in docs_all:
+        if d.get("bill"):
+            docs_by_bill.setdefault(d["bill"], []).append(d)
 
-def _link_signers(reports, by_key, by_full=None, members=None):
-    """'Senator Anne Carney (Chair)' -> legislator id. Prefer an exact first+last
-    match, then a unique last name; restrict to committee members when known."""
-    for r in reports:
-        ids = []
-        for s in r.get("signers", []):
-            m = re.match(r"(Senator|Representative|Sen\.|Rep\.)\s+(.+?)(?:\s*\(.*\))?$", s.strip())
-            if not m:
-                continue
-            ch = "Senate" if m.group(1).startswith("Sen") else "House"
-            nm = m.group(2)
-            lid = (by_full or {}).get((ch, re.sub(r"[^a-z]", "", (nm.split()[0] + last_name(nm)).lower())))
-            if not lid or (members and lid not in members):
-                lid = by_key.get((ch, last_name(nm))) or lid
-            if lid: ids.append(lid)
-        r["signer_ids"] = ids
-    return reports
+    out_bills, index, tindex, n_w = {}, [], [], 0
+    for key, lb in ls_bills.items():
+        sp = _load(R / "bills" / f"{key}.json", {})
+        if sp.get("missing"): sp = {}
+        wp = _load(R / "witnesses" / f"{key}.json", {"witnesses": [], "meetings": []})
+        act = sp.get("act_number")
+        status, label, sdate = derive_status(lb["history"], key, act)
+        # sponsors: the status page has PersonIDs; LegiScan is the fallback
+        sponsors = sp.get("sponsors") or []
+        lead = [s["id"] for s in sponsors if s["type"] == "lead" and s["id"] in leg_ids]
+        cos = [s["id"] for s in sponsors if s["type"] == "cosponsor" and s["id"] in leg_ids]
+        com_sp = next((s["committee"] for s in sponsors if s["type"] == "committee"), None)
+        if not sponsors:
+            ordered = sorted(lb["sponsors"], key=lambda s: s.get("order") or 99)
+            lead = [ls2p[s["people_id"]] for s in ordered if s.get("type") == 1 and s["people_id"] in ls2p]
+            cos = [ls2p[s["people_id"]] for s in ordered if s.get("type") != 1 and s["people_id"] in ls2p]
+            if not lead and any(s.get("committee_sponsor") for s in ordered):
+                cs = next(s for s in ordered if s.get("committee_sponsor"))
+                com_sp = committee_code(f"{'House' if key.startswith('H') else 'Senate'} Committee on {cs['name']}")
+        # witnesses and documents
+        docs = docs_by_bill.get(key, [])
+        witnesses = []
+        for w in wp["witnesses"]:
+            witnesses.append({"name": w["name"], "title": w["title"], "organization": w["organization"], "committee": w["committee"],
+                              "date": (w["dates"] or [None])[0], "dates": w["dates"], "document_ids": []})
+        for d in docs:
+            if not d.get("witness"): continue
+            k = norm_name(d["witness"])
+            same = [w for w in witnesses if norm_name(w["name"]) == k]
+            hit = next((w for w in same if w["committee"] == d["committee"]), None)
+            if hit: hit["document_ids"].append(d["id"])
+        heard = []
+        for c in [w["committee"] for w in witnesses] + [d["committee"] for d in docs] + [f["committee"] for f in sp.get("document_folders", [])]:
+            if c and c != "conference" and c not in heard: heard.append(c)
+        referred = [c for c in (referral_code(r) for r in lb.get("referrals", [])) if c]
+        texts = {}
+        bdocs = []
+        for d in docs:
+            tp = R / "documents" / "text" / f"{d['id']}.txt"
+            if d.get("text_available") and tp.exists():
+                texts[d["id"]] = tp.read_text(encoding="utf-8")[:MAX_TEXT]
+            bdocs.append({k: d.get(k) for k in ("id", "committee", "date", "label", "folder_label", "folder_type", "witness", "url",
+                                                 "text_available", "position", "position_source", "tally") if d.get(k) is not None or k == "text_available"})
+            assert d.get("position_source") in (None, "inferred"), f"{d['id']}: position_source {d.get('position_source')}"
+            w = next((w for w in witnesses if d["id"] in w["document_ids"]), None)
+            tindex.append({k: v for k, v in {"i": d["id"], "n": d.get("witness"), "o": w["organization"] if w else None, "d": d.get("date"),
+                           "b": key, "c": d["committee"], "lb": d.get("label"), "u": d["url"],
+                           "p": {"support": "s", "oppose": "o", "neutral": "n"}.get(d.get("position")),
+                           "ps": d.get("position_source"), "x": 1 if d["id"] in texts else 0}.items() if v is not None})
+        n_w += len(witnesses)
+        positions = {k: sum(1 for d in docs if d.get("position") == k) for k in ("support", "neutral", "oppose")}
+        summ = summaries.get(key) or {}
+        conf = sp.get("conference")
+        rolls = []
+        for rid in lb["roll_call_ids"]:
+            v = ls_votes.get(rid)
+            if not v: continue
+            rolls.append({"id": v["id"], "date": v["date"], "chamber": v["chamber"], "motion": v["motion"], "yea": v["yea"], "nay": v["nay"],
+                          "result": v["result"], "url": v["url"],
+                          "votes": [{"id": ls2p.get(x["people_id"], f"ls-{x['people_id']}"), "vote": x["vote"]} for x in v["votes"]]})
+        rolls.sort(key=lambda r: (r["date"] or "", r["id"]))
+        intro = next((h["date"] for h in lb["history"]), None)
+        bill = {"bill": key, "title": sp.get("title") or lb["title"], "description": lb.get("description"),
+                "sponsor_id": lead[0] if lead else None, "cosponsor_ids": lead[1:] + cos, "sponsor_committee": com_sp,
+                "committees_heard_in": heard, "referred_to": referred,
+                "status": status, "status_label": label, "final_disposition": {"label": label, "date": sdate},
+                "act_number": act, "introduced": intro,
+                "summary": {"text": summ["summary"], "source": summ.get("source"), "url": summ.get("url"), "official": summ.get("official", False)} if summ.get("summary") else {"text": lb.get("description") if lb.get("description") != lb.get("title") else None, "source": "LegiScan description" if lb.get("description") and lb.get("description") != lb.get("title") else None},
+                "witnesses": witnesses, "documents": bdocs,
+                "versions": sp.get("versions") or [{"label": t["type"], "url": t["url"]} for t in lb["texts"]],
+                "fiscal_notes": [{"label": f["label"], "url": f["url"]} for f in sp.get("fiscal_notes", [])],
+                "conference": {"house": conf["house"], "senate": conf["senate"], "url": conf.get("url")} if conf else None,
+                "meetings": wp.get("meetings", []),
+                "chamber_actions": [{"date": h["date"], "chamber": {"H": "House", "S": "Senate"}.get(h["chamber"], h["chamber"]), "action": h["action"]} for h in lb["history"]],
+                "roll_calls": rolls,
+                "amendments": [{"id": a["title"], "status": "Adopted" if a.get("adopted") else "", "url": a["url"]} for a in lb.get("amendments", [])],
+                "tags": lb.get("subjects", []),
+                "sources": [u for u in (sp.get("source") or config.BILL_STATUS.format(session=config.SESSION, bill=key), lb.get("url")) if u]}
+        out_bills[key] = (bill, texts)
+        index.append({k: v for k, v in {"bill": key, "title": bill["title"], "sponsor_id": bill["sponsor_id"], "cosponsor_ids": bill["cosponsor_ids"] or None,
+                      "sponsor_committee": com_sp, "committees": heard or None, "status": status, "status_label": label,
+                      "final_date": sdate, "introduced": intro, "act_number": act, "witness_count": len(witnesses),
+                      "document_count": len(docs), "positions": positions if any(positions.values()) else None,
+                      "tags": bill["tags"][:6] or None}.items() if v is not None})
+
+    # ---- write (meta.json is merged, never replaced)
+    for sub in ("bills", "testimony"):
+        if (config.OUT / sub).exists(): shutil.rmtree(config.OUT / sub, onerror=_rm)
+    for key, (bill, texts) in out_bills.items():
+        _write(config.OUT / "bills" / f"{key}.json", bill)
+        if texts: _write(config.OUT / "testimony" / f"{key}.json", texts)
+    _write(config.OUT / "bills" / "index.json", index)
+    _write(config.OUT / "testimony" / "index.json", tindex)
+    _write(config.OUT / "committees.json", committees, indent=1)
+    _write(config.OUT / "legislators.json", legislators, indent=1)
+    mp = config.OUT / "meta.json"
+    meta = _load(mp, {})
+    cur = [l for l in legislators if l.get("current")]
+    meta["counts"] = {"bills_loaded": len(index), "bills_introduced": len(ls_bills), "legislators": len(cur),
+                      "house": sum(l["chamber"] == "House" for l in cur), "senate": sum(l["chamber"] == "Senate" for l in cur),
+                      "former": len(legislators) - len(cur), "committees": len(committees), "witnesses": n_w, "documents": len(tindex)}
+    meta["generated_at"] = date.today().isoformat()
+    _write(mp, meta, indent=1)
+    # privacy tripwire: no home/mailing/work field anywhere in what we wrote about people
+    for l in legislators:
+        bad = [k for k in l if PRIVATE.match(k) or k == "HomeEmail"]
+        if bad: sys.exit(f"build: private fields {bad} in legislators.json")
+    print(f"build: rows in {len(ls_bills)} bills, {len(roster)} people, {len(docs_all)} documents -> "
+          f"{len(index)} bill files, {len(legislators)} legislators, {len(committees)} committees, "
+          f"{n_w} witnesses, {len(tindex)} documents ({sum(1 for t in tindex if t.get('x'))} with text); "
+          f"LegiScan people matched to roster {len(ls2p)}/{sum(1 for p in ls_people.values() if not p.get('committee_sponsor'))}")
 
 if __name__ == "__main__":
     run()

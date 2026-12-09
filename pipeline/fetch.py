@@ -1,12 +1,30 @@
-"""Polite, cached HTTP for the Maine Legislature's site."""
-import hashlib, re, time, json
+"""Polite, cached HTTP for legislature.vermont.gov.
+
+Rules (VTPLE-BRIEF.md, Matt's decisions of Dec 9, 2026):
+  - robots.txt is re-read at the start of every run. If its Disallow list or Crawl-delay
+    differs from config.ROBOTS_EXPECTED_*, the run stops (RobotsChanged) so Matt can review.
+  - A path robots.txt disallows is never requested (Disallowed).
+  - 30 s between requests to dynamic pages on legislature.vermont.gov, 3 s between static
+    files under /Documents/. The time of the last request is kept on disk, so the interval
+    holds across separate runs and across processes run one after another.
+  - 429 or 403: wait (Retry-After, at least 5 minutes) and try once more; if it happens again
+    the run stops (RateLimited). Never retry faster.
+  - Everything is cached, so a re-run never fetches the same URL twice.
+Other hosts (LegiScan's API, ljfo.vermont.gov) are not throttled here.
+"""
+import hashlib, json, re, sys, time
 from pathlib import Path
+from urllib.parse import urlparse
 import requests
 from . import config
 
+class RobotsChanged(SystemExit): pass
+class Disallowed(Exception): pass
+class RateLimited(SystemExit): pass
+
 _session = requests.Session()
 _session.headers["User-Agent"] = config.USER_AGENT
-_last = 0.0
+_robots = None   # {"disallow": [...], "crawl_delay": int|None, "text": str}
 
 def _cache_path(url: str, ext: str) -> Path:
     h = hashlib.sha1(url.encode()).hexdigest()[:16]
@@ -14,53 +32,134 @@ def _cache_path(url: str, ext: str) -> Path:
     d.mkdir(parents=True, exist_ok=True)
     return d / f"{h}.{ext}"
 
-_MOJIBAKE = re.compile("[ÂÃ][\u0080-¿]|â€")
+def _is_leg(url: str) -> bool:
+    return urlparse(url).netloc.lower() in ("legislature.vermont.gov", "www.legislature.vermont.gov")
 
-def _repair(text: str) -> str:
-    """Undo UTF-8-read-as-Latin-1 in pages cached before the charset fix (e.g. 'TassÃ©' -> 'Tassé')."""
-    if not _MOJIBAKE.search(text):
-        return text
-    try:
-        return text.encode("latin-1").decode("utf-8")
-    except (UnicodeEncodeError, UnicodeDecodeError):
-        return text
+def _klass(url: str) -> str:
+    return "static" if urlparse(url).path.startswith(config.STATIC_PREFIXES) else "dynamic"
 
-def get(url: str, *, binary=False, refresh=False, cache=True, timeout=60, retries=3) -> bytes | str:
-    """GET with on-disk cache and a fixed delay between live requests.
-    cache=False skips the cache entirely (for callers that store the body themselves)."""
-    global _last
+# ---- interval bookkeeping, shared across runs ----
+def _stamp_file() -> Path:
+    p = config.RAW / "http" / "_last_request.json"; p.parent.mkdir(parents=True, exist_ok=True); return p
+
+def _wait_turn(klass: str):
+    """Dynamic page: 30 s after the last dynamic request and 3 s after the last static one.
+    Static file under /Documents/: 3 s after the last request of either kind."""
+    p = _stamp_file()
+    try: stamps = json.loads(p.read_text())
+    except Exception: stamps = {}
+    d, s = stamps.get("dynamic", 0), stamps.get("static", 0)
+    if klass == "dynamic":
+        ready = max(d + config.DYNAMIC_DELAY_SECONDS, s + config.STATIC_DELAY_SECONDS)
+    else:
+        ready = max(d, s) + config.STATIC_DELAY_SECONDS
+    wait = ready - time.time()
+    if wait > 0:
+        time.sleep(wait)
+
+def _stamp(klass: str):
+    p = _stamp_file()
+    try: stamps = json.loads(p.read_text())
+    except Exception: stamps = {}
+    stamps[klass] = time.time()
+    p.write_text(json.dumps(stamps))
+
+# ---- robots.txt ----
+def parse_robots(text: str) -> dict:
+    """Disallow lines and Crawl-delay that apply to us (User-agent: *)."""
+    groups, cur, in_rules = [], None, False
+    for raw in text.splitlines():
+        line = raw.split("#", 1)[0].strip()
+        if not line or ":" not in line:
+            continue
+        k, v = [x.strip() for x in line.split(":", 1)]
+        k = k.lower()
+        if k == "user-agent":
+            if cur is None or in_rules:
+                cur = {"agents": [], "disallow": [], "crawl_delay": None}; groups.append(cur); in_rules = False
+            cur["agents"].append(v.lower())
+        elif cur is not None:
+            in_rules = True
+            if k == "disallow" and v: cur["disallow"].append(v)
+            elif k == "crawl-delay":
+                try: cur["crawl_delay"] = float(v)
+                except ValueError: pass
+    star = [g for g in groups if "*" in g["agents"]]
+    return {"disallow": [d for g in star for d in g["disallow"]], "crawl_delay": next((g["crawl_delay"] for g in star if g["crawl_delay"] is not None), None)}
+
+def check_robots(verbose=False) -> dict:
+    """Fetch robots.txt (live, every run), compare it with what the brief recorded, and stop if it changed."""
+    global _robots
+    if _robots is not None:
+        return _robots
+    _wait_turn("dynamic")
+    r = _session.get(config.ROBOTS_URL, timeout=60); _stamp("dynamic")
+    r.raise_for_status()
+    rules = parse_robots(r.text); rules["text"] = r.text
+    (config.RAW).mkdir(parents=True, exist_ok=True)
+    (config.RAW / "robots.txt").write_text(r.text, encoding="utf-8")
+    if verbose:
+        print("---- robots.txt ----\n" + r.text.strip() + "\n--------------------", flush=True)
+    same_dis = sorted(rules["disallow"]) == sorted(config.ROBOTS_EXPECTED_DISALLOW)
+    same_delay = rules["crawl_delay"] is not None and int(rules["crawl_delay"]) == config.ROBOTS_EXPECTED_CRAWL_DELAY
+    if not (same_dis and same_delay):
+        raise RobotsChanged(
+            "robots.txt has changed since Nov 7, 2026; stopping so Matt can review.\n"
+            f"  Disallow now: {rules['disallow']}\n  expected:     {config.ROBOTS_EXPECTED_DISALLOW}\n"
+            f"  Crawl-delay now: {rules['crawl_delay']} (expected {config.ROBOTS_EXPECTED_CRAWL_DELAY})")
+    if rules["crawl_delay"] > config.DYNAMIC_DELAY_SECONDS:
+        raise RobotsChanged(f"Crawl-delay {rules['crawl_delay']} exceeds DYNAMIC_DELAY_SECONDS; stopping.")
+    _robots = rules
+    return rules
+
+def allowed(url: str) -> bool:
+    if not _is_leg(url):
+        return True
+    path = urlparse(url).path
+    return not any(path.startswith(d) for d in check_robots()["disallow"])
+
+# ---- GET ----
+def get(url: str, *, binary=False, refresh=False, cache=True, timeout=90) -> bytes | str:
+    """GET with an on-disk cache. cache=False neither reads nor writes the cache (for responses the
+    caller must filter before anything reaches disk, such as the roster)."""
     ext = "bin" if binary else "html"
     p = _cache_path(url, ext)
     if cache and p.exists() and not refresh:
-        return p.read_bytes() if binary else _repair(p.read_text(encoding="utf-8", errors="replace"))
-    for attempt in range(retries):
-        wait = config.REQUEST_DELAY_SECONDS - (time.time() - _last)
-        if wait > 0:
-            time.sleep(wait)
+        return p.read_bytes() if binary else p.read_text(encoding="utf-8", errors="replace")
+    leg = _is_leg(url)
+    if leg:
+        check_robots()
+        if not allowed(url):
+            raise Disallowed(f"robots.txt disallows {urlparse(url).path}; not requesting it")
+    klass = _klass(url)
+    limited = 0
+    for attempt in range(3):
+        if leg: _wait_turn(klass)
         try:
             r = _session.get(url, timeout=timeout)
-            _last = time.time()
-            if r.status_code >= 500 and attempt < retries - 1:
-                time.sleep(5 * (attempt + 1)); continue
-            r.raise_for_status()
-            break
         except (requests.ConnectionError, requests.Timeout):
-            _last = time.time()
-            if attempt == retries - 1:
-                raise
-            time.sleep(5 * (attempt + 1))
+            if leg: _stamp(klass)
+            if attempt == 2: raise
+            time.sleep(60 * (attempt + 1)); continue
+        if leg: _stamp(klass)
+        if r.status_code in (429, 403):
+            limited += 1
+            if limited >= 2:
+                raise RateLimited(f"{r.status_code} twice from {url}; stopping. Back off and ask Matt before retrying.")
+            wait = max(300, int(r.headers.get("Retry-After", "0") or 0) if str(r.headers.get("Retry-After", "")).isdigit() else 300)
+            print(f"{r.status_code} from {url}; waiting {wait} s before one retry", file=sys.stderr, flush=True)
+            time.sleep(wait); continue
+        if r.status_code >= 500 and attempt < 2:
+            time.sleep(60 * (attempt + 1)); continue
+        r.raise_for_status()
+        break
     if binary:
-        if cache:
-            p.write_bytes(r.content)
+        if cache: p.write_bytes(r.content)
         return r.content
-    # The Legislature's JSON endpoints send UTF-8 without a charset; requests then assumes ISO-8859-1
-    # for text/* and "REALTORS®" becomes "REALTORSÂ®". Use UTF-8 unless the server names a charset.
     if "charset" not in (r.headers.get("content-type") or "").lower():
         r.encoding = "utf-8"
-    if cache:
-        p.write_text(r.text, encoding="utf-8")
+    if cache: p.write_text(r.text, encoding="utf-8")
     return r.text
 
-def get_json(url: str, refresh=False):
-    txt = get(url, refresh=refresh)
-    return json.loads(txt.lstrip("﻿"))
+def get_json(url: str, refresh=False, cache=True):
+    return json.loads(get(url, refresh=refresh, cache=cache).lstrip("﻿"))

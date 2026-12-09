@@ -1,50 +1,88 @@
 """
-Download each bill's printed text (item=1) and pull out the official SUMMARY
-section, which the Office of the Revisor of Statutes writes for every bill.
-Output: pipeline/raw/billtext/LD{ld}.txt (full text) and summaries.json.
+A summary for each bill, from the Legislature's own documents (static PDFs, 3 s apart).
+
+    python -m pipeline.billtext            # every parsed bill; resumable
+    python -m pipeline.billtext H.955
+
+Vermont bills have no Revisor summary. In order of preference:
+  1. the Legislative Counsel "Act Summary" (ACTS/ACT{n}/ACT{n} Act Summary.pdf) when the bill became law;
+  2. the "Statement of purpose of bill as introduced" paragraph on page 1 of the As Introduced PDF.
+Resolutions have neither; their title is their summary.
+
+Output: pipeline/raw/billtext/summaries.json  {BILL: {summary, source, url, official}}
 """
-import json, sys
-from pathlib import Path
+import json, re, sys
 from . import config, fetch
-from .bills import extract_summary_from_bill_text
 from .pdftext import pdf_to_text
 
-RAW_B = config.RAW / "billtext"
+OUT = config.RAW / "billtext"
 
-def run(limit: int | None = None):
-    status_dir = config.RAW / "bills"
-    RAW_B.mkdir(parents=True, exist_ok=True)
-    sp = RAW_B / "summaries.json"
-    summaries = json.loads(sp.read_text(encoding="utf-8")) if sp.exists() else {}
-    files = sorted(status_dir.glob("LD*.json"), key=lambda p: int(p.stem[2:]))
-    n = 0
-    for p in files[:limit] if limit else files:
-        b = json.loads(p.read_text(encoding="utf-8"))
-        prev = summaries.get(str(b["ld"]))
-        if b.get("missing") or b.get("error") or (prev and not prev.get("error")):
+def _clean(t: str) -> str:
+    t = t.replace("\r", "")
+    t = re.sub(r"(?m)^\s*(VT LEG #\S+.*|Page \d+ of \d+|\d+)\s*$", "", t)   # page footers and line numbers
+    t = re.sub(r"[ \t]+", " ", t)
+    return re.sub(r"\n{3,}", "\n\n", t).strip()
+
+def statement_of_purpose(text: str) -> str | None:
+    t = re.sub(r"(?m)^\s*\d{1,2}\s+", "", text)           # line numbers at the start of each line
+    m = re.search(r"statement of purpose of bill as introduced\s*:?\s*(.+?)(?=\n\s*\n|An act relating to|It is hereby enacted|\Z)", t, re.I | re.S)
+    if not m:
+        return None
+    s = re.sub(r"\s+", " ", m.group(1)).strip()
+    return s if len(s) > 20 else None
+
+def act_summary(text: str) -> str | None:
+    t = _clean(text)
+    t = re.sub(r"^.*?\bAct Summary\b\s*", "", t, count=1, flags=re.S | re.I) if re.search(r"\bAct Summary\b", t[:400], re.I) else t
+    paras = [re.sub(r"\s*\n\s*", " ", p).strip() for p in re.split(r"\n\s*\n", t)]
+    paras = [p for p in paras if len(p) > 40 and not re.match(r"^(this summary|disclaimer|prepared by|vt leg)", p, re.I)]
+    return "\n\n".join(paras) if paras else None
+
+def _pdf_text(url: str, name: str) -> str:
+    tp = OUT / "text" / f"{name}.txt"
+    if tp.exists():
+        return tp.read_text(encoding="utf-8")
+    pdf = fetch.get(url, binary=True, cache=False)
+    pp = OUT / "text" / f"{name}.pdf"; pp.write_bytes(pdf)
+    text = pdf_to_text(pp, layout=False); pp.unlink(missing_ok=True)
+    tp.write_text(text, encoding="utf-8")
+    return text
+
+def run(only=None):
+    (OUT / "text").mkdir(parents=True, exist_ok=True)
+    sp = OUT / "summaries.json"
+    out = json.loads(sp.read_text(encoding="utf-8")) if sp.exists() else {}
+    files = [config.RAW / "bills" / f"{b}.json" for b in only] if only else sorted((config.RAW / "bills").glob("*.json"))
+    n = hits = 0
+    for f in files:
+        b = json.loads(f.read_text(encoding="utf-8"))
+        key = b["bill"]
+        if b.get("missing") or not re.match(r"^[HS]\.\d", key):
             continue
-        doc = next((d for d in b.get("documents", []) if d.get("item") == 1), None) or (b.get("documents") or [None])[0]
-        if not doc:
-            continue
-        tp = RAW_B / f"LD{b['ld']}.txt"
-        if tp.exists():
-            text = tp.read_text(encoding="utf-8")
-        else:
-            try:
-                pdf = fetch.get(doc["url"], binary=True, cache=False)
-            except Exception as e:
-                summaries[str(b["ld"])] = {"error": str(e)[:100]}; continue
-            pp = RAW_B / f"LD{b['ld']}.pdf"; pp.write_bytes(pdf)
-            text = pdf_to_text(pp)
-            tp.write_text(text, encoding="utf-8")
-            pp.unlink(missing_ok=True)
-        summaries[str(b["ld"])] = {"summary": extract_summary_from_bill_text(text), "url": doc["url"]}
+        if key in out and out[key].get("summary") and not only:
+            hits += 1; continue
+        rec = None
+        try:
+            if b.get("act_summary_url"):
+                s = act_summary(_pdf_text(b["act_summary_url"], f"{key}_act_summary"))
+                if s: rec = {"summary": s, "source": f"Act Summary (Act {b.get('act_number')}), Office of Legislative Counsel", "url": b["act_summary_url"], "official": True}
+            if not rec and b.get("introduced_url"):
+                s = statement_of_purpose(_pdf_text(b["introduced_url"], f"{key}_introduced"))
+                if s: rec = {"summary": s, "source": "Statement of purpose of bill as introduced", "url": b["introduced_url"], "official": True}
+        except fetch.Disallowed as e:
+            rec = {"error": str(e)}
+        except Exception as e:
+            if isinstance(e, SystemExit): raise
+            rec = {"error": str(e)[:150]}
+        out[key] = rec or {"summary": None}
         n += 1
-        if n % 50 == 0:
-            sp.write_text(json.dumps(summaries, indent=1), encoding="utf-8"); print(n, file=sys.stderr, flush=True)
-    sp.write_text(json.dumps(summaries, indent=1), encoding="utf-8")
-    ok = sum(1 for v in summaries.values() if v.get("summary"))
-    print(f"summaries: {ok} extracted of {len(summaries)} bills processed")
+        if n % 25 == 0:
+            sp.write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8"); print(f"  {n} bills", flush=True)
+        if only:
+            print(key, json.dumps(out[key], ensure_ascii=False)[:1500])
+    sp.write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
+    ok = sum(1 for v in out.values() if v.get("summary"))
+    print(f"billtext: rows in {len(files)}, processed {n}, cache hits {hits}, summaries {ok} of {len(out)}")
 
 if __name__ == "__main__":
-    run(int(sys.argv[1]) if len(sys.argv) > 1 else None)
+    run(sys.argv[1:] or None)

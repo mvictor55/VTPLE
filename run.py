@@ -1,43 +1,48 @@
 """
-Run the whole pipeline in order (works on Windows, macOS, Linux).
-    python run.py            # all steps
-    python run.py build      # one step by name
-Every step caches what it already fetched, so re-running resumes.
+Run the VT-PLE pipeline in order (Windows, macOS, Linux).
+    python run.py              # every default step
+    python run.py rosters      # one step by name
+Every step caches what it fetched and resumes after an interruption: run the same
+command again. crawl_bills and documents take many hours (30 s between dynamic pages,
+per robots.txt); run them in a plain PowerShell window, not inside Claude Code.
 """
 import os, subprocess, sys
 from pathlib import Path
 
+PY = sys.executable
 STEPS = [
-    ("legiscan",   [sys.executable, "-m", "pipeline.legiscan"]),          # LD list, sponsors, history, roll calls
-    ("crawl",      [sys.executable, "-m", "pipeline.crawl_bills"]),       # status pages: committee history, reports, amendments
-    ("billtext",   [sys.executable, "-m", "pipeline.billtext"]),          # official SUMMARY from each printed bill
-    ("rosters",    [sys.executable, "-m", "pipeline.rosters"]),           # legislators + committee rosters
-    ("tindex",     [sys.executable, "-m", "pipeline.testimony", "index"]),   # needs TESTIMONY_ENDPOINTS (see pipeline/testimony.py)
-    ("textract",   [sys.executable, "-m", "pipeline.testimony", "extract"]),  # PDFs -> text, positions
-    ("build",      [sys.executable, "-m", "pipeline.build"]),             # -> site/data
-    # pipeline.build clears site/data, so everything below re-creates its files from saved inputs.
-    # Each skips quietly if its inputs don't exist yet; none of them calls a paid API.
-    ("pages",      [sys.executable, "-m", "pipeline.legislator_pages"]),  # per-legislator votes/signatures, per-committee hearings
-    ("profiles",   [sys.executable, "-m", "pipeline.profiles"]),          # organizations, agencies, public officials
-    ("lobbying",   [sys.executable, "-m", "pipeline.lobbying", "build"]), # needs raw/lobbying/reports.json (pipeline.lobbying index)
-    ("finance",    [sys.executable, "-m", "pipeline.finance", "2024"]),   # needs raw/finance/*.csv
-    ("districts",  [sys.executable, "-m", "pipeline.districts"]),         # district pages + slim testimony/index.json
-    ("synthesis",  [sys.executable, "-m", "pipeline.synthesis", "build"]),# rebuilds from saved results; new runs: pipeline.synthesis plan / run --yes
+    ("legiscan",    [PY, "-m", "pipeline.legiscan"]),          # bill list, sponsors, actions, roll calls, text links
+    ("rosters",     [PY, "-m", "pipeline.rosters"]),           # /people/loadAll (privacy drop list) + committee pages
+    ("crawl_bills", [PY, "-m", "pipeline.crawl_bills"]),       # /bill/status pages, 30 s apart, resumable (~14 h)
+    ("bills",       [PY, "-m", "pipeline.bills"]),             # parse status pages: sponsors, versions, Act, fiscal notes, conference, folders
+    ("billtext",    [PY, "-m", "pipeline.billtext"]),          # Act Summary, else statement of purpose from the As Introduced PDF
+    ("witnesses",   [PY, "-m", "pipeline.witnesses"]),         # witness lists by committee, with dates from the meeting list
+    ("documents",   [PY, "-m", "pipeline.documents"]),         # committee document folders + PDFs + text; multi-day
+    ("build",       [PY, "-m", "pipeline.build"]),             # -> site/data
+    ("pages",       [PY, "-m", "pipeline.legislator_pages"]),  # per-legislator votes, per-committee bills and meetings
+    # Maine phase-2 modules, kept as reference for Vermont's phase 2; not in DEFAULT_STEPS.
+    ("profiles",    [PY, "-m", "pipeline.profiles"]),
+    ("lobbying",    [PY, "-m", "pipeline.lobbying", "build"]),
+    ("finance",     [PY, "-m", "pipeline.finance", "2024"]),
+    ("districts",   [PY, "-m", "pipeline.districts"]),
+    ("synthesis",   [PY, "-m", "pipeline.synthesis", "build"]),
 ]
-DEFAULT_STEPS = ["legiscan", "crawl", "billtext", "rosters", "tindex", "textract", "build", "pages", "profiles", "lobbying", "finance", "districts", "synthesis"]
+DEFAULT_STEPS = ["legiscan", "rosters", "crawl_bills", "bills", "billtext", "witnesses", "documents", "build", "pages"]
 
 def main():
     only = sys.argv[1:] or DEFAULT_STEPS
+    unknown = [s for s in only if s not in dict(STEPS)]
+    if unknown:
+        sys.exit(f"unknown step(s): {', '.join(unknown)}. Steps: {', '.join(n for n, _ in STEPS)}")
     root = Path(__file__).resolve().parent
     for name, cmd in STEPS:
         if name not in only:
             continue
         print(f"\n=== {name}: {' '.join(cmd[1:])} ===", flush=True)
-        # UTF-8 mode: Windows Pythons before 3.15 otherwise read/write files as cp1252
         r = subprocess.run(cmd, cwd=root, env={**os.environ, "PYTHONUTF8": "1"})
         if r.returncode != 0:
             sys.exit(f"step '{name}' failed (exit {r.returncode}); fix it and re-run: python run.py {name}")
-    print("\nDone. Deploy the site/ folder.")
+    print("\nDone." + (" Deploy the site/ folder." if "build" in only else ""))
 
 if __name__ == "__main__":
     main()

@@ -1,84 +1,91 @@
 """
-Normalization rules: Maine's final-disposition and committee-report vocabulary
-mapped to the handful of statuses MEPLE displays.
+Vermont vocabulary: LegiScan actions -> the status the site shows, and position inference
+from document text.
 
 Statuses the site understands: enacted, vetoed, held, died, withdrawn, pending.
-Anything unmatched is returned as 'pending' with the raw label kept, so nothing
-is silently mislabeled; unmatched labels are logged for review.
+The display label follows VTPLE-BRIEF.md: Introduced -> In committee -> Reported by committee ->
+Passed House / Passed Senate -> Proposal of amendment -> Committee of Conference -> Passed both
+chambers -> Delivered to Governor -> Signed (Act N) / Became law without signature / Vetoed ->
+Veto overridden / Veto sustained. After sine die, a bill with no action after referral "Died in
+committee"; anything else unfinished "Died at adjournment". Vermont bills do not carry over.
+
+Action wording below was taken from the 2025-2026 LegiScan dataset (Dec 9, 2026), e.g.
+"Signed by Governor on June 18, 2026", "Allowed to become law without the signature of the
+Governor on June 5, 2025", "Vetoed by the Governor on May 28, 2026", "Veto of the Governor
+sustained by a vote of ...", "Delivered to the Governor on June 12, 2026",
+"Committee of Conference report adopted", "Read and adopted in concurrence".
 """
 import re
+from . import config
 
-# Ordered: first match wins. Patterns are matched against the lowercased label.
-DISPOSITION_RULES = [
-    # Became law
-    (r"public law|private law|resolve.*chapter|constitutional resolution|emergency enacted|^enacted|became law without|(?<!not )finally passed", "enacted"),   # resolves are "(emergency) finally passed"
-    # Governor
-    (r"veto sustained|vetoed", "vetoed"),
-    (r"held by (the )?governor|pocket", "held"),
-    # Pending / carried
-    (r"carried over|committed to|referred to|in committee|pending", "pending"),
-    # Withdrawn
-    (r"leave to withdraw|withdrawn|withdrawal", "withdrawn"),
-    # Dead
-    (r"died|ought not to pass|ontp|indefinitely postponed|placed in the legislative files|failed|rejected|not finally passed|not enacted|unanimous ought not", "died"),
-]
+SESSION_ENDED = True   # the 2025-2026 biennium adjourned sine die; set False while a session is running
 
-def normalize_disposition(label: str | None) -> tuple[str, str]:
-    """Return (status, display_label)."""
-    if not label:
-        return "pending", "Pending"
-    low = label.lower()
-    for pat, status in DISPOSITION_RULES:
-        if re.search(pat, low):
-            return status, _pretty(label)
-    return "pending", _pretty(label)
+def _any(acts, pat):
+    return [a for a in acts if re.search(pat, a["action"] or "", re.I)]
 
-def _pretty(label: str) -> str:
-    label = re.sub(r"\s+", " ", label).strip()
-    # "Died Between Houses, Apr 13, 2026" -> "Died between houses"
-    label = re.sub(r",?\s+[A-Z][a-z]{2}\s+\d{1,2},\s+\d{4}$", "", label)
-    return label[:1].upper() + label[1:].lower() if label.isupper() else label
+def _act(n):
+    return f" (Act {n})" if n else ""
 
-# Committee report vocabulary -> short label and meaning
-REPORT_VOCAB = {
-    "OTP": ("Ought to Pass", "advance"),
-    "OTP-AM": ("Ought to Pass as Amended", "advance"),
-    "OTP-ND": ("Ought to Pass in New Draft", "advance"),
-    "ONTP": ("Ought Not to Pass", "kill"),
-    "UNANIMOUS ONTP": ("Unanimous Ought Not to Pass", "kill"),
-    "REFER": ("Refer to Another Committee", "refer"),
-    "LTW": ("Leave to Withdraw", "withdraw"),
-}
+def derive_status(history: list[dict], bill: str, act_number: str | None = None) -> tuple[str, str, str | None]:
+    """(status, label, date of that status) from LegiScan's action history (oldest first)."""
+    acts = [h for h in history if h.get("action")]
+    if not acts:
+        return ("died" if SESSION_ENDED else "pending"), ("Died in committee" if SESSION_ENDED else "Introduced"), None
+    last = lambda pat: (_any(acts, pat) or [None])[-1]
+    is_res = not re.match(r"^[HS]\.\d", bill)   # resolutions and proposals
+    if (h := last(r"allowed to become law without|became law without")):
+        return "enacted", f"Became law without signature{_act(act_number)}", h["date"]
+    if (v := last(r"vetoed|governor.s veto")):
+        if (h := last(r"veto (of the governor )?(was )?sustained|sustain(ed)? the (governor.s )?veto")):
+            return "vetoed", "Veto sustained", h["date"]
+        if act_number or last(r"overrid|passed,? notwithstanding the governor"):
+            return "enacted", f"Veto overridden{_act(act_number)}", v["date"]
+        return "vetoed", "Vetoed", v["date"]
+    if (h := last(r"signed by (the )?governor|governor approved")):
+        return "enacted", f"Signed by Governor{_act(act_number)}", h["date"]
+    if is_res:
+        if (h := last(r"adopted in concurrence|read and adopted in concurrence|adopted in concurrence per joint rule")):
+            return "enacted", "Adopted by both chambers", h["date"]
+        if (h := last(r"\badopted\b|read (&|and) adopted")) and re.match(r"^[HS]\.R\.", bill):
+            return "enacted", "Adopted", h["date"]
+    if (h := last(r"delivered to (the )?governor")):
+        return "held", "Delivered to Governor", h["date"]
+    end = "Died at adjournment" if SESSION_ENDED else None
+    stage = None
+    if last(r"as passed by (senate and house|house and senate)|passed in concurrence(?! with proposal)|proposal of amendment concurred in|conference (committee )?report adopted|report of committee of conference adopted|adopted in concurrence"):
+        stage = "Passed both chambers"
+    elif last(r"committee of conference"):
+        stage = "Committee of Conference"
+    elif last(r"proposal of amendment"):
+        stage = "Proposal of amendment"
+    elif last(r"read (third|3rd) time (&|and) (passed|adopted)|passed in concurrence|^passed$"):
+        chambers = {h["chamber"] for h in _any(acts, r"read (third|3rd) time (&|and) (passed|adopted)|passed in concurrence|^passed$")}
+        stage = "Passed House" if chambers == {"H"} else "Passed Senate" if chambers == {"S"} else "Passed both chambers"
+    elif last(r"favorable report|report of committee|recommendation of amendment by committee|proposal of amendment by committee|committee bill for second reading|unfavorable report"):
+        stage = "Reported by committee"
+    elif last(r"referred to (the )?committee|& referred|and referred"):
+        stage = "In committee"
+    if SESSION_ENDED:
+        if stage in (None, "In committee"):
+            return "died", "Died in committee", acts[-1]["date"]
+        return "died", f"{end} ({stage.lower()})" if stage != "Passed both chambers" else end, acts[-1]["date"]
+    return "pending", stage or "Introduced", acts[-1]["date"]
 
-def expand_report(code: str) -> str:
-    code = (code or "").strip().upper()
-    return REPORT_VOCAB.get(code, (code, None))[0]
-
-# Testimony position vocabulary as it may appear in the Legislature's data.
-POSITION_MAP = {
-    "support": "support", "proponent": "support", "for": "support", "in support": "support",
-    "oppose": "oppose", "opponent": "oppose", "against": "oppose", "in opposition": "oppose",
-    "neither": "neutral", "neither for nor against": "neutral", "nfna": "neutral", "neutral": "neutral",
-}
-
-def normalize_position(raw: str | None) -> str | None:
-    if not raw:
-        return None
-    return POSITION_MAP.get(raw.strip().lower())
-
+# ---- positions, inferred from document text only (always position_source "inferred") ----
+_BILL = r"(?:[hs]\.?\s?\d{1,4}|j\.?r\.?[hs]\.?\s?\d+|bill|legislation|proposal)"
 POSITION_TEXT_PATTERNS = [
-    (r"\bvote \W?ought to pass\b|\bplease (support|pass|fund)\b|\b(we|i) (strongly |fully )?support (this|the) (bill|legislation|proposal)\b|\bsupport (its|the bill's) passage\b|\bin (strong |full )?support of\b|\btestifying in support\b|\bsupport(s|ing)? (ld|l\.d\.)\b|\burge you to (support|pass|vote ought to pass)\b", "support"),
-    (r"\bvote \W?ought not to pass\b|\bdo not pass\b|\bplease (oppose|reject|vote no|vote against)\b|\b(we|i) (strongly )?oppose (this|the) (bill|legislation|proposal)\b|\bin (strong )?opposition to\b|\btestifying (in opposition|against)\b|\boppos(e|es|ing) (ld|l\.d\.)\b|\burge you to (oppose|vote ought not to pass|reject)\b", "oppose"),
-    (r"\bneither for nor against\b|\btestifying neither\b", "neutral"),
+    (rf"\bplease (support|pass|fund)\b|\b(we|i) (strongly |fully )?support {_BILL}\b|\b(we|i) (strongly |fully )?support (this|the) (bill|legislation|proposal)\b|\bin (strong |full )?support of {_BILL}\b|\btestifying in support\b|\burge (you|the committee) to (support|pass|advance)\b", "support"),
+    (rf"\bplease (oppose|reject|vote no|vote against)\b|\b(we|i) (strongly )?oppose {_BILL}\b|\b(we|i) (strongly )?oppose (this|the) (bill|legislation|proposal)\b|\bin (strong )?opposition to {_BILL}\b|\btestifying (in opposition|against)\b|\burge (you|the committee) to (oppose|reject|vote against)\b", "oppose"),
+    (r"\bneither for nor against\b|\btestifying neither\b|\bneither in support nor in opposition\b", "neutral"),
 ]
 
-def infer_position_from_text(text: str | None) -> str | None:
-    """Best-effort inference from the opening and the closing ask of the
-    testimony, ignoring which bill a stance is about. Used by
-    infer_position_for_ld only for documents that concern a single bill."""
+def infer_position(text: str | None) -> str | None:
+    """Best-effort reading of the opening and the closing ask. Callers label it position_source
+    'inferred'; Vermont records no position, so nothing here is ever shown as stated."""
     if not text:
         return None
     head = text.lower() if len(text) <= 2300 else (text[:1500] + " \n " + text[-800:]).lower()
+    head = re.sub(r"\s+", " ", head)
     hits = {}
     for pat, pos in POSITION_TEXT_PATTERNS:
         m = re.search(pat, head)
@@ -86,98 +93,19 @@ def infer_position_from_text(text: str | None) -> str | None:
             hits[pos] = min(hits.get(pos, 10**9), m.start())
     if not hits:
         return None
-    # Earliest statement wins; ties -> unknown
     best = sorted(hits.items(), key=lambda kv: kv[1])
     if len(best) > 1 and best[0][1] == best[1][1]:
         return None
     return best[0][0]
 
-# ---- Bill-specific inference -------------------------------------------------
-# A letter is often filed under several bills heard together ("in support of
-# LD 1822 and in opposition to LDs 1088, 1224 and 1284"). A stance only counts
-# for a bill when the phrase names that bill:
-#   cue + LD list     "in support of LD 1822", "oppose LDs 1224, 1088, and 1284",
-#                     "in Opposition to 1822", "introducing LD 1822" (sponsor)
-#   LD list + cue     "LD 1822 -- Ought to Pass", "Position on LD 1822: Against",
-#                     "Re: LD 1822, Maine Data Privacy Act -- SUPPORT"
-# A cue that names no bill ("I urge you to support it") is used only when the
-# document is filed under one bill and states no stance on any other bill.
-
-_CUE = re.compile(
-    r"(?P<neutral>neither for nor against|neither in support nor in opposition|testifying neither)"
-    r"|(?P<sponsor>\b(?:introduc(?:e|ing)|present(?:ing)?)\s+(?:my bill\s*,?:?\s*)?(?=LDs?\s*\d))"
-    r"|(?P<oppose>\bin opposition (?:to|of)\b|\boppos(?:e|es|ing|ed to)\b|\bagainst\b|\bought not to pass\b|\breject\b)"
-    r"|(?P<support>\bin (?:strong |full )?support (?:of|for)\b|\bin support\b|\bsupport(?:s|ing)?\b(?: for)?|\bin favou?r of\b|\bought to pass\b|\bproponent of\b)",
-    re.I)
-_LDLIST = re.compile(r"LDs?\s*#?\s*\d{1,4}(?:\s*(?:,|&|and|or|,\s*and|\.(?=\s*LD))\s*(?:LDs?\s*)?\d{1,4}\b)*", re.I)
-# "in opposition to the bills before the committee", "LD 1432 and all such bills before you today"
-_ALL_BILLS = re.compile(r"\s*(?:to|of|on|for)?\s*(?:all )?(?:of )?(?:the|these|such|those) bills\b", re.I)
-# an Act's title between a cue and the LD, or between LDs in a header list
-_TITLE_THEN_LD = re.compile(r"""\s*(?:of|for|to)?\s*[:,]?\s*(?:the\s+)?["“']?An A[\W_]?ct\b[^.;]{0,180}?(?:,?\s*(?:and|&)\s*)?\(?(?=LDs?\s*#?\s*\d)""", re.I)
-_SEP_CUE = re.compile(r"\s*(?:,[^.,]{0,70}?)?\s*[-\u2013\u2014:]+\s*(?P<cue>ought not to pass|ought to pass|support|oppose|opposition|against|neither for nor against)\b", re.I)
-
-def _norm_lds(text: str) -> str:
-    t = re.sub(r"\s+", " ", text)
-    t = re.sub(r"\b(?:L|l|I|1)\.\s?D\.?\s?s\b", "LDs", t)          # L.D.s 1088
-    t = re.sub(r"\b(?:L|l|I)\.\s?D\.?(?=\s?#?\s?\d)", "LD", t)       # L.D. 1822, l.D 1822 (OCR)
-    t = re.sub(r"\bLD(?=\d)", "LD ", t)                               # LD1822
-    return t
-
-def _lds_in(s: str) -> set[int]:
-    return {int(n) for m in _LDLIST.finditer(s) for n in re.findall(r"\d{1,4}", m.group(0))}
-
-def _cue_kind(m) -> str:
-    k = m.lastgroup
-    return "support" if k == "sponsor" else k
-
-def stance_by_ld(text: str, known_lds=()) -> list[tuple[int, int, str]]:
-    """[(char offset, ld, position)] for every stance phrase tied to a named LD.
-    Bare numbers ("In Opposition to 1822") count only when they are in known_lds."""
-    t = _norm_lds(text)
-    known = {int(x) for x in known_lds}
-    cues = list(_CUE.finditer(t))
-    out = []
-    for i, m in enumerate(cues):
-        stop = min(cues[i + 1].start() if i + 1 < len(cues) else len(t), m.end() + 300)
-        after = t[m.end():stop]
-        lm = re.match(r"[^.;]{0,40}?(?=LDs?\s*#?\s*\d)", after) or _TITLE_THEN_LD.match(after)
-        lds = set()
-        if lm:
-            ll = _LDLIST.match(after, lm.end())
-            end = 0
-            while ll:                      # "LD 1088: An Act ..., LD 1224: An Act ..., LD 1822"
-                lds |= _lds_in(ll.group(0)); end = ll.end()
-                nxt = _TITLE_THEN_LD.match(after, ll.end())
-                ll = _LDLIST.match(after, nxt.end()) if nxt else None
-            if re.match(r"\s*,?\s*and all (?:such |other |of the )?(?:other )?bills\b", after[end:], re.I):
-                lds |= known
-        else:
-            bm = re.match(r"\s*(?:of|to|on|for)?\s*\(?\s*(\d{3,4}(?:\s*(?:,|and|,\s*and)\s*\d{3,4})*)\b", after)
-            if bm:
-                lds = {int(n) for n in re.findall(r"\d{3,4}", bm.group(1))} & known
-            elif _ALL_BILLS.match(after):
-                lds = set(known)           # every bill this document is filed under
-        for ld in lds:
-            out.append((m.start(), ld, _cue_kind(m)))
-    # LD list followed by a separator and a cue: "LD 1822 -- Ought to Pass"
-    for ll in _LDLIST.finditer(t):
-        sm = _SEP_CUE.match(t, ll.end())
-        if sm:
-            c = sm.group("cue").lower()
-            pos = ("neutral" if c.startswith("neither") else "oppose" if c in ("ought not to pass", "oppose", "opposition", "against") else "support")
-            for ld in _lds_in(ll.group(0)):
-                out.append((ll.start(), ld, pos))
-    return sorted(out)
-
-def infer_position_for_ld(text: str | None, ld: int | None, shared_with=()) -> str | None:
-    """Position on bill `ld`. shared_with: other LDs the same document is filed
-    under. Callers must label the result position_source='inferred'."""
-    if not text or not ld:
+# ---- Record of Action tallies ("8-3-0") ----
+def record_of_action_tally(text: str | None) -> dict | None:
+    """A committee vote from a Record of Action document, when the pattern is clear: a single
+    'Vote: 8-3-0' style tally (yes-no-absent). Otherwise None, and the site shows the document."""
+    if not text:
         return None
-    hits = stance_by_ld(text, set(shared_with) | {ld})
-    mine = [p for _, l, p in hits if l == ld]
-    if mine:
-        return mine[0]                                   # earliest statement about this bill
-    if shared_with or any(l != ld for _, l, _ in hits):
-        return None                                      # stances are about other bills only
-    return infer_position_from_text(_norm_lds(text))
+    found = re.findall(r"\bvote[sd]?\b[^0-9\n]{0,40}(\d{1,2})\s*-\s*(\d{1,2})\s*-\s*(\d{1,2})\b", text, re.I)
+    if len(set(found)) != 1:
+        return None
+    y, n, a = (int(x) for x in found[0])
+    return {"yes": y, "no": n, "absent": a}
