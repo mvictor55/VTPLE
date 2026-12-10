@@ -9,6 +9,8 @@ Rules (VTPLE-BRIEF.md, Matt's decisions of Dec 9, 2026):
     holds across separate runs and across processes run one after another.
   - 429 or 403: wait (Retry-After, at least 5 minutes) and try once more; if it happens again
     the run stops (RateLimited). Never retry faster.
+  - Network outage (DNS failure, dropped connection, timeout): wait 1, 2, 5, then 10 minutes
+    between tries for up to an hour, printing one line each time; then stop (NetworkDown).
   - Everything is cached, so a re-run never fetches the same URL twice.
 Other hosts (LegiScan's API, ljfo.vermont.gov) are not throttled here.
 """
@@ -21,6 +23,7 @@ from . import config
 class RobotsChanged(SystemExit): pass
 class Disallowed(Exception): pass
 class RateLimited(SystemExit): pass
+class NetworkDown(SystemExit): pass
 
 _session = requests.Session()
 _session.headers["User-Agent"] = config.USER_AGENT
@@ -92,8 +95,7 @@ def check_robots(verbose=False) -> dict:
     global _robots
     if _robots is not None:
         return _robots
-    _wait_turn("dynamic")
-    r = _session.get(config.ROBOTS_URL, timeout=60); _stamp("dynamic")
+    r = _request(config.ROBOTS_URL, "dynamic", True, 60)
     r.raise_for_status()
     rules = parse_robots(r.text); rules["text"] = r.text
     (config.RAW).mkdir(parents=True, exist_ok=True)
@@ -118,6 +120,33 @@ def allowed(url: str) -> bool:
     path = urlparse(url).path
     return not any(path.startswith(d) for d in check_robots()["disallow"])
 
+# ---- network outages ----
+NET_ERRORS = (requests.ConnectionError, requests.Timeout, requests.exceptions.ChunkedEncodingError)
+NET_WAITS = (60, 120, 300, 600)   # then 600 s each time
+NET_GIVE_UP = 3600                # stop once an hour of waiting hasn't brought the network back
+
+def _request(url: str, klass: str, leg: bool, timeout) -> requests.Response:
+    """One GET that rides out a network outage (DNS failure, dropped connection, timeout): wait
+    1, 2, 5, then 10 minutes between tries, for up to an hour, then stop (NetworkDown). Every try
+    still waits its turn, so the 30 s / 3 s spacing holds when the network comes back. HTTP status
+    codes are not handled here; the caller's 429/403 rule is unchanged."""
+    waited, n = 0, 0
+    while True:
+        if leg: _wait_turn(klass)
+        try:
+            r = _session.get(url, timeout=timeout)
+        except NET_ERRORS as ex:
+            if leg: _stamp(klass)
+            if waited >= NET_GIVE_UP:
+                raise NetworkDown(f"network still down after {waited // 60} min ({type(ex).__name__}) on {url}; "
+                                  "stopping. Re-run the same command to resume.") from ex
+            w = min(NET_WAITS[min(n, len(NET_WAITS) - 1)], NET_GIVE_UP - waited)
+            print(f"network down ({type(ex).__name__}), retrying in {w // 60} min: {url}", file=sys.stderr, flush=True)
+            time.sleep(w); waited += w; n += 1
+            continue
+        if leg: _stamp(klass)
+        return r
+
 # ---- GET ----
 def get(url: str, *, binary=False, refresh=False, cache=True, timeout=90) -> bytes | str:
     """GET with an on-disk cache. cache=False neither reads nor writes the cache (for responses the
@@ -134,14 +163,7 @@ def get(url: str, *, binary=False, refresh=False, cache=True, timeout=90) -> byt
     klass = _klass(url)
     limited = 0
     for attempt in range(3):
-        if leg: _wait_turn(klass)
-        try:
-            r = _session.get(url, timeout=timeout)
-        except (requests.ConnectionError, requests.Timeout):
-            if leg: _stamp(klass)
-            if attempt == 2: raise
-            time.sleep(60 * (attempt + 1)); continue
-        if leg: _stamp(klass)
+        r = _request(url, klass, leg, timeout)
         if r.status_code in (429, 403):
             limited += 1
             if limited >= 2:
