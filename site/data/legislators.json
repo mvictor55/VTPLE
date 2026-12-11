@@ -1,0 +1,3726 @@
+[
+ {
+  "id": "15791",
+  "name": "Philip E. Baruth",
+  "chamber": "Senate",
+  "party": "D/P",
+  "district": "Chittenden-Central",
+  "town": "Burlington",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/15791",
+  "committees": [
+   {
+    "code": "23",
+    "role": "Member"
+   },
+   {
+    "code": "29",
+    "role": "Member"
+   },
+   {
+    "code": "49",
+    "role": "Chair"
+   }
+  ]
+ },
+ {
+  "id": "40390",
+  "name": "Scott L. Beck",
+  "chamber": "Senate",
+  "party": "R",
+  "district": "Caledonia",
+  "town": "St. Johnsbury",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/40390",
+  "committees": [
+   {
+    "code": "25",
+    "role": "Member"
+   },
+   {
+    "code": "30",
+    "role": "Clerk"
+   },
+   {
+    "code": "49",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "41940",
+  "name": "John Benson",
+  "chamber": "Senate",
+  "party": "R",
+  "district": "Orange",
+  "town": "Brookfield",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/41940",
+  "committees": [
+   {
+    "code": "27",
+    "role": "Member"
+   },
+   {
+    "code": "28",
+    "role": "Clerk"
+   }
+  ]
+ },
+ {
+  "id": "40388",
+  "name": "Seth Bongartz",
+  "chamber": "Senate",
+  "party": "D",
+  "district": "Bennington",
+  "town": "Manchester",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/40388",
+  "committees": [
+   {
+    "code": "24",
+    "role": "Chair"
+   },
+   {
+    "code": "30",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "40392",
+  "name": "Patrick \"Pat\" M. Brennan",
+  "chamber": "Senate",
+  "party": "R",
+  "district": "Grand Isle",
+  "town": "Colchester",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/40392",
+  "committees": [
+   {
+    "code": "23",
+    "role": "Clerk"
+   },
+   {
+    "code": "31",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "29338",
+  "name": "Randy D. Brock",
+  "chamber": "Senate",
+  "party": "R",
+  "district": "Franklin",
+  "town": "Swanton",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/29338",
+  "committees": [
+   {
+    "code": "25",
+    "role": "Member"
+   },
+   {
+    "code": "32",
+    "role": "Vice Chair"
+   }
+  ]
+ },
+ {
+  "id": "34724",
+  "name": "Thomas I. Chittenden",
+  "chamber": "Senate",
+  "party": "D",
+  "district": "Chittenden-Southeast",
+  "town": "South Burlington",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/34724",
+  "committees": [
+   {
+    "code": "25",
+    "role": "Vice Chair"
+   },
+   {
+    "code": "32",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "27152",
+  "name": "Alison Clarkson",
+  "chamber": "Senate",
+  "party": "D",
+  "district": "Windsor",
+  "town": "Woodstock",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/27152",
+  "committees": [
+   {
+    "code": "26",
+    "role": "Member"
+   },
+   {
+    "code": "32",
+    "role": "Chair"
+   }
+  ]
+ },
+ {
+  "id": "24031",
+  "name": "Brian P. Collamore",
+  "chamber": "Senate",
+  "party": "R",
+  "district": "Rutland",
+  "town": "Rutland Town",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/24031",
+  "committees": [
+   {
+    "code": "22",
+    "role": "Member"
+   },
+   {
+    "code": "26",
+    "role": "Chair"
+   },
+   {
+    "code": "49",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "14604",
+  "name": "Ann E. Cummings",
+  "chamber": "Senate",
+  "party": "D",
+  "district": "Washington",
+  "town": "Montpelier",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/14604",
+  "committees": [
+   {
+    "code": "25",
+    "role": "Chair"
+   },
+   {
+    "code": "27",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "40394",
+  "name": "Samuel A. Douglass",
+  "chamber": "Senate",
+  "party": "R",
+  "district": "Orleans",
+  "town": "Troy",
+  "email": null,
+  "current": false,
+  "left_reason": "resigned",
+  "served_until": "2025-10-27",
+  "url": "https://legislature.vermont.gov/people/single/2026/40394",
+  "committees": []
+ },
+ {
+  "id": "37408",
+  "name": "Martine Larocque L. Gulick",
+  "chamber": "Senate",
+  "party": "D",
+  "district": "Chittenden-Central",
+  "town": "Burlington",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/37408",
+  "committees": [
+   {
+    "code": "25",
+    "role": "Member"
+   },
+   {
+    "code": "27",
+    "role": "Vice Chair"
+   }
+  ]
+ },
+ {
+  "id": "30978",
+  "name": "Ruth E. Hardy",
+  "chamber": "Senate",
+  "party": "D",
+  "district": "Addison",
+  "town": "Middlebury",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/30978",
+  "committees": [
+   {
+    "code": "25",
+    "role": "Member"
+   },
+   {
+    "code": "30",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "37406",
+  "name": "Wendy K. Harrison",
+  "chamber": "Senate",
+  "party": "D",
+  "district": "Windham",
+  "town": "Brattleboro",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/37406",
+  "committees": [
+   {
+    "code": "28",
+    "role": "Chair"
+   },
+   {
+    "code": "31",
+    "role": "Clerk"
+   }
+  ]
+ },
+ {
+  "id": "40393",
+  "name": "Larry Hart",
+  "chamber": "Senate",
+  "party": "R",
+  "district": "Orange",
+  "town": "Topsham",
+  "email": null,
+  "current": false,
+  "left_reason": "resigned",
+  "served_until": "2025-11-14",
+  "url": "https://legislature.vermont.gov/people/single/2026/40393",
+  "committees": []
+ },
+ {
+  "id": "37407",
+  "name": "Nader A. Hashim",
+  "chamber": "Senate",
+  "party": "D",
+  "district": "Windham",
+  "town": "Dummerston",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/37407",
+  "committees": [
+   {
+    "code": "24",
+    "role": "Member"
+   },
+   {
+    "code": "29",
+    "role": "Chair"
+   }
+  ]
+ },
+ {
+  "id": "40387",
+  "name": "Steven Heffernan",
+  "chamber": "Senate",
+  "party": "R",
+  "district": "Addison",
+  "town": "Bristol",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/40387",
+  "committees": [
+   {
+    "code": "22",
+    "role": "Clerk"
+   },
+   {
+    "code": "24",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "34725",
+  "name": "Russ H. Ingalls",
+  "chamber": "Senate",
+  "party": "R",
+  "district": "Essex",
+  "town": "Newport",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/34725",
+  "committees": [
+   {
+    "code": "22",
+    "role": "Chair"
+   },
+   {
+    "code": "28",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "14616",
+  "name": "Virginia \"Ginny\" V. Lyons",
+  "chamber": "Senate",
+  "party": "D",
+  "district": "Chittenden-Southeast",
+  "town": "Williston",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/14616",
+  "committees": [
+   {
+    "code": "23",
+    "role": "Member"
+   },
+   {
+    "code": "27",
+    "role": "Chair"
+   },
+   {
+    "code": "49",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "40395",
+  "name": "Joseph \"Joe\" D. Major",
+  "chamber": "Senate",
+  "party": "D",
+  "district": "Windsor",
+  "town": "Hartford",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/40395",
+  "committees": [
+   {
+    "code": "22",
+    "role": "Vice Chair"
+   },
+   {
+    "code": "28",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "40391",
+  "name": "Christopher P. Mattos",
+  "chamber": "Senate",
+  "party": "R",
+  "district": "Chittenden-North",
+  "town": "Milton",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/40391",
+  "committees": [
+   {
+    "code": "25",
+    "role": "Clerk"
+   },
+   {
+    "code": "29",
+    "role": "Clerk"
+   }
+  ]
+ },
+ {
+  "id": "41884",
+  "name": "John S. Morley III",
+  "chamber": "Senate",
+  "party": "R",
+  "district": "Orleans",
+  "town": "Barton",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/41884",
+  "committees": [
+   {
+    "code": "26",
+    "role": "Clerk"
+   },
+   {
+    "code": "27",
+    "role": "Clerk"
+   }
+  ]
+ },
+ {
+  "id": "37409",
+  "name": "Robert W. Norris",
+  "chamber": "Senate",
+  "party": "R",
+  "district": "Franklin",
+  "town": "Sheldon",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/37409",
+  "committees": [
+   {
+    "code": "23",
+    "role": "Member"
+   },
+   {
+    "code": "29",
+    "role": "Vice Chair"
+   }
+  ]
+ },
+ {
+  "id": "30982",
+  "name": "Andrew J. Perchlik",
+  "chamber": "Senate",
+  "party": "D/P",
+  "district": "Washington",
+  "town": "Montpelier",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/30982",
+  "committees": [
+   {
+    "code": "23",
+    "role": "Chair"
+   },
+   {
+    "code": "31",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "40389",
+  "name": "Robert Plunkett",
+  "chamber": "Senate",
+  "party": "D",
+  "district": "Bennington",
+  "town": "Bennington",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/40389",
+  "committees": [
+   {
+    "code": "22",
+    "role": "Member"
+   },
+   {
+    "code": "28",
+    "role": "Vice Chair"
+   }
+  ]
+ },
+ {
+  "id": "34727",
+  "name": "Kesha K. Ram Hinsdale",
+  "chamber": "Senate",
+  "party": "D",
+  "district": "Chittenden-Southeast",
+  "town": "Shelburne",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/34727",
+  "committees": [
+   {
+    "code": "24",
+    "role": "Member"
+   },
+   {
+    "code": "32",
+    "role": "Member"
+   },
+   {
+    "code": "49",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "37410",
+  "name": "Tanya C. Vyhovsky",
+  "chamber": "Senate",
+  "party": "P/D",
+  "district": "Chittenden-Central",
+  "town": "Essex",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/37410",
+  "committees": [
+   {
+    "code": "26",
+    "role": "Vice Chair"
+   },
+   {
+    "code": "29",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "37411",
+  "name": "Anne E. Watson",
+  "chamber": "Senate",
+  "party": "D/P",
+  "district": "Washington",
+  "town": "Montpelier",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/37411",
+  "committees": [
+   {
+    "code": "23",
+    "role": "Member"
+   },
+   {
+    "code": "30",
+    "role": "Chair"
+   }
+  ]
+ },
+ {
+  "id": "37412",
+  "name": "David H. Weeks",
+  "chamber": "Senate",
+  "party": "R",
+  "district": "Rutland",
+  "town": "Proctor",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/37412",
+  "committees": [
+   {
+    "code": "24",
+    "role": "Vice Chair"
+   },
+   {
+    "code": "32",
+    "role": "Clerk"
+   }
+  ]
+ },
+ {
+  "id": "15796",
+  "name": "Richard A. Westman",
+  "chamber": "Senate",
+  "party": "R",
+  "district": "Lamoille",
+  "town": "Cambridge",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/15796",
+  "committees": [
+   {
+    "code": "23",
+    "role": "Member"
+   },
+   {
+    "code": "31",
+    "role": "Chair"
+   }
+  ]
+ },
+ {
+  "id": "37414",
+  "name": "Rebecca \"Becca\" E. White",
+  "chamber": "Senate",
+  "party": "D",
+  "district": "Windsor",
+  "town": "Hartford",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/37414",
+  "committees": [
+   {
+    "code": "26",
+    "role": "Member"
+   },
+   {
+    "code": "31",
+    "role": "Vice Chair"
+   }
+  ]
+ },
+ {
+  "id": "37413",
+  "name": "Terry K. Williams",
+  "chamber": "Senate",
+  "party": "R",
+  "district": "Rutland",
+  "town": "Poultney",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/37413",
+  "committees": [
+   {
+    "code": "24",
+    "role": "Clerk"
+   },
+   {
+    "code": "30",
+    "role": "Vice Chair"
+   }
+  ]
+ },
+ {
+  "id": "37362",
+  "name": "Angela Arsenault",
+  "chamber": "House",
+  "party": "D",
+  "district": "Chittenden-2",
+  "town": "Williston",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/37362",
+  "committees": [
+   {
+    "code": "18",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "30952",
+  "name": "Sarah \"Sarita\" C. Austin",
+  "chamber": "House",
+  "party": "D",
+  "district": "Chittenden-19",
+  "town": "Colchester",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/30952",
+  "committees": [
+   {
+    "code": "12",
+    "role": "Clerk"
+   }
+  ]
+ },
+ {
+  "id": "40417",
+  "name": "Richard J. Bailey",
+  "chamber": "House",
+  "party": "R",
+  "district": "Lamoille-2",
+  "town": "Hyde Park",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/40417",
+  "committees": [
+   {
+    "code": "19",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "15769",
+  "name": "John L. Bartholomew",
+  "chamber": "House",
+  "party": "D",
+  "district": "Windsor-1",
+  "town": "Hartland",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/15769",
+  "committees": [
+   {
+    "code": "8",
+    "role": "Vice Chair"
+   },
+   {
+    "code": "48",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "37389",
+  "name": "Ashley R. Bartley",
+  "chamber": "House",
+  "party": "R/D",
+  "district": "Franklin-1",
+  "town": "Fairfax",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/37389",
+  "committees": [
+   {
+    "code": "13",
+    "role": "Vice Chair"
+   }
+  ]
+ },
+ {
+  "id": "37391",
+  "name": "Daisy Berbeco",
+  "chamber": "House",
+  "party": "D",
+  "district": "Chittenden-21",
+  "town": "Winooski",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/37391",
+  "committees": [
+   {
+    "code": "15",
+    "role": "Vice Chair"
+   }
+  ]
+ },
+ {
+  "id": "30938",
+  "name": "Matthew J. Birong",
+  "chamber": "House",
+  "party": "D",
+  "district": "Addison-3",
+  "town": "Vergennes",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/30938",
+  "committees": [
+   {
+    "code": "14",
+    "role": "Chair"
+   }
+  ]
+ },
+ {
+  "id": "40411",
+  "name": "Doug Bishop",
+  "chamber": "House",
+  "party": "D",
+  "district": "Chittenden-20",
+  "town": "Colchester",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/40411",
+  "committees": [
+   {
+    "code": "16",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "34710",
+  "name": "Alyssa Black",
+  "chamber": "House",
+  "party": "D",
+  "district": "Chittenden-24",
+  "town": "Essex",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/34710",
+  "committees": [
+   {
+    "code": "15",
+    "role": "Chair"
+   }
+  ]
+ },
+ {
+  "id": "34720",
+  "name": "Tiffany Bluemle",
+  "chamber": "House",
+  "party": "D",
+  "district": "Chittenden-13",
+  "town": "Burlington",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/34720",
+  "committees": [
+   {
+    "code": "9",
+    "role": "Ranking Member"
+   }
+  ]
+ },
+ {
+  "id": "34699",
+  "name": "Michelle Bos-Lun",
+  "chamber": "House",
+  "party": "D",
+  "district": "Windham-3",
+  "town": "Westminster",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/34699",
+  "committees": [
+   {
+    "code": "8",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "40423",
+  "name": "David \"Dave\" Bosch",
+  "chamber": "House",
+  "party": "R",
+  "district": "Rutland-2",
+  "town": "Clarendon",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/40423",
+  "committees": [
+   {
+    "code": "11",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "40432",
+  "name": "Michael Boutin",
+  "chamber": "House",
+  "party": "R",
+  "district": "Washington-3",
+  "town": "Barre City",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/40432",
+  "committees": [
+   {
+    "code": "11",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "37384",
+  "name": "Lucy Boyden",
+  "chamber": "House",
+  "party": "D",
+  "district": "Lamoille-3",
+  "town": "Cambridge",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/37384",
+  "committees": [
+   {
+    "code": "14",
+    "role": "Clerk"
+   }
+  ]
+ },
+ {
+  "id": "34740",
+  "name": "Erin Brady",
+  "chamber": "House",
+  "party": "D",
+  "district": "Chittenden-2",
+  "town": "Williston",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/34740",
+  "committees": [
+   {
+    "code": "10",
+    "role": "Ranking Member"
+   }
+  ]
+ },
+ {
+  "id": "37388",
+  "name": "Carolyn W. Branagan",
+  "chamber": "House",
+  "party": "R",
+  "district": "Franklin-1",
+  "town": "Georgia",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/37388",
+  "committees": [
+   {
+    "code": "21",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "43013",
+  "name": "Jack H. Brigham",
+  "chamber": "House",
+  "party": "R",
+  "district": "Franklin-8",
+  "town": "St. Albans Town",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/43013",
+  "committees": [
+   {
+    "code": "8",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "40424",
+  "name": "Chris Brown",
+  "chamber": "House",
+  "party": "R",
+  "district": "Rutland-3",
+  "town": "Castleton",
+  "email": null,
+  "current": false,
+  "left_reason": "resigned",
+  "served_until": "2024-12-13",
+  "url": "https://legislature.vermont.gov/people/single/2026/40424",
+  "committees": []
+ },
+ {
+  "id": "34716",
+  "name": "Jana Brown",
+  "chamber": "House",
+  "party": "D",
+  "district": "Chittenden-1",
+  "town": "Richmond",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/34716",
+  "committees": [
+   {
+    "code": "10",
+    "role": "Clerk"
+   }
+  ]
+ },
+ {
+  "id": "15771",
+  "name": "Thomas B. Burditt",
+  "chamber": "House",
+  "party": "R",
+  "district": "Rutland-2",
+  "town": "West Rutland",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/15771",
+  "committees": [
+   {
+    "code": "18",
+    "role": "Vice Chair"
+   }
+  ]
+ },
+ {
+  "id": "14690",
+  "name": "Mollie S. S. Burke",
+  "chamber": "House",
+  "party": "D",
+  "district": "Windham-8",
+  "town": "Brattleboro",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/14690",
+  "committees": [
+   {
+    "code": "20",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "40408",
+  "name": "Bridget M. Burkhardt",
+  "chamber": "House",
+  "party": "D",
+  "district": "Chittenden-8",
+  "town": "South Burlington",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/40408",
+  "committees": [
+   {
+    "code": "21",
+    "role": "Clerk"
+   }
+  ]
+ },
+ {
+  "id": "34722",
+  "name": "Elizabeth L. Burrows",
+  "chamber": "House",
+  "party": "D",
+  "district": "Windsor-1",
+  "town": "West Windsor",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/34722",
+  "committees": [
+   {
+    "code": "13",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "40406",
+  "name": "Gregory \"Greg\" Burtt",
+  "chamber": "House",
+  "party": "R",
+  "district": "Caledonia-Washington",
+  "town": "Cabot",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/40406",
+  "committees": [
+   {
+    "code": "8",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "30946",
+  "name": "R. Scott Campbell",
+  "chamber": "House",
+  "party": "D",
+  "district": "Caledonia-Essex",
+  "town": "St. Johnsbury",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/30946",
+  "committees": [
+   {
+    "code": "19",
+    "role": "Vice Chair"
+   }
+  ]
+ },
+ {
+  "id": "14569",
+  "name": "William P. Canfield",
+  "chamber": "House",
+  "party": "R",
+  "district": "Rutland-10",
+  "town": "Fair Haven",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/14569",
+  "committees": [
+   {
+    "code": "21",
+    "role": "Vice Chair"
+   }
+  ]
+ },
+ {
+  "id": "40435",
+  "name": "Emily Carris Duncan",
+  "chamber": "House",
+  "party": "D",
+  "district": "Windham-6",
+  "town": "Whitingham",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/40435",
+  "committees": [
+   {
+    "code": "11",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "37376",
+  "name": "Conor Casey",
+  "chamber": "House",
+  "party": "D",
+  "district": "Washington-4",
+  "town": "Montpelier",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/37376",
+  "committees": [
+   {
+    "code": "17",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "40398",
+  "name": "James \"Jim\" Casey",
+  "chamber": "House",
+  "party": "R",
+  "district": "Addison-Rutland",
+  "town": "Hubbardton",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/40398",
+  "committees": [
+   {
+    "code": "20",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "37374",
+  "name": "Ela Chapin",
+  "chamber": "House",
+  "party": "D",
+  "district": "Washington-5",
+  "town": "East Montpelier",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/37374",
+  "committees": [
+   {
+    "code": "12",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "40439",
+  "name": "Thomas \"Tom\" F. Charlton",
+  "chamber": "House",
+  "party": "R",
+  "district": "Windsor-Windham",
+  "town": "Chester",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/40439",
+  "committees": [
+   {
+    "code": "13",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "15774",
+  "name": "Kevin \"Coach\" B. Christie",
+  "chamber": "House",
+  "party": "D",
+  "district": "Windsor-6",
+  "town": "Hartford",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/15774",
+  "committees": [
+   {
+    "code": "18",
+    "role": "Ranking Member"
+   }
+  ]
+ },
+ {
+  "id": "27162",
+  "name": "Brian J. Cina",
+  "chamber": "House",
+  "party": "P/D",
+  "district": "Chittenden-15",
+  "town": "Burlington",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/27162",
+  "committees": [
+   {
+    "code": "15",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "40438",
+  "name": "VL L. Coffin IV",
+  "chamber": "House",
+  "party": "R",
+  "district": "Windsor-2",
+  "town": "Cavendish",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/40438",
+  "committees": [
+   {
+    "code": "14",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "37368",
+  "name": "Esme Cole",
+  "chamber": "House",
+  "party": "D",
+  "district": "Windsor-6",
+  "town": "Hartford",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/37368",
+  "committees": [
+   {
+    "code": "16",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "27155",
+  "name": "Peter C. Conlon",
+  "chamber": "House",
+  "party": "D",
+  "district": "Addison-2",
+  "town": "Cornwall",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/27155",
+  "committees": [
+   {
+    "code": "10",
+    "role": "Chair"
+   }
+  ]
+ },
+ {
+  "id": "40399",
+  "name": "Jonathan Cooper",
+  "chamber": "House",
+  "party": "D",
+  "district": "Bennington-1",
+  "town": "Pownal",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/40399",
+  "committees": [
+   {
+    "code": "11",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "14546",
+  "name": "Timothy R. R. Corcoran II",
+  "chamber": "House",
+  "party": "D",
+  "district": "Bennington-2",
+  "town": "Bennington",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/14546",
+  "committees": [
+   {
+    "code": "20",
+    "role": "Vice Chair"
+   }
+  ]
+ },
+ {
+  "id": "30939",
+  "name": "Mari K. Cordes",
+  "chamber": "House",
+  "party": "D",
+  "district": "Addison-4",
+  "town": "Bristol",
+  "email": null,
+  "current": false,
+  "left_reason": "resigned",
+  "served_until": "2025-06-19",
+  "url": "https://legislature.vermont.gov/people/single/2026/30939",
+  "committees": []
+ },
+ {
+  "id": "40410",
+  "name": "Wendy A. Critchlow",
+  "chamber": "House",
+  "party": "D",
+  "district": "Chittenden-19",
+  "town": "Colchester",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/40410",
+  "committees": [
+   {
+    "code": "15",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "37386",
+  "name": "Allen \"Penny\" R. Demar",
+  "chamber": "House",
+  "party": "R",
+  "district": "Franklin-7",
+  "town": "Enosburgh",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/37386",
+  "committees": [
+   {
+    "code": "15",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "14677",
+  "name": "Eileen G. Dickinson",
+  "chamber": "House",
+  "party": "R",
+  "district": "Franklin-2",
+  "town": "St. Albans Town",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/14677",
+  "committees": [
+   {
+    "code": "9",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "40419",
+  "name": "Joshua Dobrovich",
+  "chamber": "House",
+  "party": "R",
+  "district": "Orange-3",
+  "town": "Williamstown",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/40419",
+  "committees": [
+   {
+    "code": "10",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "37390",
+  "name": "Leonora Dodge",
+  "chamber": "House",
+  "party": "D",
+  "district": "Chittenden-23",
+  "town": "Essex",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/37390",
+  "committees": [
+   {
+    "code": "13",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "34708",
+  "name": "Karen N. Dolan",
+  "chamber": "House",
+  "party": "D",
+  "district": "Chittenden-22",
+  "town": "Essex Junction",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/34708",
+  "committees": [
+   {
+    "code": "18",
+    "role": "Member"
+   },
+   {
+    "code": "48",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "40405",
+  "name": "Deborah \"Debbie\" C. Dolgin",
+  "chamber": "House",
+  "party": "R",
+  "district": "Caledonia-Essex",
+  "town": "St. Johnsbury",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/40405",
+  "committees": [
+   {
+    "code": "13",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "14557",
+  "name": "Anne B. B. Donahue",
+  "chamber": "House",
+  "party": "I",
+  "district": "Washington-1",
+  "town": "Northfield",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/14557",
+  "committees": [
+   {
+    "code": "16",
+    "role": "Ranking Member"
+   }
+  ]
+ },
+ {
+  "id": "40324",
+  "name": "Abbey Duke",
+  "chamber": "House",
+  "party": "D",
+  "district": "Chittenden-17",
+  "town": "Burlington",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/40324",
+  "committees": [
+   {
+    "code": "11",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "30944",
+  "name": "David K. Durfee",
+  "chamber": "House",
+  "party": "D",
+  "district": "Bennington-3",
+  "town": "Shaftsbury",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/30944",
+  "committees": [
+   {
+    "code": "8",
+    "role": "Chair"
+   }
+  ]
+ },
+ {
+  "id": "40434",
+  "name": "Zon Eastes",
+  "chamber": "House",
+  "party": "D",
+  "district": "Windham-1",
+  "town": "Guilford",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/40434",
+  "committees": [
+   {
+    "code": "16",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "14512",
+  "name": "Alice M. M. Emmons",
+  "chamber": "House",
+  "party": "D",
+  "district": "Windsor-3",
+  "town": "Springfield",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/14512",
+  "committees": [
+   {
+    "code": "17",
+    "role": "Chair"
+   }
+  ]
+ },
+ {
+  "id": "20375",
+  "name": "Martha A. Feltus",
+  "chamber": "House",
+  "party": "R",
+  "district": "Caledonia-3",
+  "town": "Lyndon",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/20375",
+  "committees": [
+   {
+    "code": "9",
+    "role": "Vice Chair"
+   },
+   {
+    "code": "48",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "37372",
+  "name": "Gina M. Galfetti",
+  "chamber": "House",
+  "party": "R",
+  "district": "Washington-Orange",
+  "town": "Barre Town",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/37372",
+  "committees": [
+   {
+    "code": "17",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "36257",
+  "name": "Golrang \"Rey\" Garofano",
+  "chamber": "House",
+  "party": "D",
+  "district": "Chittenden-23",
+  "town": "Essex",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/36257",
+  "committees": [
+   {
+    "code": "16",
+    "role": "Vice Chair"
+   }
+  ]
+ },
+ {
+  "id": "34698",
+  "name": "Leslie Goldman",
+  "chamber": "House",
+  "party": "D",
+  "district": "Windham-3",
+  "town": "Rockingham",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/34698",
+  "committees": [
+   {
+    "code": "15",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "40436",
+  "name": "Ian Goodnow",
+  "chamber": "House",
+  "party": "D",
+  "district": "Windham-9",
+  "town": "Brattleboro",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/40436",
+  "committees": [
+   {
+    "code": "18",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "30968",
+  "name": "Kenneth W. Goslant",
+  "chamber": "House",
+  "party": "R",
+  "district": "Washington-1",
+  "town": "Northfield",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/30968",
+  "committees": [
+   {
+    "code": "18",
+    "role": "Clerk"
+   }
+  ]
+ },
+ {
+  "id": "37363",
+  "name": "Edye Graning",
+  "chamber": "House",
+  "party": "D",
+  "district": "Chittenden-3",
+  "town": "Jericho",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/37363",
+  "committees": [
+   {
+    "code": "11",
+    "role": "Vice Chair"
+   }
+  ]
+ },
+ {
+  "id": "40400",
+  "name": "William \"Will\" Greer",
+  "chamber": "House",
+  "party": "D",
+  "district": "Bennington-2",
+  "town": "Bennington",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/40400",
+  "committees": [
+   {
+    "code": "17",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "30958",
+  "name": "James A. Gregoire",
+  "chamber": "House",
+  "party": "R",
+  "district": "Franklin-6",
+  "town": "Fairfield",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/30958",
+  "committees": [
+   {
+    "code": "17",
+    "role": "Vice Chair"
+   }
+  ]
+ },
+ {
+  "id": "31854",
+  "name": "Lisa A. Hango",
+  "chamber": "House",
+  "party": "R",
+  "district": "Franklin-5",
+  "town": "Berkshire",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/31854",
+  "committees": [
+   {
+    "code": "14",
+    "role": "Vice Chair"
+   }
+  ]
+ },
+ {
+  "id": "40422",
+  "name": "Leanne Harple",
+  "chamber": "House",
+  "party": "D",
+  "district": "Orleans-4",
+  "town": "Glover",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/40422",
+  "committees": [
+   {
+    "code": "10",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "28878",
+  "name": "Jim F. Harrison",
+  "chamber": "House",
+  "party": "R",
+  "district": "Rutland-11",
+  "town": "Chittenden",
+  "email": null,
+  "current": false,
+  "left_reason": "resigned",
+  "served_until": "2026-01-06",
+  "url": "https://legislature.vermont.gov/people/single/2026/28878",
+  "committees": []
+ },
+ {
+  "id": "40459",
+  "name": "Zachary J. Harvey",
+  "chamber": "House",
+  "party": "R",
+  "district": "Rutland-3",
+  "town": "Castleton",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/40459",
+  "committees": [
+   {
+    "code": "18",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "37392",
+  "name": "Troy Headrick",
+  "chamber": "House",
+  "party": "I",
+  "district": "Chittenden-15",
+  "town": "Burlington",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/37392",
+  "committees": [
+   {
+    "code": "17",
+    "role": "Ranking Member"
+   }
+  ]
+ },
+ {
+  "id": "14681",
+  "name": "Mark A. Higley",
+  "chamber": "House",
+  "party": "R",
+  "district": "Orleans-Lamoille",
+  "town": "Lowell",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/14681",
+  "committees": [
+   {
+    "code": "21",
+    "role": "Member"
+   },
+   {
+    "code": "48",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "37366",
+  "name": "Rebecca Holcombe",
+  "chamber": "House",
+  "party": "D",
+  "district": "Windsor-Orange-2",
+  "town": "Norwich",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/37366",
+  "committees": [
+   {
+    "code": "21",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "27174",
+  "name": "Philip Jay J. Hooper",
+  "chamber": "House",
+  "party": "D",
+  "district": "Orange-Washington-Addison",
+  "town": "Randolph",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/27174",
+  "committees": [
+   {
+    "code": "14",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "30948",
+  "name": "Robert J. Hooper",
+  "chamber": "House",
+  "party": "D",
+  "district": "Chittenden-18",
+  "town": "Burlington",
+  "email": null,
+  "current": false,
+  "left_reason": "resigned",
+  "served_until": "2026-03-16",
+  "url": "https://legislature.vermont.gov/people/single/2026/30948",
+  "committees": []
+ },
+ {
+  "id": "27166",
+  "name": "Lori Houghton",
+  "chamber": "House",
+  "party": "D",
+  "district": "Chittenden-22",
+  "town": "Essex Junction",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/27166",
+  "committees": [
+   {
+    "code": "15",
+    "role": "Member"
+   },
+   {
+    "code": "48",
+    "role": "Vice Chair"
+   }
+  ]
+ },
+ {
+  "id": "27177",
+  "name": "Mary E. E. Howard",
+  "chamber": "House",
+  "party": "D",
+  "district": "Rutland-6",
+  "town": "Rutland City",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/27177",
+  "committees": [
+   {
+    "code": "13",
+    "role": "Clerk"
+   }
+  ]
+ },
+ {
+  "id": "40425",
+  "name": "Christopher Howland",
+  "chamber": "House",
+  "party": "R",
+  "district": "Rutland-4",
+  "town": "Rutland Town",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/40425",
+  "committees": [
+   {
+    "code": "19",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "41882",
+  "name": "Michael N. Hoyt",
+  "chamber": "House",
+  "party": "D",
+  "district": "Windsor-4",
+  "town": "Hartford",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/41882",
+  "committees": [
+   {
+    "code": "12",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "40401",
+  "name": "Robert Hunter",
+  "chamber": "House",
+  "party": "D",
+  "district": "Bennington-4",
+  "town": "Manchester",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/40401",
+  "committees": [
+   {
+    "code": "10",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "30945",
+  "name": "Kathleen C. James",
+  "chamber": "House",
+  "party": "D",
+  "district": "Bennington-4",
+  "town": "Manchester",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/30945",
+  "committees": [
+   {
+    "code": "19",
+    "role": "Chair"
+   }
+  ]
+ },
+ {
+  "id": "36986",
+  "name": "John Kascenska",
+  "chamber": "House",
+  "party": "R",
+  "district": "Essex-Caledonia",
+  "town": "Burke",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/36986",
+  "committees": [
+   {
+    "code": "9",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "40426",
+  "name": "Chris Keyser",
+  "chamber": "House",
+  "party": "R",
+  "district": "Rutland-7",
+  "town": "Rutland City",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/40426",
+  "committees": [
+   {
+    "code": "20",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "27184",
+  "name": "Charles A. Kimbell",
+  "chamber": "House",
+  "party": "D",
+  "district": "Windsor-5",
+  "town": "Woodstock",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/27184",
+  "committees": [
+   {
+    "code": "21",
+    "role": "Ranking Member"
+   }
+  ]
+ },
+ {
+  "id": "40409",
+  "name": "Bram Kleppner",
+  "chamber": "House",
+  "party": "D",
+  "district": "Chittenden-13",
+  "town": "Burlington",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/40409",
+  "committees": [
+   {
+    "code": "19",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "30972",
+  "name": "Emilie K. Kornheiser",
+  "chamber": "House",
+  "party": "D",
+  "district": "Windham-7",
+  "town": "Brattleboro",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/30972",
+  "committees": [
+   {
+    "code": "21",
+    "role": "Chair"
+   }
+  ]
+ },
+ {
+  "id": "37394",
+  "name": "Emilie Krasnow",
+  "chamber": "House",
+  "party": "D",
+  "district": "Chittenden-9",
+  "town": "South Burlington",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/37394",
+  "committees": [
+   {
+    "code": "13",
+    "role": "Ranking Member"
+   }
+  ]
+ },
+ {
+  "id": "19342",
+  "name": "Jill L. Krowinski",
+  "chamber": "House",
+  "party": "D",
+  "district": "Chittenden-16",
+  "town": "Burlington",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/19342",
+  "committees": [
+   {
+    "code": "48",
+    "role": "Chair"
+   }
+  ]
+ },
+ {
+  "id": "36152",
+  "name": "Larry Labor",
+  "chamber": "House",
+  "party": "R",
+  "district": "Essex-Orleans",
+  "town": "Morgan",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/36152",
+  "committees": [
+   {
+    "code": "12",
+    "role": "Vice Chair"
+   }
+  ]
+ },
+ {
+  "id": "37370",
+  "name": "Kate Lalley",
+  "chamber": "House",
+  "party": "D",
+  "district": "Chittenden-6",
+  "town": "Shelburne",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/37370",
+  "committees": [
+   {
+    "code": "20",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "24010",
+  "name": "Martin J. LaLonde",
+  "chamber": "House",
+  "party": "D",
+  "district": "Chittenden-12",
+  "town": "South Burlington",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/24010",
+  "committees": [
+   {
+    "code": "18",
+    "role": "Chair"
+   }
+  ]
+ },
+ {
+  "id": "37383",
+  "name": "Saudia LaMont",
+  "chamber": "House",
+  "party": "D",
+  "district": "Lamoille-Washington",
+  "town": "Morristown",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/37383",
+  "committees": [
+   {
+    "code": "13",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "36828",
+  "name": "Wayne A. Laroche",
+  "chamber": "House",
+  "party": "R",
+  "district": "Franklin-5",
+  "town": "Franklin",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/36828",
+  "committees": [
+   {
+    "code": "9",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "37385",
+  "name": "Jed Lipsky",
+  "chamber": "House",
+  "party": "I",
+  "district": "Lamoille-1",
+  "town": "Stowe",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/37385",
+  "committees": [
+   {
+    "code": "8",
+    "role": "Clerk"
+   }
+  ]
+ },
+ {
+  "id": "37405",
+  "name": "Kate Logan",
+  "chamber": "House",
+  "party": "P/D",
+  "district": "Chittenden-16",
+  "town": "Burlington",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/37405",
+  "committees": [
+   {
+    "code": "12",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "24012",
+  "name": "Emily J. Long",
+  "chamber": "House",
+  "party": "D",
+  "district": "Windham-5",
+  "town": "Newfane",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/24012",
+  "committees": [
+   {
+    "code": "10",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "43336",
+  "name": "Kumulia \"Kase\" C. Long",
+  "chamber": "House",
+  "party": "R",
+  "district": "Chittenden-Franklin",
+  "town": "Milton",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/43336",
+  "committees": [
+   {
+    "code": "10",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "41827",
+  "name": "Karen Lueders",
+  "chamber": "House",
+  "party": "D",
+  "district": "Addison-4",
+  "town": "Lincoln",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/41827",
+  "committees": [
+   {
+    "code": "15",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "40416",
+  "name": "Joseph \"Joe\" Luneau",
+  "chamber": "House",
+  "party": "R",
+  "district": "Franklin-3",
+  "town": "St. Albans City",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/40416",
+  "committees": [
+   {
+    "code": "17",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "37379",
+  "name": "Eric Maguire",
+  "chamber": "House",
+  "party": "R",
+  "district": "Rutland-5",
+  "town": "Rutland City",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/37379",
+  "committees": [
+   {
+    "code": "16",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "40427",
+  "name": "Alicia Malay",
+  "chamber": "House",
+  "party": "R/D",
+  "district": "Rutland-8",
+  "town": "Pittsford",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/40427",
+  "committees": [
+   {
+    "code": "18",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "14568",
+  "name": "Michael J. Marcotte",
+  "chamber": "House",
+  "party": "R",
+  "district": "Orleans-Lamoille",
+  "town": "Coventry",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/14568",
+  "committees": [
+   {
+    "code": "11",
+    "role": "Chair"
+   }
+  ]
+ },
+ {
+  "id": "14523",
+  "name": "James W. Masland",
+  "chamber": "House",
+  "party": "D",
+  "district": "Windsor-Orange-2",
+  "town": "Thetford",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/14523",
+  "committees": [
+   {
+    "code": "21",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "37375",
+  "name": "Kate McCann",
+  "chamber": "House",
+  "party": "D",
+  "district": "Washington-4",
+  "town": "Montpelier",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/37375",
+  "committees": [
+   {
+    "code": "10",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "24015",
+  "name": "Patricia A. McCoy",
+  "chamber": "House",
+  "party": "R",
+  "district": "Rutland-1",
+  "town": "Poultney",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/24015",
+  "committees": [
+   {
+    "code": "20",
+    "role": "Member"
+   },
+   {
+    "code": "48",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "14579",
+  "name": "Francis M. McFaun",
+  "chamber": "House",
+  "party": "R",
+  "district": "Washington-Orange",
+  "town": "Barre Town",
+  "email": null,
+  "current": false,
+  "left_reason": "resigned",
+  "served_until": "2026-04-03",
+  "url": "https://legislature.vermont.gov/people/single/2026/14579",
+  "committees": []
+ },
+ {
+  "id": "37355",
+  "name": "Jubilee McGill",
+  "chamber": "House",
+  "party": "D",
+  "district": "Addison-5",
+  "town": "Bridport",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/37355",
+  "committees": [
+   {
+    "code": "16",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "40415",
+  "name": "Anthony \"Tony\" Micklus",
+  "chamber": "House",
+  "party": "R",
+  "district": "Chittenden-Franklin",
+  "town": "Milton",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/40415",
+  "committees": [
+   {
+    "code": "11",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "37373",
+  "name": "Marc B. Mihaly",
+  "chamber": "House",
+  "party": "D",
+  "district": "Washington-6",
+  "town": "Calais",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/37373",
+  "committees": [
+   {
+    "code": "13",
+    "role": "Chair"
+   }
+  ]
+ },
+ {
+  "id": "37396",
+  "name": "Brian Minier",
+  "chamber": "House",
+  "party": "D",
+  "district": "Chittenden-11",
+  "town": "South Burlington",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/37396",
+  "committees": [
+   {
+    "code": "17",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "30960",
+  "name": "Leland J. Morgan",
+  "chamber": "House",
+  "party": "R",
+  "district": "Grand Isle-Chittenden",
+  "town": "Milton",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/30960",
+  "committees": [
+   {
+    "code": "10",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "34693",
+  "name": "Michael R. Morgan",
+  "chamber": "House",
+  "party": "R",
+  "district": "Grand Isle-Chittenden",
+  "town": "Milton",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/34693",
+  "committees": [
+   {
+    "code": "14",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "33012",
+  "name": "Kristi C. Morris",
+  "chamber": "House",
+  "party": "D",
+  "district": "Windsor-3",
+  "town": "Springfield",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/33012",
+  "committees": [
+   {
+    "code": "12",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "14525",
+  "name": "Mary A. A. Morrissey",
+  "chamber": "House",
+  "party": "R",
+  "district": "Bennington-5",
+  "town": "Bennington",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/14525",
+  "committees": [
+   {
+    "code": "17",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "40437",
+  "name": "Christopher Morrow",
+  "chamber": "House",
+  "party": "D",
+  "district": "Windham-Windsor-Bennington",
+  "town": "Weston",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/40437",
+  "committees": [
+   {
+    "code": "19",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "14598",
+  "name": "Michael Mrowicki",
+  "chamber": "House",
+  "party": "D",
+  "district": "Windham-4",
+  "town": "Putney",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/14598",
+  "committees": [
+   {
+    "code": "9",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "40420",
+  "name": "Richard M. Nelson",
+  "chamber": "House",
+  "party": "R",
+  "district": "Orleans-1",
+  "town": "Derby",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/40420",
+  "committees": [
+   {
+    "code": "8",
+    "role": "Ranking Member"
+   }
+  ]
+ },
+ {
+  "id": "40428",
+  "name": "Todd Nielsen",
+  "chamber": "House",
+  "party": "R",
+  "district": "Rutland-9",
+  "town": "Brandon",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/40428",
+  "committees": [
+   {
+    "code": "16",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "34714",
+  "name": "Michael Nigro",
+  "chamber": "House",
+  "party": "D",
+  "district": "Bennington-5",
+  "town": "Bennington",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/34714",
+  "committees": [
+   {
+    "code": "9",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "40396",
+  "name": "Rob North",
+  "chamber": "House",
+  "party": "R",
+  "district": "Addison-3",
+  "town": "Ferrisburgh",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/40396",
+  "committees": [
+   {
+    "code": "12",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "27171",
+  "name": "Daniel A. Noyes",
+  "chamber": "House",
+  "party": "D",
+  "district": "Lamoille-2",
+  "town": "Wolcott",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/27171",
+  "committees": [
+   {
+    "code": "16",
+    "role": "Clerk"
+   }
+  ]
+ },
+ {
+  "id": "37397",
+  "name": "Kate Nugent",
+  "chamber": "House",
+  "party": "D",
+  "district": "Chittenden-10",
+  "town": "South Burlington",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/37397",
+  "committees": [
+   {
+    "code": "14",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "30977",
+  "name": "John K. O'Brien",
+  "chamber": "House",
+  "party": "D",
+  "district": "Windsor-Orange-1",
+  "town": "Tunbridge",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/30977",
+  "committees": [
+   {
+    "code": "8",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "27161",
+  "name": "Carol Ode",
+  "chamber": "House",
+  "party": "D",
+  "district": "Chittenden-18",
+  "town": "Burlington",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/27161",
+  "committees": [
+   {
+    "code": "21",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "37387",
+  "name": "Thomas Oliver",
+  "chamber": "House",
+  "party": "R/D",
+  "district": "Franklin-4",
+  "town": "Sheldon",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/37387",
+  "committees": [
+   {
+    "code": "18",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "40397",
+  "name": "Herb Olson",
+  "chamber": "House",
+  "party": "D",
+  "district": "Addison-4",
+  "town": "Starksboro",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/40397",
+  "committees": [
+   {
+    "code": "11",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "30964",
+  "name": "Woodman H. Page",
+  "chamber": "House",
+  "party": "R",
+  "district": "Orleans-2",
+  "town": "Newport City",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/30964",
+  "committees": [
+   {
+    "code": "21",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "34718",
+  "name": "Joseph Parsons",
+  "chamber": "House",
+  "party": "I",
+  "district": "Orange-Caledonia",
+  "town": "Newbury",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/34718",
+  "committees": [
+   {
+    "code": "13",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "40412",
+  "name": "Gayle S. Pezzo",
+  "chamber": "House",
+  "party": "D",
+  "district": "Chittenden-20",
+  "town": "Colchester",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/40412",
+  "committees": [
+   {
+    "code": "13",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "40402",
+  "name": "Sandra \"Sandy\" H. Pinsonault",
+  "chamber": "House",
+  "party": "R",
+  "district": "Bennington-Rutland",
+  "town": "Dorset",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/40402",
+  "committees": [
+   {
+    "code": "14",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "37365",
+  "name": "Phil Pouech",
+  "chamber": "House",
+  "party": "D",
+  "district": "Chittenden-4",
+  "town": "Hinesburg",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/37365",
+  "committees": [
+   {
+    "code": "20",
+    "role": "Ranking Member"
+   }
+  ]
+ },
+ {
+  "id": "40403",
+  "name": "Debra L. Powers",
+  "chamber": "House",
+  "party": "R",
+  "district": "Caledonia-1",
+  "town": "Waterford",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/40403",
+  "committees": [
+   {
+    "code": "15",
+    "role": "Clerk"
+   }
+  ]
+ },
+ {
+  "id": "37382",
+  "name": "Monique Priestley",
+  "chamber": "House",
+  "party": "D",
+  "district": "Orange-2",
+  "town": "Bradford",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/37382",
+  "committees": [
+   {
+    "code": "11",
+    "role": "Clerk"
+   }
+  ]
+ },
+ {
+  "id": "40429",
+  "name": "Christopher \"Chris\" A. Pritchard",
+  "chamber": "House",
+  "party": "R",
+  "district": "Rutland-Bennington",
+  "town": "Pawlet",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/40429",
+  "committees": [
+   {
+    "code": "12",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "39966",
+  "name": "Beth M. Quimby",
+  "chamber": "House",
+  "party": "R",
+  "district": "Caledonia-3",
+  "town": "Lyndon",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/39966",
+  "committees": [
+   {
+    "code": "10",
+    "role": "Vice Chair"
+   }
+  ]
+ },
+ {
+  "id": "20377",
+  "name": "Barbara Rachelson",
+  "chamber": "House",
+  "party": "D",
+  "district": "Chittenden-14",
+  "town": "Burlington",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/20377",
+  "committees": [
+   {
+    "code": "18",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "34703",
+  "name": "Larry Satcowitz",
+  "chamber": "House",
+  "party": "D",
+  "district": "Orange-Washington-Addison",
+  "town": "Randolph",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/34703",
+  "committees": [
+   {
+    "code": "12",
+    "role": "Ranking Member"
+   }
+  ]
+ },
+ {
+  "id": "27154",
+  "name": "Robin P. Scheu",
+  "chamber": "House",
+  "party": "D",
+  "district": "Addison-1",
+  "town": "Middlebury",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/27154",
+  "committees": [
+   {
+    "code": "9",
+    "role": "Chair"
+   }
+  ]
+ },
+ {
+  "id": "43533",
+  "name": "Kevin P. Scully",
+  "chamber": "House",
+  "party": "D",
+  "district": "Chittenden-18",
+  "town": "Burlington",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/43533",
+  "committees": [
+   {
+    "code": "14",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "24022",
+  "name": "Amy D. Sheldon",
+  "chamber": "House",
+  "party": "D",
+  "district": "Addison-1",
+  "town": "Middlebury",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/24022",
+  "committees": [
+   {
+    "code": "12",
+    "role": "Chair"
+   }
+  ]
+ },
+ {
+  "id": "24023",
+  "name": "Laura H. Sibilia",
+  "chamber": "House",
+  "party": "I",
+  "district": "Windham-2",
+  "town": "Dover",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/24023",
+  "committees": [
+   {
+    "code": "19",
+    "role": "Ranking Member"
+   }
+  ]
+ },
+ {
+  "id": "43427",
+  "name": "David J. Soucy",
+  "chamber": "House",
+  "party": "R",
+  "district": "Washington-Orange",
+  "town": "Barre Town",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/43427",
+  "committees": [
+   {
+    "code": "15",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "40404",
+  "name": "Michael \"Mike\" Southworth",
+  "chamber": "House",
+  "party": "R",
+  "district": "Caledonia-2",
+  "town": "Walden",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/40404",
+  "committees": [
+   {
+    "code": "19",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "27159",
+  "name": "Trevor J. Squirrell",
+  "chamber": "House",
+  "party": "D",
+  "district": "Chittenden-3",
+  "town": "Underhill",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/27159",
+  "committees": [
+   {
+    "code": "9",
+    "role": "Clerk"
+   }
+  ]
+ },
+ {
+  "id": "40414",
+  "name": "Brenda Steady",
+  "chamber": "House",
+  "party": "R",
+  "district": "Chittenden-25",
+  "town": "Milton",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/40414",
+  "committees": [
+   {
+    "code": "16",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "14689",
+  "name": "Thomas S. Stevens",
+  "chamber": "House",
+  "party": "D",
+  "district": "Washington-Chittenden",
+  "town": "Waterbury",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/14689",
+  "committees": [
+   {
+    "code": "9",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "37395",
+  "name": "Mary-Katherine A. Stone",
+  "chamber": "House",
+  "party": "D",
+  "district": "Chittenden-14",
+  "town": "Burlington",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/37395",
+  "committees": [
+   {
+    "code": "14",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "34695",
+  "name": "Heather Surprenant",
+  "chamber": "House",
+  "party": "D",
+  "district": "Windsor-4",
+  "town": "Barnard",
+  "email": null,
+  "current": false,
+  "left_reason": "resigned",
+  "served_until": "2025-09-29",
+  "url": "https://legislature.vermont.gov/people/single/2026/34695",
+  "committees": []
+ },
+ {
+  "id": "40407",
+  "name": "Shawn Sweeney",
+  "chamber": "House",
+  "party": "D",
+  "district": "Chittenden-7",
+  "town": "Shelburne",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/40407",
+  "committees": [
+   {
+    "code": "17",
+    "role": "Clerk"
+   }
+  ]
+ },
+ {
+  "id": "40418",
+  "name": "Michael \"Mike\" Tagliavia",
+  "chamber": "House",
+  "party": "R",
+  "district": "Orange-1",
+  "town": "Corinth",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/40418",
+  "committees": [
+   {
+    "code": "12",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "37400",
+  "name": "Chris A. Taylor",
+  "chamber": "House",
+  "party": "R",
+  "district": "Chittenden-Franklin",
+  "town": "Milton",
+  "email": null,
+  "current": false,
+  "left_reason": "resigned",
+  "served_until": "2026-03-27",
+  "url": "https://legislature.vermont.gov/people/single/2026/37400",
+  "committees": []
+ },
+ {
+  "id": "41956",
+  "name": "Valorie Taylor",
+  "chamber": "House",
+  "party": "R",
+  "district": "Rutland-11",
+  "town": "Mendon",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/41956",
+  "committees": [
+   {
+    "code": "15",
+    "role": "Ranking Member"
+   }
+  ]
+ },
+ {
+  "id": "40413",
+  "name": "Chloe Tomlinson",
+  "chamber": "House",
+  "party": "P/D",
+  "district": "Chittenden-21",
+  "town": "Winooski",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/40413",
+  "committees": [
+   {
+    "code": "20",
+    "role": "Clerk"
+   }
+  ]
+ },
+ {
+  "id": "30955",
+  "name": "Casey J. Toof",
+  "chamber": "House",
+  "party": "R",
+  "district": "Franklin-8",
+  "town": "St. Albans Town",
+  "email": null,
+  "current": false,
+  "left_reason": "resigned",
+  "served_until": "2026-01-16",
+  "url": "https://legislature.vermont.gov/people/single/2026/30955",
+  "committees": []
+ },
+ {
+  "id": "37378",
+  "name": "Dara Torre",
+  "chamber": "House",
+  "party": "D",
+  "district": "Washington-2",
+  "town": "Moretown",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/37378",
+  "committees": [
+   {
+    "code": "19",
+    "role": "Clerk"
+   }
+  ]
+ },
+ {
+  "id": "36564",
+  "name": "Matt E. Walker",
+  "chamber": "House",
+  "party": "R",
+  "district": "Franklin-4",
+  "town": "Swanton",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/36564",
+  "committees": [
+   {
+    "code": "20",
+    "role": "Chair"
+   }
+  ]
+ },
+ {
+  "id": "40433",
+  "name": "Edward \"Teddy\" Waszazak",
+  "chamber": "House",
+  "party": "D",
+  "district": "Washington-3",
+  "town": "Barre City",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/40433",
+  "committees": [
+   {
+    "code": "21",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "37367",
+  "name": "Chea Waters Evans",
+  "chamber": "House",
+  "party": "D",
+  "district": "Chittenden-5",
+  "town": "Charlotte",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/37367",
+  "committees": [
+   {
+    "code": "14",
+    "role": "Ranking Member"
+   }
+  ]
+ },
+ {
+  "id": "40421",
+  "name": "Kenneth \"Ken\" L. Wells",
+  "chamber": "House",
+  "party": "R",
+  "district": "Orleans-3",
+  "town": "Brownington",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/40421",
+  "committees": [
+   {
+    "code": "20",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "40431",
+  "name": "Candice White",
+  "chamber": "House",
+  "party": "D",
+  "district": "Washington-2",
+  "town": "Waitsfield",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/40431",
+  "committees": [
+   {
+    "code": "20",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "34694",
+  "name": "Kirk White",
+  "chamber": "House",
+  "party": "D",
+  "district": "Windsor-Addison",
+  "town": "Bethel",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/34694",
+  "committees": [
+   {
+    "code": "11",
+    "role": "Ranking Member"
+   }
+  ]
+ },
+ {
+  "id": "40430",
+  "name": "Kevin C. Winter",
+  "chamber": "House",
+  "party": "R",
+  "district": "Rutland-Windsor",
+  "town": "Ludlow",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/40430",
+  "committees": [
+   {
+    "code": "17",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "id": "25699",
+  "name": "Theresa A. Wood",
+  "chamber": "House",
+  "party": "D",
+  "district": "Washington-Chittenden",
+  "town": "Waterbury",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/25699",
+  "committees": [
+   {
+    "code": "16",
+    "role": "Chair"
+   }
+  ]
+ },
+ {
+  "id": "27172",
+  "name": "David W. Yacovone",
+  "chamber": "House",
+  "party": "D",
+  "district": "Lamoille-Washington",
+  "town": "Morristown",
+  "email": null,
+  "current": true,
+  "left_reason": null,
+  "served_until": null,
+  "url": "https://legislature.vermont.gov/people/single/2026/27172",
+  "committees": [
+   {
+    "code": "9",
+    "role": "Member"
+   }
+  ]
+ }
+]

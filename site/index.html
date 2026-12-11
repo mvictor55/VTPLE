@@ -678,6 +678,10 @@ const tNoun = n => pl(n, S("count_one"), S("count_many"));
 // A bill is heard in one committee (Maine) or several (Vermont: committees_heard_in on the index row).
 const billComs = b => b.committees || b.committees_heard_in || (b.committee_code ? [b.committee_code] : []);
 const inCom = (b, code) => billComs(b).includes(code);
+// A committee's bills, each row's witness_count replaced by the number that committee itself listed.
+const comBills = code => D.index.filter(b=>inCom(b, code)).map(b=>FEAT.witnesses ? {...b, witness_count:(b.committee_witnesses||{})[code]||0} : b);
+// True until the build has collected any ("documents", "summaries"), so a page never says "0" for "not collected yet".
+const notYet = what => FEAT.witnesses && ((D.meta||{}).counts||{})[what] === 0;
 const seats = ch => ((D.meta||{}).counts||{})[ch] ?? (M.chambers||{})[ch];
 
 /* ---------- loading ---------- */
@@ -1988,7 +1992,7 @@ function witnessPanel(b, texts, k){
     </article>`;
   return `<div class="panel" id="witnesses">
     <h2>${S("witnesses_h2")} · ${fmtN(W.length)}</h2>
-    <div class="src" style="margin:0 0 6px"><span class="record-tag">Legislature's record</span> ${S("witnesses_source")}</div>
+    <div class="src" style="margin:0 0 6px"><span class="record-tag">Legislature's record</span> ${S("witnesses_source")}${notYet("documents") ? ` ${S("documents_pending_bill")}` : ""}</div>
     <div class="csv-row">${csv}</div>
     ${groups.map(g=>`<h3 class="subh">${g.code?`<a href="#/committee/${esc(g.code)}">${esc(comName(g.code))}</a>`:"Committee not listed"} · ${tNoun(g.ws.length)}</h3>
       <div style="display:flex;flex-direction:column;gap:12px">
@@ -2084,7 +2088,7 @@ async function viewBill(key, params=new URLSearchParams()){
   const tot = c.support + c.neutral + c.unclear + c.oppose;
   const miniBar = !FEAT.position_bars ? "" : tot ? `<div class="tile-bar" role="img" aria-label="${c.support} support, ${c.neutral} neither,${c.unclear?` ${c.unclear} unclear,`:""} ${c.oppose} oppose">${[["support","var(--support)",c.support],["neutral","var(--neutral)",c.neutral+c.unclear],["oppose","var(--oppose)",c.oppose]].filter(([,,n])=>n).map(([k,col,n])=>`<span style="width:${Math.max(2,n/tot*100)}%;background:${col}"></span>`).join("")}</div>` : `<div class="tile-bar empty"></div>`;
   const label = b.status_label || STATUS_LABELS[b.status] || "";
-  const act = b.act_number && !/\bact\s*(no\.?\s*)?\d/i.test(label) ? `<span>Act <b>${esc(String(b.act_number).replace(/^act\s*/i,""))}</b></span>` : "";
+  const act = b.act_number && !/\bact\s*(no\.?\s*)?(M-)?\d/i.test(label) ? `<span>Act <b>${esc(String(b.act_number).replace(/^act\s*/i,""))}</b></span>` : "";
   const sponsorHtml = sp ? `<b>${legLink(b.sponsor_id)}</b> (${esc(sp.party||"")}-${esc(sp.town||"")})`
                     : b.sponsor_committee ? `<b><a href="#/committee/${esc(b.sponsor_committee)}">${esc(comName(b.sponsor_committee))}</a></b>` : `<b>—</b>`;
   const comHtml = coms.map(x=>`<a href="#/committee/${esc(x)}">${esc(comName(x))}</a>`).join(", ");
@@ -2105,13 +2109,13 @@ async function viewBill(key, params=new URLSearchParams()){
     ${(b.heard_with||[]).length?`<div class="src" style="margin:-10px 0 12px">Heard with ${b.heard_with.map(n=>`<a href="#/bill/${n}">${esc(billLabel(n))}</a>`).join(", ")}</div>`:""}
     <div class="tiles btiles">
       ${W ? billTile(`#${base}`, fmtN((b.witnesses||[]).length), S((b.witnesses||[]).length===1?"count_one":"count_many"))
-          + billTile(`#${base}`, fmtN(cdocs.length), `document${cdocs.length===1?"":"s"}`)
+          + (notYet("documents") ? "" : billTile(`#${base}`, fmtN(cdocs.length), `document${cdocs.length===1?"":"s"}`))
         : billTile(`#${base}?tab=testimony`, fmtN(all.length), `letter${all.length===1?"":"s"}${v2
         ? (k=>[k.unclear?` · ${fmtN(k.unclear)} unclear`:"", k.no_text?` · ${fmtN(k.no_text)} no readable text`:"", (k.neutral||0)+(k.no_side||0)?` · ${fmtN((k.neutral||0)+(k.no_side||0))} neither or no side`:""].join(""))(syn.computed.counts)
         : unknown?` · ${fmtN(unknown)} no position`:""}`, miniBar)}
       ${billTile(`#${base}?tab=votes`, fmtN(rolls.length), `roll-call vote${rolls.length===1?"":"s"}`)}
       ${FEAT.lobbying?billTile(nOrgs?`#${base}?tab=lobbying`:null, fmtN(nOrgs), `organization${nOrgs===1?"":"s"} lobbied`):""}
-      ${billTile(`#${base}?tab=votes`, fmtN(amendments.length), `amendment${amendments.length===1?"":"s"}`)}
+      ${W && !amendments.length ? "" : billTile(`#${base}?tab=votes`, fmtN(amendments.length), `amendment${amendments.length===1?"":"s"}`)}
     </div>
     ${tabsNav(base, tabs, tab)}`;
 
@@ -2152,7 +2156,7 @@ async function viewBill(key, params=new URLSearchParams()){
     const fnotes = b.fiscal_notes||[];
     body = `<div class="panel">
         <h2>${sum.official?"Summary from the bill text":"Summary"}</h2>
-        ${paras.length?paras.map((p,i)=>`<p class="summary"${i?' style="margin-top:10px"':""}>${esc(p)}</p>`).join(""):`<p class="summary">No summary available.</p>`}
+        ${paras.length?paras.map((p,i)=>`<p class="summary"${i?' style="margin-top:10px"':""}>${esc(p)}</p>`).join(""):`<p class="summary">${notYet("summaries") ? S("summaries_pending") : "No summary available."}</p>`}
         ${sum.source?`<div class="src">Source: ${sum.url?`<a href="${esc(sum.url)}" target="_blank" rel="noopener">${esc(sum.source)}</a>`:esc(sum.source)}${sum.official&&STR.summary_official_note?` (${S("summary_official_note")})`:""}</div>`:""}
       </div>
       <div class="panel"><h2>Bill text and amendments</h2>
@@ -2268,7 +2272,7 @@ async function viewTestimony(params){
     <div class="result-note"><span>${pl(all.length, STR.archive_one, STR.archive_many)}${all.some(t=>isInferredSrc(t.position_source))?" · positions marked * are inferred from the text of the testimony":""}</span>${pages>1?`<span>Page ${page} of ${pages}</span>`:""}</div>
     <div class="csv-row">${csv}${all.length>CAP?`<span class="src" style="margin:0">The download is capped at ${fmtN(CAP)} rows, in the order shown. Narrow the filters to get the rest.</span>`:""}</div>
     <div class="list">
-      ${slice.length ? slice.map(t=>testimonyItem(t, (D.texts[bk(t)]||{})[t.id] ?? null, {showBill:true, clamp:true})).join("") : `<div class="empty">No ${esc(STR.archive_many)} match those filters.</div>`}
+      ${slice.length ? slice.map(t=>testimonyItem(t, (D.texts[bk(t)]||{})[t.id] ?? null, {showBill:true, clamp:true})).join("") : `<div class="empty">${notYet("documents") ? S("documents_pending") : `No ${esc(STR.archive_many)} match those filters.`}</div>`}
     </div>
     ${pages>1?`<div class="pager"><button ${page<=1?"disabled":""} onclick="updateParam('page',${page-1})">← Previous</button><button ${page>=pages?"disabled":""} onclick="updateParam('page',${page+1})">Next →</button></div>`:""}
   </div>`;
@@ -2310,7 +2314,7 @@ function viewCommittees(){
   <div class="wrap">
     <div class="grid-3" style="padding:28px 0 64px">
       ${D.committees.map(c=>{
-        const bs = D.index.filter(b=>inCom(b, c.code));
+        const bs = comBills(c.code);
         const n = bs.length, t = bs.reduce((s,b)=>s+tc(b),0);
         return `<a class="com-card" href="#/committee/${esc(c.code)}">
           <h3>${esc(c.name)}</h3>
@@ -2574,7 +2578,7 @@ async function viewCommittee(code, params=new URLSearchParams()){
   if(!c) return `<div class="wrap"><div class="empty">Committee not found. <a href="#/committees">Back to committees</a></div></div>`;
   setTitle(`${c.name} Committee`);
   const tab = params.get("tab")||"overview";
-  const bills = D.index.filter(b=>inCom(b, code));
+  const bills = comBills(code);
   const members = (c.members||[]).map(m=>typeof m==="string"?{id:m}:m);
   const tTotal = bills.reduce((s,b)=>s+tc(b),0);
   const pos = bills.reduce((a,b)=>{ const p=b.positions||{}; a.support+=p.support||0; a.neutral+=p.neutral||0; a.oppose+=p.oppose||0; return a; }, {support:0,neutral:0,oppose:0});

@@ -297,6 +297,22 @@ rows out, cache hits).
    `JRS055`, `HCR155` and a `PR` item.
 Then run the pipeline.
 
+## What the full crawl showed (Dec 11, 2026)
+
+- Charter acts are numbered "Act M-1" to "Act M-12"; 191 acts in all.
+- LegiScan dates governor actions by the journal that recorded them. The site
+  uses the date stated in the action ("Signed by Governor on March 31, 2025").
+- A document folder alone is not a hearing: "Heard in" needs a listed witness,
+  a meeting, or submitted testimony.
+- Committee pages count the witnesses that committee listed, not the bill total.
+- LegiScan has no amendment records for Vermont, so the amendments tile is hidden.
+- `/committee/agenda/2026/{id}` is not keyed by committee id (404). Committee
+  pages link to `/committee/weeklyAgendas/2026`.
+- Two of 148 roll calls differ by one between the action text and the tally; the
+  tally matches the member-by-member votes and is the one shown.
+- `counts.documents` or `counts.summaries` of 0 in meta.json makes the site say
+  they are still being collected.
+
 ## Verification before pushing site/data
 
 - Serve `site/` locally. Open: home, `#/bill/H.955`, `#/bill/S.325`, one

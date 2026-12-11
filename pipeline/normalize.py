@@ -16,6 +16,7 @@ sustained by a vote of ...", "Delivered to the Governor on June 12, 2026",
 "Committee of Conference report adopted", "Read and adopted in concurrence".
 """
 import re
+from datetime import datetime
 from . import config
 
 SESSION_ENDED = True   # the 2025-2026 biennium adjourned sine die; set False while a session is running
@@ -26,6 +27,13 @@ def _any(acts, pat):
 def _act(n):
     return f" (Act {n})" if n else ""
 
+def _when(h: dict) -> str | None:
+    """The date a governor action states ("Signed by Governor on March 31, 2025"). LegiScan dates the
+    row by the journal that recorded it, often days off, so the stated date wins when there is one."""
+    m = re.search(r"\bon (\w+ \d{1,2}, \d{4})", h["action"] or "")
+    try: return datetime.strptime(m.group(1), "%B %d, %Y").date().isoformat() if m else h["date"]
+    except ValueError: return h["date"]
+
 def derive_status(history: list[dict], bill: str, act_number: str | None = None) -> tuple[str, str, str | None]:
     """(status, label, date of that status) from LegiScan's action history (oldest first)."""
     acts = [h for h in history if h.get("action")]
@@ -34,22 +42,22 @@ def derive_status(history: list[dict], bill: str, act_number: str | None = None)
     last = lambda pat: (_any(acts, pat) or [None])[-1]
     is_res = not re.match(r"^[HS]\.\d", bill)   # resolutions and proposals
     if (h := last(r"allowed to become law without|became law without")):
-        return "enacted", f"Became law without signature{_act(act_number)}", h["date"]
+        return "enacted", f"Became law without signature{_act(act_number)}", _when(h)
     if (v := last(r"vetoed|governor.s veto")):
         if (h := last(r"veto (of the governor )?(was )?sustained|sustain(ed)? the (governor.s )?veto")):
             return "vetoed", "Veto sustained", h["date"]
         if act_number or last(r"overrid|passed,? notwithstanding the governor"):
             return "enacted", f"Veto overridden{_act(act_number)}", v["date"]
-        return "vetoed", "Vetoed", v["date"]
+        return "vetoed", "Vetoed", _when(v)
     if (h := last(r"signed by (the )?governor|governor approved")):
-        return "enacted", f"Signed by Governor{_act(act_number)}", h["date"]
+        return "enacted", f"Signed by Governor{_act(act_number)}", _when(h)
     if is_res:
         if (h := last(r"adopted in concurrence|read and adopted in concurrence|adopted in concurrence per joint rule")):
             return "enacted", "Adopted by both chambers", h["date"]
         if (h := last(r"\badopted\b|read (&|and) adopted")) and re.match(r"^[HS]\.R\.", bill):
             return "enacted", "Adopted", h["date"]
     if (h := last(r"delivered to (the )?governor")):
-        return "held", "Delivered to Governor", h["date"]
+        return "held", "Delivered to Governor", _when(h)
     end = "Died at adjournment" if SESSION_ENDED else None
     stage = None
     if last(r"as passed by (senate and house|house and senate)|passed in concurrence(?! with proposal)|proposal of amendment concurred in|conference (committee )?report adopted|report of committee of conference adopted|adopted in concurrence"):
@@ -68,7 +76,7 @@ def derive_status(history: list[dict], bill: str, act_number: str | None = None)
     if SESSION_ENDED:
         if stage in (None, "In committee"):
             return "died", "Died in committee", acts[-1]["date"]
-        return "died", f"{end} ({stage.lower()})" if stage != "Passed both chambers" else end, acts[-1]["date"]
+        return "died", f"{end} ({stage[0].lower() + stage[1:] if stage != 'Committee of Conference' else stage})" if stage != "Passed both chambers" else end, acts[-1]["date"]
     return "pending", stage or "Introduced", acts[-1]["date"]
 
 # ---- positions, inferred from document text only (always position_source "inferred") ----

@@ -23,6 +23,10 @@ from .bills import committee_code
 STATUS_DIR = config.RAW / "status"
 OUT_DIR = config.RAW / "witnesses"
 
+# "House Committee on Agriculture, Food Resiliency, and Forestry, Senate Committee on ...": split only
+# where the next committee starts, because some committee names contain commas.
+COMMITTEE_SPLIT = re.compile(r",\s+(?=(?:House|Senate|Joint|Committee)\b)")
+
 def _clean(s: str) -> str:
     return re.sub(r"\s+", " ", s or "").strip().strip(",").strip()
 
@@ -67,7 +71,7 @@ def meetings(soup) -> list[dict]:
                 time = None if label.lower().startswith("committee") else label
                 continue
             if time is None and not el.find("p"):
-                coms = [c for c in (_clean(x) for x in el.get_text(" ", strip=True).split(",")) if c]
+                coms = [c for c in (_clean(x) for x in COMMITTEE_SPLIT.split(el.get_text(" ", strip=True))) if c]
                 continue
             em = el.find("em")
             lines = [_clean(str(x)) for x in el.children if isinstance(x, NavigableString) and _clean(str(x))]

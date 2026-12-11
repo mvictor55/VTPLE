@@ -14,6 +14,7 @@ Outputs:
   testimony/index.json, testimony/{BILL}.json
 """
 import json, re, shutil, stat, os, sys, unicodedata
+from collections import Counter
 from datetime import date
 from pathlib import Path
 from . import config
@@ -121,7 +122,10 @@ def run():
             hit = next((w for w in same if w["committee"] == d["committee"]), None)
             if hit: hit["document_ids"].append(d["id"])
         heard = []
-        for c in [w["committee"] for w in witnesses] + [d["committee"] for d in docs] + [f["committee"] for f in sp.get("document_folders", [])]:
+        # heard = a listed witness, a meeting, or submitted testimony; a document folder alone (often just the
+        # bill's text) or a referral is not a hearing
+        for c in [w["committee"] for w in witnesses] + [c for m in wp.get("meetings", []) for c in m["committee_codes"]] \
+                + [d["committee"] for d in docs if d["folder_type"] in ("witness_testimony", "witness_documents")]:
             if c and c != "conference" and c not in heard: heard.append(c)
         referred = [c for c in (referral_code(r) for r in lb.get("referrals", [])) if c]
         texts = {}
@@ -166,11 +170,12 @@ def run():
                 "roll_calls": rolls,
                 "amendments": [{"id": a["title"], "status": "Adopted" if a.get("adopted") else "", "url": a["url"]} for a in lb.get("amendments", [])],
                 "tags": lb.get("subjects", []),
-                "sources": [u for u in (sp.get("source") or config.BILL_STATUS.format(session=config.SESSION, bill=key), lb.get("url")) if u]}
+                "sources": [u for u in dict.fromkeys((sp.get("source") or config.BILL_STATUS.format(session=config.SESSION, bill=key), lb.get("url"))) if u]}
         out_bills[key] = (bill, texts)
         index.append({k: v for k, v in {"bill": key, "title": bill["title"], "sponsor_id": bill["sponsor_id"], "cosponsor_ids": bill["cosponsor_ids"] or None,
                       "sponsor_committee": com_sp, "committees": heard or None, "status": status, "status_label": label,
                       "final_date": sdate, "introduced": intro, "act_number": act, "witness_count": len(witnesses),
+                      "committee_witnesses": dict(Counter(w["committee"] for w in witnesses if w["committee"])) or None,
                       "document_count": len(docs), "positions": positions if any(positions.values()) else None,
                       "tags": bill["tags"][:6] or None}.items() if v is not None})
 
@@ -189,7 +194,8 @@ def run():
     cur = [l for l in legislators if l.get("current")]
     meta["counts"] = {"bills_loaded": len(index), "bills_introduced": len(ls_bills), "legislators": len(cur),
                       "house": sum(l["chamber"] == "House" for l in cur), "senate": sum(l["chamber"] == "Senate" for l in cur),
-                      "former": len(legislators) - len(cur), "committees": len(committees), "witnesses": n_w, "documents": len(tindex)}
+                      "former": len(legislators) - len(cur), "committees": len(committees), "witnesses": n_w, "documents": len(tindex),
+                      "summaries": sum(1 for k in out_bills if (summaries.get(k) or {}).get("summary"))}
     meta["generated_at"] = date.today().isoformat()
     _write(mp, meta, indent=1)
     # privacy tripwire: no home/mailing/work field anywhere in what we wrote about people

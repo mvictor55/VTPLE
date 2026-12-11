@@ -2,7 +2,7 @@
  "session": "2026",
  "legislature": "2025–2026 Vermont General Assembly",
  "years": "2025–2026",
- "generated_at": "2026-12-09",
+ "generated_at": "2026-12-11",
  "sample": false,
  "notice": null,
  "featured": [],
@@ -14,8 +14,9 @@
   "senate": 30,
   "former": 10,
   "committees": 27,
-  "witnesses": 140,
-  "documents": 0
+  "witnesses": 10622,
+  "documents": 0,
+  "summaries": 0
  },
  "STEWARD_LINE": "",
  "site": {
@@ -46,7 +47,7 @@
   "bill_status": "https://legislature.vermont.gov/bill/status/{session}/{bill}",
   "testimony_doc": "",
   "testify": "",
-  "committee_schedule": "https://legislature.vermont.gov/committee/agenda/{session}/{code}",
+  "committee_schedule": "https://legislature.vermont.gov/committee/weeklyAgendas/{session}",
   "official_site_label": "legislature.vermont.gov"
  },
  "seat_label": "District {district}",
@@ -152,6 +153,9 @@
   "witnesses_h2": "Witnesses who testified",
   "witnesses_source": "From each committee's witness list and document folders on legislature.vermont.gov.",
   "no_witnesses": "No witnesses are listed for this bill.",
+  "documents_pending": "Committee documents are still being collected and will appear here. Until then, each bill's page lists its witnesses.",
+  "documents_pending_bill": "The documents they submitted are still being collected.",
+  "summaries_pending": "Bill summaries are still being collected. The official bill text is linked on this page.",
   "other_documents": "Other committee documents",
   "heard_in": "Heard in",
   "inferred_h2": "Positions inferred from the documents",
@@ -171,7 +175,7 @@
   "com_tile_bills": "Bills heard",
   "com_archive_link": "All documents filed with this committee in the archive →",
   "committee_kicker": "{chamber} committee",
-  "committee_schedule_label": "Agendas and meetings",
+  "committee_schedule_label": "Weekly committee agendas",
   "about_lede": "A free, nonpartisan, read-only public record of the Vermont General Assembly."
  },
  "about": [

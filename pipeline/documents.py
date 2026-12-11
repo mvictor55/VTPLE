@@ -26,6 +26,7 @@ import hashlib, json, re, sys, time
 from datetime import datetime
 from pathlib import Path
 from urllib.parse import unquote, urlparse
+import requests
 from bs4 import BeautifulSoup
 from . import config, fetch
 from .normalize import infer_position, record_of_action_tally
@@ -51,7 +52,10 @@ def list_committee(cid: int) -> list[dict]:
     p = D / "committees" / f"{cid}.json"
     if p.exists():
         return json.loads(p.read_text(encoding="utf-8"))
-    s = BeautifulSoup(fetch.get(config.COMMITTEE_DOCS.format(session=config.SESSION, id=cid)), "lxml")
+    try:
+        s = BeautifulSoup(fetch.get(config.COMMITTEE_DOCS.format(session=config.SESSION, id=cid)), "lxml")
+    except requests.HTTPError as e:   # one bad page must not end a multi-day run; not saved, so the next run retries it
+        print(f"documents/list: committee {cid} skipped: {e}", flush=True); return []
     out = []
     for a in s.select("li.folder a[href]"):
         m = re.search(r"/Bill/(\d+)", a["href"]); lab = _t(a)
@@ -86,7 +90,10 @@ def walk_folder(cid: str, folder: str, depth=0) -> int:
     if p.exists():
         d = json.loads(p.read_text(encoding="utf-8")); n = 0
     else:
-        d = parse_folder(fetch.get(config.COMMITTEE_DOC_FOLDER.format(session=config.SESSION, id=cid, folder=folder), cache=False)); n = 1
+        try:
+            d = parse_folder(fetch.get(config.COMMITTEE_DOC_FOLDER.format(session=config.SESSION, id=cid, folder=folder), cache=False)); n = 1
+        except requests.HTTPError as e:
+            print(f"documents/walk: folder {cid}/{folder} skipped: {e}", flush=True); return 0
         p.parent.mkdir(parents=True, exist_ok=True); p.write_text(json.dumps(d, indent=1, ensure_ascii=False), encoding="utf-8")
     if depth < 3:
         for sub in d["subfolders"]:

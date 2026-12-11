@@ -1,0 +1,1129 @@
+[
+ {
+  "code": "8",
+  "name": "House Agriculture, Food Resiliency & Forestry",
+  "chamber": "House",
+  "full_name": "House Committee on Agriculture, Food Resiliency and Forestry",
+  "url": "https://legislature.vermont.gov/committee/detail/2026/8",
+  "members": [
+   {
+    "id": "30944",
+    "role": "Chair"
+   },
+   {
+    "id": "15769",
+    "role": "Vice Chair"
+   },
+   {
+    "id": "40420",
+    "role": "Ranking Member"
+   },
+   {
+    "id": "34699",
+    "role": "Member"
+   },
+   {
+    "id": "43013",
+    "role": "Member"
+   },
+   {
+    "id": "40406",
+    "role": "Member"
+   },
+   {
+    "id": "37385",
+    "role": "Clerk"
+   },
+   {
+    "id": "30977",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "code": "9",
+  "name": "House Appropriations",
+  "chamber": "House",
+  "full_name": "House Committee on Appropriations",
+  "url": "https://legislature.vermont.gov/committee/detail/2026/9",
+  "members": [
+   {
+    "id": "27154",
+    "role": "Chair"
+   },
+   {
+    "id": "20375",
+    "role": "Vice Chair"
+   },
+   {
+    "id": "34720",
+    "role": "Ranking Member"
+   },
+   {
+    "id": "14677",
+    "role": "Member"
+   },
+   {
+    "id": "36986",
+    "role": "Member"
+   },
+   {
+    "id": "36828",
+    "role": "Member"
+   },
+   {
+    "id": "14598",
+    "role": "Member"
+   },
+   {
+    "id": "34714",
+    "role": "Member"
+   },
+   {
+    "id": "27159",
+    "role": "Clerk"
+   },
+   {
+    "id": "14689",
+    "role": "Member"
+   },
+   {
+    "id": "27172",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "code": "10",
+  "name": "House Education",
+  "chamber": "House",
+  "full_name": "House Committee on Education",
+  "url": "https://legislature.vermont.gov/committee/detail/2026/10",
+  "members": [
+   {
+    "id": "27155",
+    "role": "Chair"
+   },
+   {
+    "id": "39966",
+    "role": "Vice Chair"
+   },
+   {
+    "id": "34740",
+    "role": "Ranking Member"
+   },
+   {
+    "id": "34716",
+    "role": "Clerk"
+   },
+   {
+    "id": "40419",
+    "role": "Member"
+   },
+   {
+    "id": "40422",
+    "role": "Member"
+   },
+   {
+    "id": "40401",
+    "role": "Member"
+   },
+   {
+    "id": "24012",
+    "role": "Member"
+   },
+   {
+    "id": "43336",
+    "role": "Member"
+   },
+   {
+    "id": "37375",
+    "role": "Member"
+   },
+   {
+    "id": "30960",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "code": "11",
+  "name": "House Commerce & Economic Development",
+  "chamber": "House",
+  "full_name": "House Committee on Commerce and Economic Development",
+  "url": "https://legislature.vermont.gov/committee/detail/2026/11",
+  "members": [
+   {
+    "id": "14568",
+    "role": "Chair"
+   },
+   {
+    "id": "37363",
+    "role": "Vice Chair"
+   },
+   {
+    "id": "34694",
+    "role": "Ranking Member"
+   },
+   {
+    "id": "40423",
+    "role": "Member"
+   },
+   {
+    "id": "40432",
+    "role": "Member"
+   },
+   {
+    "id": "40435",
+    "role": "Member"
+   },
+   {
+    "id": "40399",
+    "role": "Member"
+   },
+   {
+    "id": "40324",
+    "role": "Member"
+   },
+   {
+    "id": "40415",
+    "role": "Member"
+   },
+   {
+    "id": "40397",
+    "role": "Member"
+   },
+   {
+    "id": "37382",
+    "role": "Clerk"
+   }
+  ]
+ },
+ {
+  "code": "12",
+  "name": "House Environment",
+  "chamber": "House",
+  "full_name": "House Committee on Environment",
+  "url": "https://legislature.vermont.gov/committee/detail/2026/12",
+  "members": [
+   {
+    "id": "24022",
+    "role": "Chair"
+   },
+   {
+    "id": "36152",
+    "role": "Vice Chair"
+   },
+   {
+    "id": "34703",
+    "role": "Ranking Member"
+   },
+   {
+    "id": "30952",
+    "role": "Clerk"
+   },
+   {
+    "id": "37374",
+    "role": "Member"
+   },
+   {
+    "id": "41882",
+    "role": "Member"
+   },
+   {
+    "id": "37405",
+    "role": "Member"
+   },
+   {
+    "id": "33012",
+    "role": "Member"
+   },
+   {
+    "id": "40396",
+    "role": "Member"
+   },
+   {
+    "id": "40429",
+    "role": "Member"
+   },
+   {
+    "id": "40418",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "code": "13",
+  "name": "House General & Housing",
+  "chamber": "House",
+  "full_name": "House Committee on General and Housing",
+  "url": "https://legislature.vermont.gov/committee/detail/2026/13",
+  "members": [
+   {
+    "id": "37373",
+    "role": "Chair"
+   },
+   {
+    "id": "37389",
+    "role": "Vice Chair"
+   },
+   {
+    "id": "37394",
+    "role": "Ranking Member"
+   },
+   {
+    "id": "34722",
+    "role": "Member"
+   },
+   {
+    "id": "40439",
+    "role": "Member"
+   },
+   {
+    "id": "37390",
+    "role": "Member"
+   },
+   {
+    "id": "40405",
+    "role": "Member"
+   },
+   {
+    "id": "27177",
+    "role": "Clerk"
+   },
+   {
+    "id": "37383",
+    "role": "Member"
+   },
+   {
+    "id": "34718",
+    "role": "Member"
+   },
+   {
+    "id": "40412",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "code": "14",
+  "name": "House Government Operations & Military Affairs",
+  "chamber": "House",
+  "full_name": "House Committee on Government Operations and Military Affairs",
+  "url": "https://legislature.vermont.gov/committee/detail/2026/14",
+  "members": [
+   {
+    "id": "30938",
+    "role": "Chair"
+   },
+   {
+    "id": "31854",
+    "role": "Vice Chair"
+   },
+   {
+    "id": "37367",
+    "role": "Ranking Member"
+   },
+   {
+    "id": "37384",
+    "role": "Clerk"
+   },
+   {
+    "id": "40438",
+    "role": "Member"
+   },
+   {
+    "id": "27174",
+    "role": "Member"
+   },
+   {
+    "id": "34693",
+    "role": "Member"
+   },
+   {
+    "id": "37397",
+    "role": "Member"
+   },
+   {
+    "id": "40402",
+    "role": "Member"
+   },
+   {
+    "id": "43533",
+    "role": "Member"
+   },
+   {
+    "id": "37395",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "code": "15",
+  "name": "House Health Care",
+  "chamber": "House",
+  "full_name": "House Committee on Health Care",
+  "url": "https://legislature.vermont.gov/committee/detail/2026/15",
+  "members": [
+   {
+    "id": "34710",
+    "role": "Chair"
+   },
+   {
+    "id": "37391",
+    "role": "Vice Chair"
+   },
+   {
+    "id": "41956",
+    "role": "Ranking Member"
+   },
+   {
+    "id": "27162",
+    "role": "Member"
+   },
+   {
+    "id": "40410",
+    "role": "Member"
+   },
+   {
+    "id": "37386",
+    "role": "Member"
+   },
+   {
+    "id": "34698",
+    "role": "Member"
+   },
+   {
+    "id": "27166",
+    "role": "Member"
+   },
+   {
+    "id": "41827",
+    "role": "Member"
+   },
+   {
+    "id": "40403",
+    "role": "Clerk"
+   },
+   {
+    "id": "43427",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "code": "16",
+  "name": "House Human Services",
+  "chamber": "House",
+  "full_name": "House Committee on Human Services",
+  "url": "https://legislature.vermont.gov/committee/detail/2026/16",
+  "members": [
+   {
+    "id": "25699",
+    "role": "Chair"
+   },
+   {
+    "id": "36257",
+    "role": "Vice Chair"
+   },
+   {
+    "id": "14557",
+    "role": "Ranking Member"
+   },
+   {
+    "id": "40411",
+    "role": "Member"
+   },
+   {
+    "id": "37368",
+    "role": "Member"
+   },
+   {
+    "id": "40434",
+    "role": "Member"
+   },
+   {
+    "id": "37379",
+    "role": "Member"
+   },
+   {
+    "id": "37355",
+    "role": "Member"
+   },
+   {
+    "id": "40428",
+    "role": "Member"
+   },
+   {
+    "id": "27171",
+    "role": "Clerk"
+   },
+   {
+    "id": "40414",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "code": "17",
+  "name": "House Corrections & Institutions",
+  "chamber": "House",
+  "full_name": "House Committee on Corrections and Institutions",
+  "url": "https://legislature.vermont.gov/committee/detail/2026/17",
+  "members": [
+   {
+    "id": "14512",
+    "role": "Chair"
+   },
+   {
+    "id": "30958",
+    "role": "Vice Chair"
+   },
+   {
+    "id": "37392",
+    "role": "Ranking Member"
+   },
+   {
+    "id": "37376",
+    "role": "Member"
+   },
+   {
+    "id": "37372",
+    "role": "Member"
+   },
+   {
+    "id": "40400",
+    "role": "Member"
+   },
+   {
+    "id": "40416",
+    "role": "Member"
+   },
+   {
+    "id": "37396",
+    "role": "Member"
+   },
+   {
+    "id": "14525",
+    "role": "Member"
+   },
+   {
+    "id": "40407",
+    "role": "Clerk"
+   },
+   {
+    "id": "40430",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "code": "18",
+  "name": "House Judiciary",
+  "chamber": "House",
+  "full_name": "House Committee on Judiciary",
+  "url": "https://legislature.vermont.gov/committee/detail/2026/18",
+  "members": [
+   {
+    "id": "24010",
+    "role": "Chair"
+   },
+   {
+    "id": "15771",
+    "role": "Vice Chair"
+   },
+   {
+    "id": "15774",
+    "role": "Ranking Member"
+   },
+   {
+    "id": "37362",
+    "role": "Member"
+   },
+   {
+    "id": "34708",
+    "role": "Member"
+   },
+   {
+    "id": "40436",
+    "role": "Member"
+   },
+   {
+    "id": "30968",
+    "role": "Clerk"
+   },
+   {
+    "id": "40459",
+    "role": "Member"
+   },
+   {
+    "id": "40427",
+    "role": "Member"
+   },
+   {
+    "id": "37387",
+    "role": "Member"
+   },
+   {
+    "id": "20377",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "code": "19",
+  "name": "House Energy & Digital Infrastructure",
+  "chamber": "House",
+  "full_name": "House Committee on Energy and Digital Infrastructure",
+  "url": "https://legislature.vermont.gov/committee/detail/2026/19",
+  "members": [
+   {
+    "id": "30945",
+    "role": "Chair"
+   },
+   {
+    "id": "30946",
+    "role": "Vice Chair"
+   },
+   {
+    "id": "24023",
+    "role": "Ranking Member"
+   },
+   {
+    "id": "40417",
+    "role": "Member"
+   },
+   {
+    "id": "40425",
+    "role": "Member"
+   },
+   {
+    "id": "40409",
+    "role": "Member"
+   },
+   {
+    "id": "40437",
+    "role": "Member"
+   },
+   {
+    "id": "40404",
+    "role": "Member"
+   },
+   {
+    "id": "37378",
+    "role": "Clerk"
+   }
+  ]
+ },
+ {
+  "code": "20",
+  "name": "House Transportation",
+  "chamber": "House",
+  "full_name": "House Committee on Transportation",
+  "url": "https://legislature.vermont.gov/committee/detail/2026/20",
+  "members": [
+   {
+    "id": "36564",
+    "role": "Chair"
+   },
+   {
+    "id": "14546",
+    "role": "Vice Chair"
+   },
+   {
+    "id": "37365",
+    "role": "Ranking Member"
+   },
+   {
+    "id": "14690",
+    "role": "Member"
+   },
+   {
+    "id": "40398",
+    "role": "Member"
+   },
+   {
+    "id": "40426",
+    "role": "Member"
+   },
+   {
+    "id": "37370",
+    "role": "Member"
+   },
+   {
+    "id": "24015",
+    "role": "Member"
+   },
+   {
+    "id": "40413",
+    "role": "Clerk"
+   },
+   {
+    "id": "40421",
+    "role": "Member"
+   },
+   {
+    "id": "40431",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "code": "21",
+  "name": "House Ways & Means",
+  "chamber": "House",
+  "full_name": "House Committee on Ways and Means",
+  "url": "https://legislature.vermont.gov/committee/detail/2026/21",
+  "members": [
+   {
+    "id": "30972",
+    "role": "Chair"
+   },
+   {
+    "id": "14569",
+    "role": "Vice Chair"
+   },
+   {
+    "id": "27184",
+    "role": "Ranking Member"
+   },
+   {
+    "id": "37388",
+    "role": "Member"
+   },
+   {
+    "id": "40408",
+    "role": "Clerk"
+   },
+   {
+    "id": "14681",
+    "role": "Member"
+   },
+   {
+    "id": "37366",
+    "role": "Member"
+   },
+   {
+    "id": "14523",
+    "role": "Member"
+   },
+   {
+    "id": "27161",
+    "role": "Member"
+   },
+   {
+    "id": "30964",
+    "role": "Member"
+   },
+   {
+    "id": "40433",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "code": "48",
+  "name": "House Rules",
+  "chamber": "House",
+  "full_name": "House Committee on Rules",
+  "url": "https://legislature.vermont.gov/committee/detail/2026/48",
+  "members": [
+   {
+    "id": "19342",
+    "role": "Chair"
+   },
+   {
+    "id": "27166",
+    "role": "Vice Chair"
+   },
+   {
+    "id": "34708",
+    "role": "Member"
+   },
+   {
+    "id": "15769",
+    "role": "Member"
+   },
+   {
+    "id": "24015",
+    "role": "Member"
+   },
+   {
+    "id": "14681",
+    "role": "Member"
+   },
+   {
+    "id": "20375",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "code": "22",
+  "name": "Senate Agriculture",
+  "chamber": "Senate",
+  "full_name": "Senate Committee on Agriculture",
+  "url": "https://legislature.vermont.gov/committee/detail/2026/22",
+  "members": [
+   {
+    "id": "34725",
+    "role": "Chair"
+   },
+   {
+    "id": "40395",
+    "role": "Vice Chair"
+   },
+   {
+    "id": "24031",
+    "role": "Member"
+   },
+   {
+    "id": "40387",
+    "role": "Clerk"
+   },
+   {
+    "id": "40389",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "code": "23",
+  "name": "Senate Appropriations",
+  "chamber": "Senate",
+  "full_name": "Senate Committee on Appropriations",
+  "url": "https://legislature.vermont.gov/committee/detail/2026/23",
+  "members": [
+   {
+    "id": "30982",
+    "role": "Chair"
+   },
+   {
+    "id": "40392",
+    "role": "Clerk"
+   },
+   {
+    "id": "15796",
+    "role": "Member"
+   },
+   {
+    "id": "14616",
+    "role": "Member"
+   },
+   {
+    "id": "15791",
+    "role": "Member"
+   },
+   {
+    "id": "37411",
+    "role": "Member"
+   },
+   {
+    "id": "37409",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "code": "24",
+  "name": "Senate Education",
+  "chamber": "Senate",
+  "full_name": "Senate Committee on Education",
+  "url": "https://legislature.vermont.gov/committee/detail/2026/24",
+  "members": [
+   {
+    "id": "40388",
+    "role": "Chair"
+   },
+   {
+    "id": "37412",
+    "role": "Vice Chair"
+   },
+   {
+    "id": "34727",
+    "role": "Member"
+   },
+   {
+    "id": "37407",
+    "role": "Member"
+   },
+   {
+    "id": "37413",
+    "role": "Clerk"
+   },
+   {
+    "id": "40387",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "code": "25",
+  "name": "Senate Finance",
+  "chamber": "Senate",
+  "full_name": "Senate Committee on Finance",
+  "url": "https://legislature.vermont.gov/committee/detail/2026/25",
+  "members": [
+   {
+    "id": "14604",
+    "role": "Chair"
+   },
+   {
+    "id": "34724",
+    "role": "Vice Chair"
+   },
+   {
+    "id": "30978",
+    "role": "Member"
+   },
+   {
+    "id": "37408",
+    "role": "Member"
+   },
+   {
+    "id": "29338",
+    "role": "Member"
+   },
+   {
+    "id": "40390",
+    "role": "Member"
+   },
+   {
+    "id": "40391",
+    "role": "Clerk"
+   }
+  ]
+ },
+ {
+  "code": "26",
+  "name": "Senate Government Operations",
+  "chamber": "Senate",
+  "full_name": "Senate Committee on Government Operations",
+  "url": "https://legislature.vermont.gov/committee/detail/2026/26",
+  "members": [
+   {
+    "id": "24031",
+    "role": "Chair"
+   },
+   {
+    "id": "37410",
+    "role": "Vice Chair"
+   },
+   {
+    "id": "37414",
+    "role": "Member"
+   },
+   {
+    "id": "27152",
+    "role": "Member"
+   },
+   {
+    "id": "41884",
+    "role": "Clerk"
+   }
+  ]
+ },
+ {
+  "code": "27",
+  "name": "Senate Health & Welfare",
+  "chamber": "Senate",
+  "full_name": "Senate Committee on Health and Welfare",
+  "url": "https://legislature.vermont.gov/committee/detail/2026/27",
+  "members": [
+   {
+    "id": "14616",
+    "role": "Chair"
+   },
+   {
+    "id": "37408",
+    "role": "Vice Chair"
+   },
+   {
+    "id": "14604",
+    "role": "Member"
+   },
+   {
+    "id": "41884",
+    "role": "Clerk"
+   },
+   {
+    "id": "41940",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "code": "28",
+  "name": "Senate Institutions",
+  "chamber": "Senate",
+  "full_name": "Senate Committee on Institutions",
+  "url": "https://legislature.vermont.gov/committee/detail/2026/28",
+  "members": [
+   {
+    "id": "37406",
+    "role": "Chair"
+   },
+   {
+    "id": "40389",
+    "role": "Vice Chair"
+   },
+   {
+    "id": "34725",
+    "role": "Member"
+   },
+   {
+    "id": "40395",
+    "role": "Member"
+   },
+   {
+    "id": "41940",
+    "role": "Clerk"
+   }
+  ]
+ },
+ {
+  "code": "29",
+  "name": "Senate Judiciary",
+  "chamber": "Senate",
+  "full_name": "Senate Committee on Judiciary",
+  "url": "https://legislature.vermont.gov/committee/detail/2026/29",
+  "members": [
+   {
+    "id": "37407",
+    "role": "Chair"
+   },
+   {
+    "id": "37409",
+    "role": "Vice Chair"
+   },
+   {
+    "id": "37410",
+    "role": "Member"
+   },
+   {
+    "id": "15791",
+    "role": "Member"
+   },
+   {
+    "id": "40391",
+    "role": "Clerk"
+   }
+  ]
+ },
+ {
+  "code": "30",
+  "name": "Senate Natural Resources & Energy",
+  "chamber": "Senate",
+  "full_name": "Senate Committee on Natural Resources and Energy",
+  "url": "https://legislature.vermont.gov/committee/detail/2026/30",
+  "members": [
+   {
+    "id": "37411",
+    "role": "Chair"
+   },
+   {
+    "id": "37413",
+    "role": "Vice Chair"
+   },
+   {
+    "id": "30978",
+    "role": "Member"
+   },
+   {
+    "id": "40388",
+    "role": "Member"
+   },
+   {
+    "id": "40390",
+    "role": "Clerk"
+   }
+  ]
+ },
+ {
+  "code": "31",
+  "name": "Senate Transportation",
+  "chamber": "Senate",
+  "full_name": "Senate Committee on Transportation",
+  "url": "https://legislature.vermont.gov/committee/detail/2026/31",
+  "members": [
+   {
+    "id": "15796",
+    "role": "Chair"
+   },
+   {
+    "id": "37414",
+    "role": "Vice Chair"
+   },
+   {
+    "id": "37406",
+    "role": "Clerk"
+   },
+   {
+    "id": "30982",
+    "role": "Member"
+   },
+   {
+    "id": "40392",
+    "role": "Member"
+   }
+  ]
+ },
+ {
+  "code": "32",
+  "name": "Senate Economic Development, Housing & General Affairs",
+  "chamber": "Senate",
+  "full_name": "Senate Committee on Economic Development, Housing and General Affairs",
+  "url": "https://legislature.vermont.gov/committee/detail/2026/32",
+  "members": [
+   {
+    "id": "27152",
+    "role": "Chair"
+   },
+   {
+    "id": "29338",
+    "role": "Vice Chair"
+   },
+   {
+    "id": "34727",
+    "role": "Member"
+   },
+   {
+    "id": "34724",
+    "role": "Member"
+   },
+   {
+    "id": "37412",
+    "role": "Clerk"
+   }
+  ]
+ },
+ {
+  "code": "49",
+  "name": "Senate Rules",
+  "chamber": "Senate",
+  "full_name": "Senate Committee on Rules",
+  "url": "https://legislature.vermont.gov/committee/detail/2026/49",
+  "members": [
+   {
+    "id": "15791",
+    "role": "Chair"
+   },
+   {
+    "id": "34727",
+    "role": "Member"
+   },
+   {
+    "id": "14616",
+    "role": "Member"
+   },
+   {
+    "id": "40390",
+    "role": "Member"
+   },
+   {
+    "id": "24031",
+    "role": "Member"
+   }
+  ]
+ }
+]

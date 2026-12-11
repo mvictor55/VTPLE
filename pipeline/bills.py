@@ -37,7 +37,7 @@ def norm_committee(name: str) -> str:
 
 _COM_BY_NAME = {}
 for cid, (ch, short) in config.COMMITTEES.items():
-    for form in (f"{ch} Committee on {short}", f"{ch} {short}"):
+    for form in (f"{ch} Committee on {short}", f"{ch} {short}", f"{ch} {short} Committee"):
         _COM_BY_NAME[re.sub(r"\s+", " ", norm_committee(form))] = str(cid)
 
 def committee_code(name: str) -> str | None:
@@ -90,7 +90,7 @@ def parse(html: str, bill: str) -> dict:
     if not head:
         return {"bill": bill, "missing": True}
     h1 = head.find("h1")
-    act = re.search(r"\(Act\s*(\d+)\)", _t(h1) or "")
+    act = re.search(r"\(Act\s*((?:M-)?\d+)\)", _t(h1) or "")
     title = _t(head.select_one("h2.charge"))
     versions = _versions(soup)
     act_summary = next((v["url"] for v in versions if v["label"].lower() == "act summary"), None)
