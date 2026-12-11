@@ -17,15 +17,26 @@ from .pdftext import pdf_to_text
 
 OUT = config.RAW / "billtext"
 
+# Running page headers and footers, removed with the blank lines around them so a paragraph
+# that crosses a page break stays one paragraph:
+#   bill:  "BILL AS INTRODUCED H.107" / "2025 Page 2 of 6" / "VT LEG #379563 v.1"
+#   act:   "Act No. 54 Page 2 of 2" / "2025" / "VT LEG #390148 v.5"
+PAGE_FURNITURE = re.compile(r"\n[ \t]*(?:BILL AS INTRODUCED[^\n]*\n[ \t]*\d{4}[ \t]+Page \d+ of \d+"
+                            r"|Act No\. [\w-]+[ \t]+Page \d+ of \d+[ \t]*\n[ \t]*\d{4})[ \t]*\n(?:[ \t]*\n)*(?:[ \t]*VT LEG #[^\n]*\n)?")
+
+def _unpage(t: str) -> str:
+    return PAGE_FURNITURE.sub("\n", "\n" + t.replace("\r", ""))
+
 def _clean(t: str) -> str:
-    t = t.replace("\r", "")
+    t = _unpage(t)
     t = re.sub(r"(?m)^\s*(VT LEG #\S+.*|Page \d+ of \d+|\d+)\s*$", "", t)   # page footers and line numbers
     t = re.sub(r"[ \t]+", " ", t)
     return re.sub(r"\n{3,}", "\n\n", t).strip()
 
 def statement_of_purpose(text: str) -> str | None:
-    t = re.sub(r"(?m)^\s*\d{1,2}\s+", "", text)           # line numbers at the start of each line
-    m = re.search(r"statement of purpose of bill as introduced\s*:?\s*(.+?)(?=\n\s*\n|An act relating to|It is hereby enacted|\Z)", t, re.I | re.S)
+    t = re.sub(r"(?m)^\s*\d{1,2}\s+", "", _unpage(text))          # line numbers at the start of each line
+    t = re.sub(r"(?m)\s+\d{1,2}\s*$", "", t)              # ... or at the end (H.381)
+    m = re.search(r"statement of purpose(?: of bill as introduced)?\s*:?\s*(.+?)(?=\n\s*\n|An act relating to|It is hereby enacted|\Z)", t, re.I | re.S)
     if not m:
         return None
     s = re.sub(r"\s+", " ", m.group(1)).strip()
@@ -33,9 +44,12 @@ def statement_of_purpose(text: str) -> str | None:
 
 def act_summary(text: str) -> str | None:
     t = _clean(text)
-    t = re.sub(r"^.*?\bAct Summary\b\s*", "", t, count=1, flags=re.S | re.I) if re.search(r"\bAct Summary\b", t[:400], re.I) else t
     paras = [re.sub(r"\s*\n\s*", " ", p).strip() for p in re.split(r"\n\s*\n", t)]
-    paras = [p for p in paras if len(p) > 40 and not re.match(r"^(this summary|disclaimer|prepared by|vt leg)", p, re.I)]
+    paras = [p for p in paras if len(p) > 40 and not re.match(r"^(this (act )?summary|disclaimer|prepared by|vt leg)", p, re.I)]
+    # "Act No. 170 (H.955). An act relating to … Subjects: …" repeats the page header; start at "This act …"
+    if paras and re.match(r"^Act No\.", paras[0]):
+        m = re.search(r"\bTh(?:is|e) act\b", paras[0])
+        paras[0] = paras[0][m.start():] if m else paras[0]
     return "\n\n".join(paras) if paras else None
 
 def _pdf_text(url: str, name: str) -> str:

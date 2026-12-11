@@ -1152,7 +1152,7 @@ function viewHome(){
     </svg>
     <div class="wrap">
       <h1>${S("hero_h1")}</h1>
-      <p class="lede">${S("hero_lede")}</p>
+      <p class="lede">${S(notYet("documents") && STR.hero_lede_pending ? "hero_lede_pending" : "hero_lede")}</p>
       ${testify?`<p class="lede" style="font-size:15px;margin-top:10px">${testify}</p>`:""}
       <form class="searchbar" onsubmit="event.preventDefault(); location.hash='#/bills?q='+encodeURIComponent(this.q.value)">
         <input name="q" type="search" placeholder="${matchMedia('(max-width:600px)').matches?S("search_short"):S("search_long")}" aria-label="Search bills">
@@ -1164,7 +1164,7 @@ function viewHome(){
   <div class="wrap">
     <div class="stats">
       <div class="stat"><div class="n">${fmtN(loaded)}</div><div class="l">Bills on ${esc(M.site.name)}${c.bills_introduced && c.bills_introduced!==loaded?` of ${fmtN(c.bills_introduced)} introduced`:""}, ${esc(D.meta.legislature)}</div></div>
-      <div class="stat"><div class="n">${fmtN(((FEAT.witnesses ? c.witnesses : c.testimony)||0) + userTestimony.length)}</div><div class="l">${S("stat_testimony")}</div></div>
+      <div class="stat"><div class="n">${fmtN(((FEAT.witnesses ? c.witnesses : c.testimony)||0) + userTestimony.length)}</div><div class="l">${S(c.witness_people && STR.stat_testimony_people ? "stat_testimony_people" : "stat_testimony", {people: fmtN(Math.floor((c.witness_people||0)/100)*100)})}</div></div>
       <div class="stat"><div class="n">${fmtN(c.legislators||D.legislators.length)}</div><div class="l" title="House: ${esc(houseLine(c))} · Senate: ${fmtN(seats("senate"))} members">Legislators · ${fmtN(seats("house")-(c.house_tribal||0))} House, ${fmtN(seats("senate"))} Senate</div></div>
       <div class="stat"><div class="n">${fmtN(c.committees||D.committees.length)}</div><div class="l">${S("committees_label")}</div></div>
     </div>
@@ -1188,7 +1188,7 @@ ${FEAT.synthesis?`
     <div class="how">
       <h2>How it works</h2>
       <div class="grid-3">
-        ${[1,2,3].map(i=>`<div class="step"><div class="num">${i}</div><h3>${S(`how_${i}_h`)}</h3><p>${S(`how_${i}`, {testify_url:(M.urls||{}).testify||""})}</p></div>`).join("")}
+        ${[1,2,3].map(i=>`<div class="step"><div class="num">${i}</div><h3>${S(`how_${i}_h`)}</h3><p>${S(notYet("documents") && STR[`how_${i}_pending`] ? `how_${i}_pending` : `how_${i}`, {testify_url:(M.urls||{}).testify||""})}</p></div>`).join("")}
       </div>
     </div>
 ${FEAT.steward?`
@@ -2155,8 +2155,8 @@ async function viewBill(key, params=new URLSearchParams()){
     const textLinks = [...docs.map(d=>({label:d.label, url:d.url})), ...amendments.filter(a=>a.url).map(a=>({label:`Amendment ${a.id}${a.status?` (${a.status})`:""}`, url:a.url}))];
     const fnotes = b.fiscal_notes||[];
     body = `<div class="panel">
-        <h2>${sum.official?"Summary from the bill text":"Summary"}</h2>
-        ${paras.length?paras.map((p,i)=>`<p class="summary"${i?' style="margin-top:10px"':""}>${esc(p)}</p>`).join(""):`<p class="summary">${notYet("summaries") ? S("summaries_pending") : "No summary available."}</p>`}
+        <h2>${FEAT.witnesses ? (/^Act Summary/.test(sum.source||"") ? "Summary of the act" : /^Statement of purpose/.test(sum.source||"") ? "Statement of purpose" : "Summary") : sum.official?"Summary from the bill text":"Summary"}</h2>
+        ${paras.length?paras.map((p,i)=>`<p class="summary"${i?' style="margin-top:10px"':""}>${esc(p)}</p>`).join(""):`<p class="summary">${FEAT.witnesses && !/^[HS]\.\d/.test(k) ? S("summary_resolution") : notYet("summaries") ? S("summaries_pending") : "No summary available."}</p>`}
         ${sum.source?`<div class="src">Source: ${sum.url?`<a href="${esc(sum.url)}" target="_blank" rel="noopener">${esc(sum.source)}</a>`:esc(sum.source)}${sum.official&&STR.summary_official_note?` (${S("summary_official_note")})`:""}</div>`:""}
       </div>
       <div class="panel"><h2>Bill text and amendments</h2>

@@ -194,7 +194,8 @@ def run():
     cur = [l for l in legislators if l.get("current")]
     meta["counts"] = {"bills_loaded": len(index), "bills_introduced": len(ls_bills), "legislators": len(cur),
                       "house": sum(l["chamber"] == "House" for l in cur), "senate": sum(l["chamber"] == "Senate" for l in cur),
-                      "former": len(legislators) - len(cur), "committees": len(committees), "witnesses": n_w, "documents": len(tindex),
+                      "former": len(legislators) - len(cur), "committees": len(committees), "witnesses": n_w, "witness_people": len({norm_name(w["name"]) for b, _ in out_bills.values() for w in b["witnesses"]}),
+                      "documents": len(tindex),
                       "summaries": sum(1 for k in out_bills if (summaries.get(k) or {}).get("summary"))}
     meta["generated_at"] = date.today().isoformat()
     _write(mp, meta, indent=1)
